@@ -12,7 +12,9 @@
  */
 
 import { PERSONAL } from "@/lib/constants";
+import { getClientIp } from "@/lib/rate-limit";
 import { redis } from "@/lib/redis";
+import { rateLimitAsync } from "@/lib/redis-rate-limit";
 import type {
   LighthouseMetrics,
   LighthouseResponse,
@@ -24,6 +26,17 @@ const CACHE_TTL = 86_400; // 24 horas em segundos
 type Strategy = "mobile" | "desktop";
 const PAGE_SPEED_API =
   "https://pagespeedonline.googleapis.com/pagespeedonline/v5/runPagespeed";
+
+/**
+ * `?refresh=1` pula os caches e gasta cota do PageSpeed (e ~10s de função),
+ * então cada IP tem poucos por janela. Passou do limite, a resposta vem do
+ * cache como numa chamada normal.
+ */
+const REFRESH_RATE_LIMIT = {
+  prefix: "lighthouse-refresh",
+  limit: 3,
+  windowSeconds: 600,
+} as const;
 
 interface CachedData {
   scores: LighthouseScores;
@@ -157,7 +170,7 @@ function parseScores(data: unknown): {
  *
  * Query: `path` (pathname do site), `url` (só do próprio host; outro host vira
  * a home), `strategy` (`desktop` padrão ou `mobile`) e `refresh=1`, que ignora
- * os caches e chama o PageSpeed de novo.
+ * os caches e chama o PageSpeed de novo, limitado por IP (`REFRESH_RATE_LIMIT`).
  *
  * Responde sempre 200. O campo `source` diz de onde veio o dado: `redis`,
  * `memory`, `api` ou `fallback` (sem chave do PageSpeed ou erro do Google,
@@ -168,7 +181,9 @@ export async function GET(request: Request) {
   const apiKey = process.env.PAGESPEED_INSIGHTS_API_KEY;
   const pathParam = searchParams.get("path");
   const urlParam = searchParams.get("url");
-  const forceRefresh = searchParams.get("refresh") === "1";
+  const forceRefresh: boolean =
+    searchParams.get("refresh") === "1" &&
+    (await rateLimitAsync(getClientIp(request), REFRESH_RATE_LIMIT)).success;
   const strategyParam = searchParams.get("strategy");
   const strategy: Strategy =
     strategyParam === "mobile" || strategyParam === "desktop"

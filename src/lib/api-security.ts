@@ -6,6 +6,8 @@
  * Usado por /api/code-review e /api/chat.
  */
 
+import { createHash, timingSafeEqual } from "node:crypto";
+
 // ---------------------------------------------------------------------------
 // Constantes
 // ---------------------------------------------------------------------------
@@ -204,6 +206,30 @@ export function sanitizeStreamChunk(text: string): string {
 /** Retorna o locale se válido, senão fallback para "en". */
 export function safeLocale(locale: string | undefined): string {
   return ALLOWED_LOCALES.has(locale ?? "") ? locale! : "en";
+}
+
+// ---------------------------------------------------------------------------
+// Comparação de segredos
+// ---------------------------------------------------------------------------
+
+function sha256(value: string): Buffer {
+  return createHash("sha256").update(value).digest();
+}
+
+/**
+ * Compara o segredo recebido com o esperado em tempo constante.
+ *
+ * `!==` para no primeiro caractere diferente, e o tempo de resposta conta a
+ * quem testa quantos caracteres acertou. `timingSafeEqual` exige buffers do
+ * mesmo tamanho, então os dois lados passam antes por SHA-256: assim nem o
+ * tamanho do segredo vaza. Sem segredo configurado, nada confere.
+ */
+export function isSameSecret(
+  received: string | null,
+  expected: string | undefined,
+): boolean {
+  if (!received || !expected) return false;
+  return timingSafeEqual(sha256(received), sha256(expected));
 }
 
 // ---------------------------------------------------------------------------

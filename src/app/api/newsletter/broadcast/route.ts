@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 
 import { CHANGELOG, type ChangelogVersion } from "@/data/changelog";
-import { jsonError, secureJsonHeaders } from "@/lib/api-security";
+import { isSameSecret, jsonError, secureJsonHeaders } from "@/lib/api-security";
 import { PERSONAL } from "@/lib/constants";
 import { NewsletterTemplate } from "@/lib/email/newsletter-template";
 import { redis } from "@/lib/redis";
@@ -33,9 +33,8 @@ function getAuthToken(request: Request): string | null {
 export async function POST(request: Request) {
   try {
     const token = getAuthToken(request);
-    const expected = process.env.NEWSLETTER_BROADCAST_TOKEN;
 
-    if (!expected || token !== expected) {
+    if (!isSameSecret(token, process.env.NEWSLETTER_BROADCAST_TOKEN)) {
       return jsonError("Unauthorized", 401);
     }
 

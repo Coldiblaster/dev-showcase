@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   checkApiKey,
   checkBodySize,
+  isSameSecret,
   jsonError,
   safeLocale,
   safeParseBody,
@@ -174,4 +175,32 @@ describe("checkApiKey", () => {
 
     expect(checkApiKey()).toBeNull();
   });
+});
+
+describe("isSameSecret", () => {
+  const SECRET = "s3cr3t-token-value";
+
+  it("confere quando o segredo recebido é o esperado", () => {
+    expect(isSameSecret(SECRET, SECRET)).toBe(true);
+  });
+
+  it.each([
+    ["mesmo tamanho, outro valor", "s3cr3t-token-valuX"],
+    ["prefixo do segredo", "s3cr3t"],
+    ["segredo com sobra", `${SECRET}-extra`],
+  ])("recusa %s", (_case: string, received: string) => {
+    expect(isSameSecret(received, SECRET)).toBe(false);
+  });
+
+  it("recusa quando nada foi recebido", () => {
+    expect(isSameSecret(null, SECRET)).toBe(false);
+  });
+
+  it.each([undefined, ""])(
+    "recusa tudo quando o servidor não tem segredo (%j), até string vazia",
+    (expected: string | undefined) => {
+      expect(isSameSecret("", expected)).toBe(false);
+      expect(isSameSecret("qualquer", expected)).toBe(false);
+    },
+  );
 });
