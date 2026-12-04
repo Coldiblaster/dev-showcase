@@ -86,3 +86,35 @@ describe("buildArticleSchema", () => {
     });
   });
 });
+
+describe("JSON-LD em outro idioma", () => {
+  it("prefixa o idioma nas URLs do breadcrumb", () => {
+    const schema = buildBreadcrumbSchema(
+      [
+        { name: "Home", path: "/" },
+        { name: "Tips & Guides", path: "/dicas" },
+      ],
+      "en",
+    );
+
+    expect(schema.itemListElement.map((item) => item.item)).toEqual([
+      `${SITE_URL}/en`,
+      `${SITE_URL}/en/dicas`,
+    ]);
+  });
+
+  it("usa a URL do artigo no idioma dele", () => {
+    const schema = buildArticleSchema({
+      title: "AI Tips",
+      description: "Prompts and tools",
+      path: "/dicas/ai-tips",
+      image: "/og/en/ai-tips",
+      locale: "en",
+      publishedAt: "2026-02-16",
+      updatedAt: "2026-12-04",
+    });
+
+    expect(schema.url).toBe(`${SITE_URL}/en/dicas/ai-tips`);
+    expect(schema.inLanguage).toBe("en");
+  });
+});

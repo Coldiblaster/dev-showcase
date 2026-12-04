@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CHANGELOG } from "@/data/changelog";
 import { CONTENT_ITEMS } from "@/data/content";
 import { getContentUrl } from "@/lib/content-paths";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/config";
 import { SITE_URL } from "@/lib/seo";
 
 import robots from "../robots";
@@ -22,6 +23,27 @@ describe("sitemap", () => {
         `${SITE_URL}${getContentUrl(item.category, item.slug)}`,
       );
     }
+  });
+
+  it("lista cada página em todos os idiomas", () => {
+    const urls: string[] = sitemap().map((entry) => entry.url);
+
+    expect(urls).toContain(`${SITE_URL}/dicas`);
+    expect(urls).toContain(`${SITE_URL}/en/dicas`);
+    expect(urls).toContain(`${SITE_URL}/es`);
+    expect(urls.length % SUPPORTED_LOCALES.length).toBe(0);
+  });
+
+  it("cada entrada traz o hreflang das versões da mesma página", () => {
+    const entry = sitemap().find((item) => item.url === `${SITE_URL}/de/dicas`);
+
+    expect(entry?.alternates?.languages).toEqual({
+      "pt-BR": `${SITE_URL}/dicas`,
+      en: `${SITE_URL}/en/dicas`,
+      es: `${SITE_URL}/es/dicas`,
+      de: `${SITE_URL}/de/dicas`,
+      "x-default": `${SITE_URL}/dicas`,
+    });
   });
 
   it("não repete URL", () => {

@@ -25,12 +25,16 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ViewTracker } from "@/components/view-tracker";
 import { PERSONAL } from "@/lib/constants";
 import { COOKIE_CONSENT_NAME, parseConsent } from "@/lib/cookie-consent";
+import { getLanguageAlternates, localizePath } from "@/lib/i18n/paths";
 import { routing } from "@/lib/i18n/routing";
 import {
   SHARE_IMAGE,
   SITE_AUTHOR,
   SITE_NAME,
   SITE_URL,
+  toAbsoluteUrl,
+  toAbsoluteUrls,
+  toOpenGraphLocale,
   TWITTER_SHARE_IMAGE,
 } from "@/lib/seo";
 
@@ -55,7 +59,8 @@ export function generateStaticParams(): { locale: string }[] {
 }
 
 /**
- * Metadata base do site no idioma da URL.
+ * Metadata base do site no idioma da URL. Canonical e hreflang aqui valem para
+ * a home; as outras páginas declaram os seus via `buildPageMetadata`.
  *
  * As imagens vão explícitas: o `openGraph` deste segmento substitui o da raiz,
  * e a imagem gerada por `src/app/opengraph-image.tsx` sumiria da home.
@@ -65,6 +70,12 @@ export async function generateMetadata({
 }: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "hero" });
+  const homeUrl: string = toAbsoluteUrl(
+    localizePath(
+      "/",
+      hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
+    ),
+  );
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -77,15 +88,17 @@ export async function generateMetadata({
     creator: SITE_AUTHOR,
     applicationName: SITE_NAME,
     robots: { index: true, follow: true },
-    alternates: { canonical: SITE_URL },
+    alternates: {
+      canonical: homeUrl,
+      languages: toAbsoluteUrls(getLanguageAlternates("/")),
+    },
     openGraph: {
       title: `${SITE_NAME} — ${PERSONAL.role}`,
       description: t("meta.ogDescription"),
-      url: SITE_URL,
+      url: homeUrl,
       siteName: SITE_NAME,
       type: "website",
-      locale: "pt_BR",
-      alternateLocale: ["en_US", "es_ES", "de_DE"],
+      locale: toOpenGraphLocale(locale),
       images: [SHARE_IMAGE],
     },
     twitter: {

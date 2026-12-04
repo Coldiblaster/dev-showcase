@@ -104,7 +104,7 @@ export async function generateMetadataForSlug(
     path: `/${prefix}/${content.slug}`,
     locale,
     type: "article",
-    image: { url: getContentOgImagePath(content.slug), alt: title },
+    image: { url: getContentOgImagePath(content.slug, locale), alt: title },
   });
 }
 
@@ -158,14 +158,14 @@ export async function renderDynamicContent(
 
   return (
     <ContentPageLayout content={content} breadcrumb={breadcrumb}>
-      <BreadcrumbJsonLd trail={breadcrumb} />
+      <BreadcrumbJsonLd trail={breadcrumb} locale={locale} />
       {/* Ferramentas são apps interativos, não artigos: ficam sem TechArticle. */}
       {content.category !== "tool" && (
         <ArticleJsonLd
           title={title}
           description={description}
           path={path}
-          image={getContentOgImagePath(content.slug)}
+          image={getContentOgImagePath(content.slug, locale)}
           locale={locale}
           publishedAt={content.publishedAt}
           updatedAt={content.updatedAt}

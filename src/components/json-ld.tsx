@@ -1,7 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
 import { PERSONAL } from "@/lib/constants";
-import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  DEFAULT_LOCALE,
+  isSupportedLocale,
+  type Locale,
+} from "@/lib/i18n/config";
+import { localizePath } from "@/lib/i18n/paths";
+import { SITE_AUTHOR, SITE_NAME, SITE_URL, toAbsoluteUrl } from "@/lib/seo";
 
 export type BreadcrumbCrumb = { name: string; path: string };
 
@@ -27,12 +33,17 @@ function serializeJsonLd(data: unknown): string {
 /**
  * BreadcrumbList do schema.org com o caminho até a página atual.
  *
- * `path` é relativo ao site; "/" vira a URL raiz sem barra final, igual ao
- * canonical. O Google exige URL absoluta em `item`.
+ * `path` é o caminho sem idioma; aqui ganha o prefixo de `locale` (`/en/...`)
+ * e vira URL absoluta, que é o que o Google exige em `item`. "/" fica sem
+ * barra final, igual ao canonical.
  */
 export function buildBreadcrumbSchema(
   trail: BreadcrumbCrumb[],
+  locale: string = DEFAULT_LOCALE,
 ): BreadcrumbSchema {
+  const pageLocale: Locale = isSupportedLocale(locale)
+    ? locale
+    : DEFAULT_LOCALE;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -40,18 +51,24 @@ export function buildBreadcrumbSchema(
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: crumb.path === "/" ? SITE_URL : `${SITE_URL}${crumb.path}`,
+      item: toAbsoluteUrl(localizePath(crumb.path, pageLocale)),
     })),
   };
 }
 
 /** Breadcrumb estruturado da página atual: cada página de conteúdo emite o seu. */
-export function BreadcrumbJsonLd({ trail }: { trail: BreadcrumbCrumb[] }) {
+export function BreadcrumbJsonLd({
+  trail,
+  locale,
+}: {
+  trail: BreadcrumbCrumb[];
+  locale: string;
+}) {
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: serializeJsonLd(buildBreadcrumbSchema(trail)),
+        __html: serializeJsonLd(buildBreadcrumbSchema(trail, locale)),
       }}
     />
   );
@@ -61,9 +78,9 @@ export function BreadcrumbJsonLd({ trail }: { trail: BreadcrumbCrumb[] }) {
 export type ArticleInput = {
   title: string;
   description: string;
-  /** Caminho relativo da página (ex.: `/dicas/ai-tips`). */
+  /** Caminho da página sem idioma (ex.: `/dicas/ai-tips`). */
   path: string;
-  /** Caminho relativo da imagem de compartilhamento (ex.: `/og/ai-tips`). */
+  /** Caminho da imagem de compartilhamento (ex.: `/og/en/ai-tips`). */
   image: string;
   locale: string;
   /** YYYY-MM-DD */
@@ -80,7 +97,10 @@ export type ArticleInput = {
  * Google não garante ligar referências entre blocos JSON-LD diferentes.
  */
 export function buildArticleSchema(article: ArticleInput) {
-  const url = `${SITE_URL}${article.path}`;
+  const locale: Locale = isSupportedLocale(article.locale)
+    ? article.locale
+    : DEFAULT_LOCALE;
+  const url: string = toAbsoluteUrl(localizePath(article.path, locale));
   const author = { "@type": "Person", name: SITE_AUTHOR, url: SITE_URL };
 
   return {

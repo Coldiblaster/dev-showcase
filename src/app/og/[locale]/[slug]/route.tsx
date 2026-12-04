@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-import navMessages from "@/../messages/pt-BR/nav.json";
 import {
   CONTENT_ITEMS,
   type ContentItem,
@@ -8,17 +7,28 @@ import {
 } from "@/data/content";
 import { PERSONAL } from "@/lib/constants";
 import { CATEGORY_NAV_KEY } from "@/lib/content-paths";
+import { isSupportedLocale, SUPPORTED_LOCALES } from "@/lib/i18n/config";
+import { loadMessages } from "@/lib/i18n/load-messages";
 import { SHARE_IMAGE_SIZE } from "@/lib/seo";
 
-/** Uma imagem por conteúdo, gerada no build; slug fora da lista é 404. */
+/** Uma imagem por conteúdo e idioma, gerada no build; fora da lista é 404. */
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
 /** Descrição mais longa que isso quebra em linhas demais no card. */
 const MAX_DESCRIPTION_LENGTH = 150;
 
-export function generateStaticParams(): { slug: string }[] {
-  return CONTENT_ITEMS.map((item) => ({ slug: item.slug }));
+type OgParams = { locale: string; slug: string };
+
+type OgMessages = {
+  nav: Record<string, string>;
+  search: { items: Record<string, { title: string; description: string }> };
+};
+
+export function generateStaticParams(): OgParams[] {
+  return SUPPORTED_LOCALES.flatMap((locale) =>
+    CONTENT_ITEMS.map((item) => ({ locale, slug: item.slug })),
+  );
 }
 
 function truncate(text: string, max: number): string {
@@ -27,24 +37,27 @@ function truncate(text: string, max: number): string {
 
 /**
  * Imagem de compartilhamento (Open Graph e Twitter) de uma página de conteúdo,
- * com o título dela no lugar do card genérico do site.
- *
- * Sai sempre em pt-BR, o idioma padrão: é o que os crawlers das redes sociais
- * recebem, já que chegam sem o cookie de idioma.
+ * com o título dela, no idioma da página, no lugar do card genérico do site.
+ * Título e descrição são os mesmos do `<title>` e da description da página.
  */
 export async function GET(
   _request: Request,
-  { params }: { params: Promise<{ slug: string }> },
+  { params }: { params: Promise<OgParams> },
 ): Promise<Response> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const content: ContentItem | undefined = getContentBySlug(slug);
 
-  if (!content) {
+  if (!content || !isSupportedLocale(locale)) {
     return new Response("Not found", { status: 404 });
   }
 
-  const categoryLabel: string = navMessages[CATEGORY_NAV_KEY[content.category]];
-  const isLongTitle: boolean = content.title.length > 48;
+  const messages = (await loadMessages(locale)) as OgMessages;
+  const title: string = messages.search.items[slug]?.title ?? content.title;
+  const description: string =
+    messages.search.items[slug]?.description ?? content.description;
+  const categoryLabel: string =
+    messages.nav[CATEGORY_NAV_KEY[content.category]];
+  const isLongTitle: boolean = title.length > 48;
 
   return new ImageResponse(
     <div
@@ -109,7 +122,7 @@ export async function GET(
             maxWidth: 1040,
           }}
         >
-          {content.title}
+          {title}
         </div>
         <div
           style={{
@@ -119,7 +132,7 @@ export async function GET(
             maxWidth: 1000,
           }}
         >
-          {truncate(content.description, MAX_DESCRIPTION_LENGTH)}
+          {truncate(description, MAX_DESCRIPTION_LENGTH)}
         </div>
       </div>
 

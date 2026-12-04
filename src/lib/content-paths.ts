@@ -27,7 +27,10 @@ export const CATEGORY_NAV_KEY = {
   tool: "tools",
 } as const satisfies Record<ContentCategory, string>;
 
-/** Imagem de compartilhamento do conteúdo, gerada por `src/app/og/[slug]/route.tsx`. */
-export function getContentOgImagePath(slug: string): string {
-  return `/og/${slug}`;
+/**
+ * Imagem de compartilhamento do conteúdo no idioma da página, gerada por
+ * `src/app/og/[locale]/[slug]/route.tsx`.
+ */
+export function getContentOgImagePath(slug: string, locale: string): string {
+  return `/og/${locale}/${slug}`;
 }

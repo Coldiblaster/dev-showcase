@@ -10,8 +10,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("meta.title"),
     description: t("meta.description"),
-    // Página noindex não declara canonical; `null` também anula o do layout.
-    alternates: { canonical: null },
+    // Página noindex não declara canonical nem hreflang; `null` anula os do layout.
+    alternates: null,
     robots: { index: false, follow: true },
     openGraph: {
       title: `${t("meta.title")} | ${SITE_NAME}`,

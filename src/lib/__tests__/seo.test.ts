@@ -69,4 +69,43 @@ describe("buildPageMetadata", () => {
       locale: "pt_BR",
     });
   });
+
+  it("em outro idioma, o canonical e o og:url levam o prefixo", () => {
+    const metadata: Metadata = buildPageMetadata({ ...PAGE, locale: "en" });
+
+    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/en/dicas/ai-tips`);
+    expect(metadata.openGraph).toMatchObject({
+      url: `${SITE_URL}/en/dicas/ai-tips`,
+      locale: "en_US",
+    });
+  });
+
+  it("declara hreflang da mesma página em todos os idiomas", () => {
+    const metadata: Metadata = buildPageMetadata({ ...PAGE, locale: "es" });
+
+    expect(metadata.alternates?.languages).toEqual({
+      "pt-BR": `${SITE_URL}/dicas/ai-tips`,
+      en: `${SITE_URL}/en/dicas/ai-tips`,
+      es: `${SITE_URL}/es/dicas/ai-tips`,
+      de: `${SITE_URL}/de/dicas/ai-tips`,
+      "x-default": `${SITE_URL}/dicas/ai-tips`,
+    });
+  });
+
+  it("idioma desconhecido cai em pt-BR, sem inventar prefixo", () => {
+    const metadata: Metadata = buildPageMetadata({ ...PAGE, locale: "fr" });
+
+    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/dicas/ai-tips`);
+    expect(metadata.openGraph).toMatchObject({ locale: "pt_BR" });
+  });
+
+  it("a home fica sem barra final no canonical", () => {
+    const metadata: Metadata = buildPageMetadata({
+      ...PAGE,
+      path: "/",
+      locale: "pt-BR",
+    });
+
+    expect(metadata.alternates?.canonical).toBe(SITE_URL);
+  });
 });
