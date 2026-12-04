@@ -16,6 +16,7 @@ import { redis } from "@/lib/redis";
 
 const KEY = "online:sessions";
 const WINDOW_SECONDS = 300; // 5 minutos
+const LOG_PREFIX = "[Online API]";
 
 function getIpHash(ip: string): string {
   const salt = process.env.ANALYTICS_SALT ?? "";
@@ -44,7 +45,9 @@ export async function POST(request: Request) {
 
     const count = (results[2] as number) ?? 0;
     return Response.json({ count });
-  } catch {
+  } catch (err) {
+    // Contador é decorativo: com o Redis fora, mostra zero em vez de quebrar.
+    console.error(`${LOG_PREFIX} Failed to register presence:`, err);
     return Response.json({ count: 0 });
   }
 }
@@ -66,7 +69,8 @@ export async function GET() {
       { count },
       { headers: { "Cache-Control": "no-store" } },
     );
-  } catch {
+  } catch (err) {
+    console.error(`${LOG_PREFIX} Failed to read count:`, err);
     return Response.json({ count: 0 });
   }
 }

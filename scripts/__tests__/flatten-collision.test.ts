@@ -28,4 +28,17 @@ describe("flatten/unflatten path collision", () => {
     const restored = unflatten(flat);
     expect(restored).toEqual(input);
   });
+
+  it("reconstrói objetos aninhados dentro de itens de array e arrays de strings", () => {
+    const input = {
+      hero: { title: "Oi", cta: { label: "Contato" } },
+      items: [
+        { role: "Dev", meta: { period: "2026", place: "Remoto" } },
+        { role: "Líder", techs: ["React", "Next.js"] },
+      ],
+      tags: ["a", "b"],
+    };
+
+    expect(unflatten(flatten(input))).toEqual(input);
+  });
 });

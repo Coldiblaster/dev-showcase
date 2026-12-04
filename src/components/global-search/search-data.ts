@@ -1,17 +1,22 @@
 import { CONTENT_ITEMS } from "@/data/content";
 import { getContentUrl } from "@/lib/content-paths";
 
-import type { SearchResult } from "./types";
+import type { SearchItemSlug, SearchResult } from "./types";
 
 function buildContentSearchItems(): SearchResult[] {
-  return CONTENT_ITEMS.map((item) => ({
-    id: `content-${item.slug}`,
-    titleKey: `items.${item.slug}.title`,
-    descriptionKey: `items.${item.slug}.description`,
-    type: item.category,
-    url: getContentUrl(item.category, item.slug),
-    tags: buildTags(item.slug),
-  }));
+  return CONTENT_ITEMS.map((item) => {
+    // O slug de CONTENT_ITEMS é string; search-data.test.ts garante que todo
+    // slug de conteúdo tem título e descrição em search.items, em todo idioma.
+    const slug = item.slug as SearchItemSlug;
+    return {
+      id: `content-${item.slug}`,
+      titleKey: `items.${slug}.title`,
+      descriptionKey: `items.${slug}.description`,
+      type: item.category,
+      url: getContentUrl(item.category, item.slug),
+      tags: buildTags(item.slug),
+    };
+  });
 }
 
 function buildTags(slug: string): string[] {

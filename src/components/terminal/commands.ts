@@ -11,8 +11,7 @@ import {
 /** Função de tradução compatível com next-intl (inclui acesso raw). */
 export type TranslationFn = {
   (key: string, values?: Record<string, string>): string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  raw: (key: string) => any;
+  raw: (key: string) => unknown;
 };
 
 /** Ação resultante da execução de um comando. */

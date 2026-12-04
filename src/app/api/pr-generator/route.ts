@@ -36,6 +36,7 @@ import { rateLimitAsync } from "@/lib/redis-rate-limit";
 // ---------------------------------------------------------------------------
 
 const MAX_BODY_SIZE = 8_000;
+const LOG_PREFIX = "[PR Generator API]";
 
 // ---------------------------------------------------------------------------
 // Schemas
@@ -205,7 +206,10 @@ export async function POST(request: Request) {
       }),
     });
 
-    if (!response.ok) return jsonError("AI service error", 502);
+    if (!response.ok) {
+      console.error(`${LOG_PREFIX} OpenAI responded`, response.status);
+      return jsonError("AI service error", 502);
+    }
 
     // 9. Extrair conteúdo
     const data = await response.json();
@@ -219,20 +223,28 @@ export async function POST(request: Request) {
     try {
       raw = JSON.parse(content);
     } catch {
+      // O conteúdo não vai para o log: é derivado do texto do PR do usuário.
+      console.error(`${LOG_PREFIX} OpenAI returned invalid JSON`);
       return jsonError("Failed to parse AI response", 502);
     }
 
     // 11. Validação estrutural + tamanho via Zod
     const validated = prResponseSchema.safeParse(raw);
-    if (!validated.success)
+    if (!validated.success) {
+      console.error(
+        `${LOG_PREFIX} OpenAI response outside schema:`,
+        validated.error.issues.map((issue) => issue.path.join(".")),
+      );
       return jsonError("Invalid AI response structure", 502);
+    }
 
     // 12. Sanitização XSS do output antes de retornar
     return new Response(JSON.stringify(sanitizeOutput(validated.data)), {
       status: 200,
       headers: secureJsonHeaders(),
     });
-  } catch {
+  } catch (err) {
+    console.error(`${LOG_PREFIX} Unexpected error:`, err);
     return jsonError("Internal server error", 500);
   }
 }

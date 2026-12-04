@@ -21,13 +21,20 @@ async function readJson(filePath: string) {
   }
 }
 
-function flatten(obj: any, prefix = ""): Record<string, any> {
-  const res: Record<string, any> = {};
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Achata objetos aninhados em chaves com ponto; arrays ficam como valor folha. */
+function flatten(
+  obj: Record<string, unknown>,
+  prefix = "",
+): Record<string, unknown> {
+  const res: Record<string, unknown> = {};
   for (const k of Object.keys(obj)) {
-    const val = obj[k];
+    const val: unknown = obj[k];
     const key = prefix ? `${prefix}.${k}` : k;
-    if (val && typeof val === "object" && !Array.isArray(val))
-      Object.assign(res, flatten(val, key));
+    if (isPlainObject(val)) Object.assign(res, flatten(val, key));
     else res[key] = val;
   }
   return res;

@@ -25,6 +25,7 @@ const REACTION_TYPES = ["heart", "fire", "bulb"] as const;
 type ReactionType = (typeof REACTION_TYPES)[number];
 
 const SAFE_PATH_REGEX = /^\/[a-zA-Z0-9\-/_]*$/;
+const LOG_PREFIX = "[Reactions API]";
 
 const postSchema = z.object({
   path: z
@@ -68,7 +69,8 @@ async function getCounts(path: string): Promise<ReactionCounts> {
       fire: Math.max(0, Number(raw?.["fire"]) || 0),
       bulb: Math.max(0, Number(raw?.["bulb"]) || 0),
     };
-  } catch {
+  } catch (err) {
+    console.error(`${LOG_PREFIX} Failed to read counts:`, err);
     return { heart: 0, fire: 0, bulb: 0 };
   }
 }
@@ -105,8 +107,9 @@ export async function GET(request: Request) {
     try {
       const ip = getClientIp(request);
       userVote = await getCurrentVote(getIpHash(ip), path);
-    } catch {
-      // silencioso
+    } catch (err) {
+      // Sem o voto atual, o botão só aparece desmarcado: não vale quebrar o GET.
+      console.error(`${LOG_PREFIX} Failed to read current vote:`, err);
     }
   }
 
@@ -166,7 +169,7 @@ export async function POST(request: Request) {
 
     return Response.json({ ok: true, userVote });
   } catch (err) {
-    console.error("[Reactions API]", err);
+    console.error(LOG_PREFIX, err);
     return Response.json({ ok: true });
   }
 }

@@ -75,10 +75,8 @@ export function useGlobalSearch() {
     () =>
       SEARCH_ITEMS.map((item) => ({
         ...item,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        title: t(item.titleKey as any),
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        description: t(item.descriptionKey as any),
+        title: t(item.titleKey),
+        description: t(item.descriptionKey),
       })),
     [t],
   );

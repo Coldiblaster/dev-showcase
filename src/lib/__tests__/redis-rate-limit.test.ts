@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { createFailingRedis } from "@/test/failing-redis";
+
 import type { RateLimitConfig, RateLimitResult } from "../rate-limit";
 
 type RedisStub = {
@@ -33,20 +35,8 @@ function createInMemoryRedis(): RedisStub {
   };
 }
 
-function createFailingRedis(): RedisStub {
-  return {
-    pipeline: () => ({
-      incr: (): void => undefined,
-      expire: (): void => undefined,
-      exec: async (): Promise<unknown[]> => {
-        throw new Error("ECONNRESET");
-      },
-    }),
-  };
-}
-
 async function loadRateLimitAsync(
-  redis: RedisStub | null,
+  redis: unknown,
 ): Promise<(id: string, config: RateLimitConfig) => Promise<RateLimitResult>> {
   vi.resetModules();
   vi.doMock("@/lib/redis", () => ({ redis }));

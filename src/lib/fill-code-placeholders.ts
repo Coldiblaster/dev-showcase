@@ -13,7 +13,8 @@
  * Substitui placeholders `{{0}}`, `{{1}}`, … pelas mensagens obtidas via prefixo de chave i18n.
  *
  * @param code        - Código-fonte com placeholders `{{n}}`
- * @param getMessage  - Função que retorna a mensagem para uma chave (ex: `(k) => t(k as any)`)
+ * @param getMessage  - Função que retorna a mensagem para uma chave
+ *                      (ex: `(k) => t(k as "codeComments.0" | "codeComments.1")`)
  * @param keyPrefix   - Prefixo das chaves i18n (ex: `"codeComments"`)
  * @param count       - Número de placeholders (0 … count-1)
  *

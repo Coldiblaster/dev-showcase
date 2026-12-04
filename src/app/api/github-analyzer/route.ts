@@ -36,6 +36,7 @@ import { rateLimitAsync } from "@/lib/redis-rate-limit";
 // ---------------------------------------------------------------------------
 
 const MAX_BODY_SIZE = 2_000;
+const LOG_PREFIX = "[GitHub Analyzer API]";
 const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9-]{1,39}$/;
 
 // ---------------------------------------------------------------------------
@@ -195,7 +196,11 @@ export async function POST(request: Request) {
     ]);
 
     if (userRes.status === 404) return jsonError("GitHub user not found", 404);
-    if (!userRes.ok) return jsonError("GitHub API error", 502);
+    if (!userRes.ok) {
+      // 403 aqui quase sempre é o rate limit anônimo do GitHub (60 req/h por IP).
+      console.error(`${LOG_PREFIX} GitHub responded`, userRes.status);
+      return jsonError("GitHub API error", 502);
+    }
 
     const user = (await userRes.json()) as GithubUser;
     const repos = reposRes.ok ? ((await reposRes.json()) as GithubRepo[]) : [];
@@ -274,7 +279,10 @@ export async function POST(request: Request) {
       }),
     });
 
-    if (!response.ok) return jsonError("AI service error", 502);
+    if (!response.ok) {
+      console.error(`${LOG_PREFIX} OpenAI responded`, response.status);
+      return jsonError("AI service error", 502);
+    }
 
     const data = await response.json();
     const content = data.choices?.[0]?.message?.content;
@@ -286,12 +294,19 @@ export async function POST(request: Request) {
     try {
       raw = JSON.parse(content);
     } catch {
+      // O conteúdo não vai para o log: é derivado de dados de terceiros.
+      console.error(`${LOG_PREFIX} OpenAI returned invalid JSON`);
       return jsonError("Failed to parse AI response", 502);
     }
 
     const validated = analysisResponseSchema.safeParse(raw);
-    if (!validated.success)
+    if (!validated.success) {
+      console.error(
+        `${LOG_PREFIX} OpenAI response outside schema:`,
+        validated.error.issues.map((issue) => issue.path.join(".")),
+      );
       return jsonError("Invalid AI response structure", 502);
+    }
 
     // 9. Retornar dados do perfil + análise sanitizados
     const result = sanitizeOutput({
@@ -324,7 +339,8 @@ export async function POST(request: Request) {
       status: 200,
       headers: secureJsonHeaders(),
     });
-  } catch {
+  } catch (err) {
+    console.error(`${LOG_PREFIX} Unexpected error:`, err);
     return jsonError("Internal server error", 500);
   }
 }

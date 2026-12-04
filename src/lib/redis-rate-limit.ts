@@ -63,7 +63,7 @@ export async function rateLimitAsync(
     // Falha temporária do Redis não pode derrubar a rota: segue limitando em
     // memória e deixa rastro no log. O IP não é logado (dado pessoal).
     console.warn(
-      `[rate-limit] Redis indisponível para "${config.prefix}", usando limite em memória:`,
+      `[Rate Limit] Redis unavailable for "${config.prefix}", falling back to in-memory:`,
       error instanceof Error ? error.message : error,
     );
     return inMemoryRateLimit(identifier, config);

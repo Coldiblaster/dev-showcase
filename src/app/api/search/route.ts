@@ -16,6 +16,7 @@ import { rateLimitAsync } from "@/lib/redis-rate-limit";
 
 const SEARCH_KEY = "stats:searches";
 const MAX_TERMS = 8;
+const LOG_PREFIX = "[Search API]";
 
 const postSchema = z.object({
   term: z
@@ -37,7 +38,9 @@ export async function GET() {
         },
       },
     );
-  } catch {
+  } catch (err) {
+    // Sem ranking, o cliente mostra os termos padrão: a busca segue funcionando.
+    console.error(`${LOG_PREFIX} Failed to read popular terms:`, err);
     return Response.json({ terms: [] });
   }
 }
@@ -64,7 +67,8 @@ export async function POST(request: Request) {
 
     await redis.zincrby(SEARCH_KEY, 1, parsed.data.term);
     return Response.json({ ok: true });
-  } catch {
+  } catch (err) {
+    console.error(`${LOG_PREFIX} Failed to track term:`, err);
     return Response.json({ ok: true });
   }
 }

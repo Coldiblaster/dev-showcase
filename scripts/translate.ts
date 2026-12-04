@@ -188,38 +188,38 @@ function flatten(
   return res;
 }
 
+type JsonTree = Record<string, unknown>;
+
 /**
- * Desfazer flatten de um dicionário com chaves em notação com pontos
- * e recriar o objeto aninhado.
+ * Inverso de `flatten`: recria o objeto aninhado a partir de chaves com ponto,
+ * incluindo arrays em notação de colchete (`items[0].description`).
  * @param dict Dicionário achatado
  */
-// Novo unflatten que reconstrói arrays de objetos
-function unflatten(dict: Record<string, unknown>): Record<string, unknown> {
-  const result: Record<string, unknown> = {};
+function unflatten(dict: Record<string, unknown>): JsonTree {
+  const result: JsonTree = {};
   for (const k of Object.keys(dict)) {
-    // Detecta paths de array: ex: items[0].description
     const parts = k.split(/\.(?![^\[]*\])/g); // split ignorando pontos dentro de []
-    let cur: any = result;
+    let cur: JsonTree = result;
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i];
+      const isLast = i === parts.length - 1;
       const arrayMatch = part.match(/(.+)\[(\d+)\]$/);
       if (arrayMatch) {
         const arrKey = arrayMatch[1];
         const arrIdx = parseInt(arrayMatch[2], 10);
         if (!cur[arrKey]) cur[arrKey] = [];
-        if (!cur[arrKey][arrIdx]) cur[arrKey][arrIdx] = {};
-        if (i === parts.length - 1) {
-          cur[arrKey][arrIdx] = dict[k];
+        const arr = cur[arrKey] as unknown[];
+        if (isLast) {
+          arr[arrIdx] = dict[k];
         } else {
-          cur = cur[arrKey][arrIdx];
+          if (!arr[arrIdx]) arr[arrIdx] = {};
+          cur = arr[arrIdx] as JsonTree;
         }
+      } else if (isLast) {
+        cur[part] = dict[k];
       } else {
-        if (i === parts.length - 1) {
-          cur[part] = dict[k];
-        } else {
-          if (!cur[part]) cur[part] = {};
-          cur = cur[part];
-        }
+        if (!cur[part]) cur[part] = {};
+        cur = cur[part] as JsonTree;
       }
     }
   }
