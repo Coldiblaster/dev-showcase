@@ -44,12 +44,27 @@ export function GitHubStatsSection() {
           </div>
         )}
 
+        {/* Sem os números, o perfil continua a um clique: a seção não some
+            porque a navbar e a busca apontam para #github. */}
         {error && !loading && (
-          <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
-            <p className="mb-4">{t("error")}</p>
-            <Button variant="outline" size="sm" onClick={retry}>
-              <RefreshCw className="mr-2 h-4 w-4" /> {t("retry")}
-            </Button>
+          <div className="flex flex-col items-center justify-center gap-4 py-12 text-center text-muted-foreground">
+            <p>{t("error")}</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button asChild size="sm">
+                <a
+                  href={PERSONAL.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("viewProfile")}
+                  <ExternalLink className="ml-2 h-3.5 w-3.5" aria-hidden />
+                </a>
+              </Button>
+              <Button variant="ghost" size="sm" onClick={retry}>
+                <RefreshCw className="mr-2 h-4 w-4" aria-hidden />
+                {t("retry")}
+              </Button>
+            </div>
           </div>
         )}
 
