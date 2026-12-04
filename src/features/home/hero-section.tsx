@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { HeroReveal } from "@/components/hero-reveal";
 import { HeroSection } from "@/components/hero-section";
 import { Button } from "@/components/ui/button";
 import { useSiteStats } from "@/hooks/use-site-stats";
@@ -34,32 +35,22 @@ export function HomeHeroSection() {
         description={""}
         showBackLink={false}
         badgeSlot={
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-4 md:mb-6"
-          >
+          <HeroReveal delay={0.2} className="mb-4 md:mb-6">
             <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary md:px-4 md:py-1.5 md:text-sm">
               {t("greeting")}
             </span>
-          </motion.div>
+          </HeroReveal>
         }
         titleSlot={
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mb-3 text-balance text-3xl font-bold tracking-tight text-foreground md:mb-4 md:text-5xl lg:text-7xl"
-          >
-            {t("name")}
-          </motion.h1>
+          <HeroReveal delay={0.3}>
+            <h1 className="mb-3 text-balance text-3xl font-bold tracking-tight text-foreground md:mb-4 md:text-5xl lg:text-7xl">
+              {t("name")}
+            </h1>
+          </HeroReveal>
         }
         descriptionSlot={
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
+          <HeroReveal
+            delay={0.5}
             className="mx-auto mb-6 max-w-2xl space-y-2 md:mb-10 md:space-y-4"
           >
             <p className="text-sm leading-relaxed text-muted-foreground md:text-base lg:text-lg">
@@ -71,13 +62,11 @@ export function HomeHeroSection() {
             <p className="text-xs italic leading-relaxed text-muted-foreground/80 md:text-sm">
               {t("description.mission")}
             </p>
-          </motion.div>
+          </HeroReveal>
         }
         ctaSlot={
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
+          <HeroReveal
+            delay={0.6}
             className="mb-6 flex flex-col items-center justify-center gap-3 sm:flex-row md:mb-12 md:gap-4"
           >
             <Button
@@ -97,13 +86,12 @@ export function HomeHeroSection() {
             >
               {t("secondary")}
             </Button>
-          </motion.div>
+          </HeroReveal>
         }
         cvSlot={
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
+          <HeroReveal
+            delay={0.7}
+            slide={false}
             className="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:mb-8 md:gap-x-6"
           >
             <a
@@ -123,13 +111,12 @@ export function HomeHeroSection() {
               <Star className="h-3 w-3 md:h-3.5 md:w-3.5" />
               {t("starOnGitHub")}
             </a>
-          </motion.div>
+          </HeroReveal>
         }
         statsSlot={
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
+          <HeroReveal
+            delay={0.8}
+            slide={false}
             className="mb-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-[11px] text-muted-foreground sm:gap-x-3 sm:gap-y-0 md:mb-8 md:gap-x-5 md:text-sm"
           >
             {hasStats && (
@@ -180,13 +167,12 @@ export function HomeHeroSection() {
               </span>
               {t("stats.opensource")}
             </span>
-          </motion.div>
+          </HeroReveal>
         }
         socialSlot={
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
+          <HeroReveal
+            delay={0.9}
+            slide={false}
             className="flex items-center justify-center gap-3 md:gap-4"
           >
             {[
@@ -219,7 +205,7 @@ export function HomeHeroSection() {
                 <Icon className="h-4 w-4" />
               </motion.a>
             ))}
-          </motion.div>
+          </HeroReveal>
         }
       />
       <motion.div

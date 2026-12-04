@@ -2,8 +2,8 @@ import { AlertTriangle, LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ReactNode } from "react";
 
-import { AnimatedSection } from "@/components/animated-section";
 import { BackLink } from "@/components/back-link";
+import { HeroReveal } from "@/components/hero-reveal";
 import { Badge } from "@/components/ui/badge";
 
 /**
@@ -63,11 +63,11 @@ export function HeroSection({
         </div>
         <div className="relative mx-auto max-w-4xl text-center">
           {showBackLink && (
-            <AnimatedSection>
+            <HeroReveal>
               <BackLink href={backHref} label={t("back")} />
-            </AnimatedSection>
+            </HeroReveal>
           )}
-          <AnimatedSection delay={0.1}>
+          <HeroReveal delay={0.1}>
             {badgeSlot ?? (
               <Badge
                 variant="outline"
@@ -77,15 +77,15 @@ export function HeroSection({
                 {badge}
               </Badge>
             )}
-          </AnimatedSection>
-          <AnimatedSection delay={0.15}>
+          </HeroReveal>
+          <HeroReveal delay={0.15}>
             {titleSlot ?? (
               <h1 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-6xl">
                 {title}
               </h1>
             )}
-          </AnimatedSection>
-          <AnimatedSection delay={0.2}>
+          </HeroReveal>
+          <HeroReveal delay={0.2}>
             {subtitle && (
               <p className="mb-2 font-mono text-xs text-primary md:mb-4 md:text-base">
                 {subtitle}
@@ -96,14 +96,14 @@ export function HeroSection({
                 {description}
               </p>
             )}
-          </AnimatedSection>
+          </HeroReveal>
           {ctaSlot}
           {cvSlot}
           {statsSlot}
           {socialSlot}
           {children}
           {warning && (
-            <AnimatedSection delay={0.25}>
+            <HeroReveal delay={0.25}>
               <div className="mx-auto max-w-2xl rounded-xl border border-amber-500/20 bg-amber-500/5 px-5 py-4">
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
@@ -112,7 +112,7 @@ export function HeroSection({
                   </p>
                 </div>
               </div>
-            </AnimatedSection>
+            </HeroReveal>
           )}
         </div>
       </section>
