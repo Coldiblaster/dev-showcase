@@ -10,6 +10,9 @@ export default defineConfig({
     include: ["**/*.{test,spec}.{ts,tsx}"],
     exclude: ["**/node_modules/**"],
     fileParallelism: false,
+    // next-intl importa "next/navigation" sem extensão, o que o ESM do Node
+    // não resolve; processado pelo Vite, o import funciona.
+    server: { deps: { inline: ["next-intl"] } },
     coverage: {
       provider: "v8",
       reporter: ["text", "lcov", "html"],

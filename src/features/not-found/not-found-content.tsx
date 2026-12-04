@@ -2,11 +2,11 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, BookOpen, Home, Terminal } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/i18n/navigation";
 
 const FLOATING_SYMBOLS = [
   "</>",

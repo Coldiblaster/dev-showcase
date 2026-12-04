@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Flame, TrendingUp } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+
+import { Link } from "@/lib/i18n/navigation";
 
 interface SubmenuItemProps {
   icon: React.ElementType;

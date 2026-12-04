@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   type KeyboardEvent,
@@ -14,6 +13,7 @@ import {
 
 import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { MAX_USER_MESSAGES } from "@/lib/chat/limits";
+import { usePathname } from "@/lib/i18n/navigation";
 
 import { ChatHeader } from "./chat-header";
 import { ChatInput } from "./chat-input";

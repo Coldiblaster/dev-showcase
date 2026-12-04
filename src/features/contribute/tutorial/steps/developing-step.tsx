@@ -1,10 +1,10 @@
 "use client";
 
 import { CheckCircle2, Code2 } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/i18n/navigation";
 
 import { FaqSection } from "../faq-section";
 import { TutorialStep } from "../tutorial-step";

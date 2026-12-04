@@ -1,6 +1,5 @@
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight, Flame, TrendingUp } from "lucide-react";
-import Link from "next/link";
 import { getMessages, getTranslations } from "next-intl/server";
 
 import { HeroReveal } from "@/components/hero-reveal";
@@ -9,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { type ContentCategory, getContentByCategory } from "@/data/content";
 import { getCategoryBadgePaths } from "@/lib/get-popular-slugs";
+import { Link } from "@/lib/i18n/navigation";
 
 interface ContentListingPageProps {
   category: ContentCategory;

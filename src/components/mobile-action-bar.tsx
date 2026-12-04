@@ -14,19 +14,17 @@ import {
   Search,
   Terminal,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
 import {
-  getCookieName,
   isSupportedLocale,
   type Locale,
   localeCode,
   locales,
   LOCALES_CONFIG,
 } from "@/lib/i18n";
-import { getLocaleCookie, setLocaleCookie } from "@/lib/i18n/cookie";
+import { usePathname, useRouter } from "@/lib/i18n/navigation";
 
 const SCROLL_THRESHOLD = 200;
 const FOCUS_STORAGE_KEY = "focus-mode-enabled";
@@ -36,21 +34,12 @@ export function MobileActionBar() {
   const t = useTranslations("global");
   const locale = useLocale() as Locale;
   const router = useRouter();
+  const pathname = usePathname();
 
   const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [clientLocale, setClientLocale] = useState<Locale | null>(null);
   const [focusActive, setFocusActive] = useState(false);
-
-  useEffect(() => {
-    try {
-      const c = getLocaleCookie(getCookieName());
-      if (c && isSupportedLocale(c)) setClientLocale(c);
-    } catch {
-      /* ignore */
-    }
-  }, []);
 
   useEffect(() => {
     try {
@@ -112,16 +101,14 @@ export function MobileActionBar() {
 
   const changeLocale = useCallback(
     (newLocale: Locale) => {
-      if (!isSupportedLocale(newLocale)) return;
-      setLocaleCookie(getCookieName(), newLocale);
-      setClientLocale(newLocale);
       setLangOpen(false);
-      router.refresh();
+      if (!isSupportedLocale(newLocale) || newLocale === locale) return;
+      router.replace(pathname, { locale: newLocale, scroll: false });
     },
-    [router],
+    [router, pathname, locale],
   );
 
-  const active = (clientLocale ?? locale) as Locale;
+  const active: Locale = locale;
 
   const barActions = [
     {

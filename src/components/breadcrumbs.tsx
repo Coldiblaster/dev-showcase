@@ -1,8 +1,8 @@
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import type { BreadcrumbCrumb } from "@/components/json-ld";
+import { Link } from "@/lib/i18n/navigation";
 
 interface BreadcrumbsProps {
   /** Mesmo caminho passado ao `BreadcrumbJsonLd`, da home até a página atual. */

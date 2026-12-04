@@ -67,11 +67,3 @@ export const COOKIE_NAME = "devshowcase_locale";
 export function isSupportedLocale(v?: string): v is Locale {
   return SUPPORTED_LOCALES.includes(v as Locale);
 }
-
-/**
- * Retorna o nome do cookie usado para persistir o locale escolhido.
- * @returns Nome do cookie (devshowcase_locale)
- */
-export function getCookieName(): string {
-  return COOKIE_NAME;
-}

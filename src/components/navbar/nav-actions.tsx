@@ -2,13 +2,13 @@
 
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { GlobalSearch } from "@/components/global-search";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { CHANGELOG } from "@/data/changelog";
+import { Link } from "@/lib/i18n/navigation";
+import { usePathname } from "@/lib/i18n/navigation";
 
 /** Data do lançamento mais recente para checar se é "novo" (< 14 dias). */
 const LATEST_DATE = new Date(CHANGELOG[0].date);

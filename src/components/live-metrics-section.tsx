@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { BarChart3, Eye, RefreshCw, TrendingUp, Users } from "lucide-react";
-import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
 import { AnimatedSection } from "@/components/animated-section";
@@ -11,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useSiteStats } from "@/hooks/use-site-stats";
 import { fadeUp, stagger } from "@/lib/animation-variants";
+import { Link } from "@/lib/i18n/navigation";
 
 /** Path seguro para uso em href (evita javascript:, data:, //). */
 function safePathForHref(path: string): string {

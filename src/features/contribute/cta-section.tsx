@@ -1,13 +1,13 @@
 "use client";
 
 import { BookOpen, ExternalLink, Github } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { AnimatedSection } from "@/components/animated-section";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { Button } from "@/components/ui/button";
 import { REPOS } from "@/lib/constants";
+import { Link } from "@/lib/i18n/navigation";
 
 /** Call-to-action final com links para GitHub, documentação e issues. */
 export function ContributeCtaSection() {

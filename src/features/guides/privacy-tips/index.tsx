@@ -1,13 +1,13 @@
 "use client";
 
 import { ShieldCheck } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { CTASection } from "@/components/cta-section";
 import { HeroSection } from "@/components/hero-section";
 import { SectionDivider } from "@/components/section-divider";
 import { SectionNav } from "@/components/section-nav";
+import { Link } from "@/lib/i18n/navigation";
 
 import { ChecklistSection } from "./checklist-section";
 import { ConsentSection } from "./consent-section";

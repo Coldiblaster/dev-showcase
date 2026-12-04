@@ -10,7 +10,6 @@ import {
   Shield,
   TestTube,
 } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { AnimatedSection } from "@/components/animated-section";
@@ -18,6 +17,7 @@ import { SectionWrapper } from "@/components/section-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { fadeUp, stagger } from "@/lib/animation-variants";
 import { REPOS } from "@/lib/constants";
+import { Link } from "@/lib/i18n/navigation";
 
 const STANDARDS = [
   { key: "commits", icon: GitCommitHorizontal },

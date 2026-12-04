@@ -1,12 +1,12 @@
 "use client";
 
 import { Cookie } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useCallback, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { type ConsentStatus, setConsent } from "@/lib/cookie-consent";
+import { Link } from "@/lib/i18n/navigation";
 
 /**
  * Banner de consentimento de cookies, exibido até o visitante aceitar ou

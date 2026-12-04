@@ -1,10 +1,10 @@
 "use client";
 
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 
 import { useBreadcrumbTrail } from "@/components/breadcrumb-context";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Link } from "@/lib/i18n/navigation";
 
 /**
  * Caminho de volta no topo do hero.

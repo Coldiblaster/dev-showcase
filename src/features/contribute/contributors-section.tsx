@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { Heart, RefreshCw, Users } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { AnimatedSection } from "@/components/animated-section";
@@ -12,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { fadeUp, stagger } from "@/lib/animation-variants";
 import { REPOS } from "@/lib/constants";
+import { Link } from "@/lib/i18n/navigation";
 
 import { useContributors } from "./use-contributors";
 

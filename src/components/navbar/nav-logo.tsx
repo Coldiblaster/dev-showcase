@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Code2 } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+
+import { Link } from "@/lib/i18n/navigation";
 
 export function NavLogo() {
   const t = useTranslations("global");

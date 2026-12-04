@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { useSectionInView } from "@/hooks/use-section-in-view";
+import { Link } from "@/lib/i18n/navigation";
 
 /**
  * Seção CTA final do i18n showcase.
@@ -29,9 +30,9 @@ export function CTASection() {
           {t("cta.description")}
         </p>
         <Button size="lg" asChild className="gap-2">
-          <a href="/implementacoes">
+          <Link href="/implementacoes">
             {t("cta.button")} <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
         </Button>
       </motion.div>
     </section>

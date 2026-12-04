@@ -1,13 +1,13 @@
 "use client";
 
 import { BarChart2, ExternalLink } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { AnimatedSection } from "@/components/animated-section";
 import { SectionHeader } from "@/components/section-header";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { useSiteStats } from "@/hooks/use-site-stats";
+import { Link } from "@/lib/i18n/navigation";
 
 /** Lista as páginas mais visitadas da plataforma. */
 export function TopPagesSection() {

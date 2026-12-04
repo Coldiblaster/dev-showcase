@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 import { ArrowLeft, type LucideIcon } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { AnimatedSection } from "@/components/animated-section";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/i18n/navigation";
 
 interface CTASectionProps {
   icon: LucideIcon;

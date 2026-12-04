@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   COOKIE_NAME,
   DEFAULT_LOCALE,
-  getCookieName,
   isSupportedLocale,
   SUPPORTED_LOCALES,
 } from "../config";
@@ -88,16 +87,6 @@ describe("i18n/config", () => {
       expect(isSupportedLocale("123")).toBe(false);
       expect(isSupportedLocale("pt_BR")).toBe(false);
       expect(isSupportedLocale("pt")).toBe(false);
-    });
-  });
-
-  describe("getCookieName()", () => {
-    it("deve retornar o nome correto do cookie", () => {
-      expect(getCookieName()).toBe("devshowcase_locale");
-    });
-
-    it("deve retornar o mesmo valor de COOKIE_NAME", () => {
-      expect(getCookieName()).toBe(COOKIE_NAME);
     });
   });
 });

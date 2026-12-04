@@ -11,7 +11,6 @@ import {
   Layers,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { AnimatedSection } from "@/components/animated-section";
@@ -19,6 +18,7 @@ import { SectionWrapper } from "@/components/section-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { fadeUp, stagger } from "@/lib/animation-variants";
+import { Link } from "@/lib/i18n/navigation";
 
 interface SubPage {
   icon: LucideIcon;

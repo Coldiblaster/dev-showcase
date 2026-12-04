@@ -1,9 +1,10 @@
 "use client";
 
 import Fuse from "fuse.js";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+import { useRouter } from "@/lib/i18n/navigation";
 
 import { SEARCH_ITEMS } from "./search-data";
 import type { ResolvedSearchResult } from "./types";

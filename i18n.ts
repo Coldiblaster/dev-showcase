@@ -1,15 +1,19 @@
-import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 
 import { loadMessages } from "@/lib/i18n/load-messages";
-import { formats, resolveLocale, SUPPORTED_LOCALES } from "@/lib/i18n/request";
+import { formats } from "@/lib/i18n/request";
+import { routing } from "@/lib/i18n/routing";
 
-export default getRequestConfig(async () => {
-  const locale = await resolveLocale();
-
-  if (!SUPPORTED_LOCALES.includes(locale)) {
-    notFound();
-  }
+/**
+ * O idioma vem do segmento `[locale]` da URL, resolvido pelo `src/proxy.ts`.
+ * Fora dele (API, `/og`, feed), cai no padrão.
+ */
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale;
+  const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
 
   return {
     locale,

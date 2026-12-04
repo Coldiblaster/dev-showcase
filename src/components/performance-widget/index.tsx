@@ -1,10 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useDragControls } from "framer-motion";
-import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { usePathname } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import type { PerfScoreKey } from "./types";

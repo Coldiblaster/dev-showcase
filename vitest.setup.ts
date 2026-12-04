@@ -21,6 +21,9 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
   usePathname: () => "/",
   notFound: vi.fn(),
+  // Importados pela navegação do next-intl (`@/lib/i18n/navigation`).
+  redirect: vi.fn(),
+  permanentRedirect: vi.fn(),
 }));
 
 // Mock next/font/google

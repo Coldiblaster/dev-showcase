@@ -10,10 +10,16 @@ export const SITE_AUTHOR = PERSONAL.fullName;
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 /** Imagem de compartilhamento padrão, gerada por `src/app/opengraph-image.tsx`. */
-const SHARE_IMAGE = {
+export const SHARE_IMAGE = {
   url: "/opengraph-image",
   ...SHARE_IMAGE_SIZE,
   alt: `${PERSONAL.name} — ${PERSONAL.role}`,
+} as const;
+
+/** Mesma imagem, pela rota `src/app/twitter-image.tsx`. */
+export const TWITTER_SHARE_IMAGE = {
+  ...SHARE_IMAGE,
+  url: "/twitter-image",
 } as const;
 
 /**

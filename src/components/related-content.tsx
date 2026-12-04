@@ -1,12 +1,12 @@
 "use client";
 
 import { BookOpen, Code2, Wrench } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { AnimatedSection } from "@/components/animated-section";
 import { CONTENT_ITEMS, type ContentCategory } from "@/data/content";
 import { getCategoryPath } from "@/lib/content-paths";
+import { Link } from "@/lib/i18n/navigation";
 
 interface RelatedContentProps {
   currentSlug: string;

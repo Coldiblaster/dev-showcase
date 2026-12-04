@@ -2,7 +2,6 @@
 
 import { motion, useInView } from "framer-motion";
 import { Code2, Github, Linkedin, Mail } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
@@ -10,6 +9,7 @@ import { NewsletterForm } from "@/components/newsletter-form";
 import { OnlineCounter } from "@/components/online-counter";
 import { Separator } from "@/components/ui/separator";
 import { PERSONAL } from "@/lib/constants";
+import { Link } from "@/lib/i18n/navigation";
 
 const SOCIAL_LINKS_BASE = [
   { icon: Github, href: PERSONAL.github, labelKey: "githubLabel" as const },
@@ -42,14 +42,14 @@ export function Footer() {
           transition={{ duration: 0.5 }}
           className="mb-8 flex flex-col items-center gap-6 sm:flex-row sm:justify-between"
         >
-          <a href="/" className="flex items-center gap-2 text-foreground">
+          <Link href="/" className="flex items-center gap-2 text-foreground">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
               <Code2 className="h-4 w-4 text-primary-foreground" />
             </div>
             <span className="font-mono text-sm font-bold tracking-tight">
               {"<VB />"}
             </span>
-          </a>
+          </Link>
 
           <div className="flex items-center gap-4">
             {SOCIAL_LINKS_BASE.map(({ icon: Icon, href, labelKey }) => {

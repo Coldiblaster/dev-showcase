@@ -9,13 +9,13 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
 import { AnimatedSection } from "@/components/animated-section";
 import { BackLink } from "@/components/back-link";
 import { Badge } from "@/components/ui/badge";
 import { CHANGELOG, type ChangelogEntryType } from "@/data/changelog";
+import { Link } from "@/lib/i18n/navigation";
 
 const TYPE_CONFIG: Record<
   ChangelogEntryType,

@@ -2,47 +2,36 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Globe } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
-  getCookieName,
   isSupportedLocale,
   type Locale,
   localeCode,
   locales,
   LOCALES_CONFIG,
 } from "@/lib/i18n";
-import { getLocaleCookie, setLocaleCookie } from "@/lib/i18n/cookie";
+import { usePathname, useRouter } from "@/lib/i18n/navigation";
 
+/**
+ * Seletor de idioma do desktop. Troca para a mesma página no outro idioma
+ * (`/dicas` → `/en/dicas`); o next-intl grava o cookie de idioma na troca.
+ */
 export function LanguageSwitcher() {
   const t = useTranslations("global");
   const locale = useLocale() as Locale;
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
-
-  // Client-visible locale (reflect persisted choice immediately)
-  const [clientLocale, setClientLocale] = useState<Locale | null>(null);
-
-  useEffect(() => {
-    try {
-      const c = getLocaleCookie(getCookieName());
-      if (c && isSupportedLocale(c)) setClientLocale(c);
-    } catch {
-      // ignore
-    }
-  }, []);
+  const pathname = usePathname();
 
   function changeLocale(newLocale: Locale) {
-    if (!isSupportedLocale(newLocale)) return;
-    setLocaleCookie(getCookieName(), newLocale);
-    setClientLocale(newLocale);
-    router.refresh();
+    if (!isSupportedLocale(newLocale) || newLocale === locale) return;
+    router.replace(pathname, { locale: newLocale, scroll: false });
   }
 
-  const active = (clientLocale ?? locale) as Locale;
+  const active: Locale = locale;
 
   return (
     <div className="relative">
