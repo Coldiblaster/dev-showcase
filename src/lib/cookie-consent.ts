@@ -9,6 +9,9 @@ export const COOKIE_CONSENT_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
 
 export type ConsentStatus = "accepted" | "rejected" | null;
 
+/** Evento disparado na janela quando o usuário muda o consentimento. */
+const CONSENT_CHANGE_EVENT = "devshowcase:consent-change";
+
 function getCookie(name: string): string | null {
   if (typeof document === "undefined") return null;
   try {
@@ -50,10 +53,21 @@ export function getConsent(): ConsentStatus {
 }
 
 /**
- * Define o consentimento e persiste no cookie.
+ * Define o consentimento, persiste no cookie e avisa quem assina
+ * `subscribeToConsent`.
  */
 export function setConsent(status: "accepted" | "rejected"): void {
   setCookie(COOKIE_CONSENT_NAME, status, COOKIE_CONSENT_MAX_AGE);
+  window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
+}
+
+/**
+ * Chama `onChange` sempre que o consentimento muda nesta aba. Retorna a
+ * função que cancela a assinatura, no formato de `useSyncExternalStore`.
+ */
+export function subscribeToConsent(onChange: () => void): () => void {
+  window.addEventListener(CONSENT_CHANGE_EVENT, onChange);
+  return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onChange);
 }
 
 /**
