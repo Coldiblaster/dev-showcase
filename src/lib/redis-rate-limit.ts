@@ -16,8 +16,9 @@ import {
 import { redis } from "@/lib/redis";
 
 /**
- * Verifica o rate limit via Redis. Cai silenciosamente para in-memory se Redis
- * estiver indisponível, garantindo zero downtime.
+ * Verifica o rate limit via Redis. Se o Redis não estiver configurado ou
+ * falhar, cai para o limiter em memória (com warning no log), garantindo que a
+ * rota continue respondendo e limitada.
  */
 export async function rateLimitAsync(
   identifier: string,
@@ -58,8 +59,13 @@ export async function rateLimitAsync(
       remaining: Math.max(0, config.limit - count),
       resetAt,
     };
-  } catch {
-    // Redis com falha temporária → fallback in-memory sem impacto
+  } catch (error) {
+    // Falha temporária do Redis não pode derrubar a rota: segue limitando em
+    // memória e deixa rastro no log. O IP não é logado (dado pessoal).
+    console.warn(
+      `[rate-limit] Redis indisponível para "${config.prefix}", usando limite em memória:`,
+      error instanceof Error ? error.message : error,
+    );
     return inMemoryRateLimit(identifier, config);
   }
 }
