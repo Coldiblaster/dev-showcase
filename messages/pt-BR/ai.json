@@ -1,23 +1,23 @@
 {
   "title": "IA no Desenvolvimento",
   "subtitle": "Como uso IA no dia a dia",
-  "description": "IA deixou de ser hype e virou ferramenta essencial no meu workflow. Uso diariamente pra acelerar desenvolvimento, escrever codigo melhor e resolver problemas complexos mais rapido.",
+  "description": "IA deixou de ser hype e virou ferramenta essencial no meu workflow. Uso diariamente pra acelerar desenvolvimento, escrever código melhor e resolver problemas complexos mais rápido.",
   "features": [
     {
       "title": "v0 by Vercel",
-      "description": "Gero componentes React/Next.js completos com prompts descritivos. Economizo horas de boilerplate e foco em logica de negocio ao inves de escrever HTML/CSS do zero."
+      "description": "Gero componentes React/Next.js completos com prompts descritivos. Economizo horas de boilerplate e foco em lógica de negócio em vez de escrever HTML/CSS do zero."
     },
     {
       "title": "GitHub Copilot",
-      "description": "Autocomplete inteligente que escreve funcoes inteiras, testes e documentacao. Aprende meus padroes e sugere solucoes que seguem as convencoes do projeto."
+      "description": "Autocomplete inteligente que escreve funções inteiras, testes e documentação. Aprende meus padrões e sugere soluções que seguem as convenções do projeto."
     },
     {
       "title": "Vercel AI SDK",
-      "description": "Integro chatbots, streaming de respostas e geracao de texto em apps Next.js. Uso em features como traducao automatica, sugestoes de conteudo e assistentes contextuais."
+      "description": "Integro chatbots, streaming de respostas e geração de texto em apps Next.js. Uso em features como tradução automática, sugestões de conteúdo e assistentes contextuais."
     },
     {
       "title": "Prompt Engineering",
-      "description": "Sei estruturar prompts eficientes: contexto claro, exemplos, restricoes e formato de saida. Isso garante respostas consistentes e reduz iteracoes."
+      "description": "Sei estruturar prompts eficientes: contexto claro, exemplos, restrições e formato de saída. Isso garante respostas consistentes e reduz iterações."
     }
   ],
   "tryChat": "Testar o Chatbot",
@@ -26,6 +26,6 @@
     "title": "Como uso Vercel AI SDK em projetos",
     "description": "Chatbot com streaming de respostas usando AI SDK + OpenAI",
     "codeComment": "// Route Handler para chat com streaming",
-    "codeSystemPrompt": "Voce e um assistente que ajuda devs."
+    "codeSystemPrompt": "Você é um assistente que ajuda devs."
   }
 }
