@@ -312,12 +312,13 @@ export async function GET(request: Request) {
 
     return jsonResponse(scores, "api", undefined, undefined, metrics);
   } catch (err) {
+    // O detalhe fica no log do servidor; o cliente recebe só o motivo genérico.
     console.error("[Lighthouse API]", err);
     return jsonResponse(
       FALLBACK_SCORES,
       "fallback",
       "public, s-maxage=300",
-      err instanceof Error ? err.message : "Erro ao chamar Google API",
+      "Erro ao chamar Google API",
     );
   }
 }

@@ -38,7 +38,7 @@ async function getSource(
   return body.source;
 }
 
-describe("GET /api/lighthouse?refresh=1", () => {
+describe("GET /api/lighthouse", () => {
   const pageSpeed = vi.fn(
     async (): Promise<Response> => Response.json(PAGE_SPEED_BODY),
   );
@@ -53,9 +53,10 @@ describe("GET /api/lighthouse?refresh=1", () => {
     vi.doUnmock("@/lib/redis");
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
-  it("vai ao PageSpeed até o limite e depois responde do cache", async () => {
+  it("refresh vai ao PageSpeed até o limite e depois responde do cache", async () => {
     const route: LighthouseRoute = await loadRoute();
 
     const sources: LighthouseResponse["source"][] = [];
@@ -67,7 +68,7 @@ describe("GET /api/lighthouse?refresh=1", () => {
     expect(pageSpeed).toHaveBeenCalledTimes(3);
   });
 
-  it("o limite é por IP: outro visitante ainda consegue atualizar", async () => {
+  it("o limite do refresh é por IP: outro visitante ainda consegue atualizar", async () => {
     const route: LighthouseRoute = await loadRoute();
     for (let i = 0; i < 4; i++) {
       await route.GET(lighthouseRequest("refresh=1"));
@@ -89,5 +90,22 @@ describe("GET /api/lighthouse?refresh=1", () => {
 
     expect(source).toBe("memory");
     expect(pageSpeed).toHaveBeenCalledTimes(1);
+  });
+
+  it("quando o PageSpeed falha, não devolve o erro interno ao cliente", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    pageSpeed.mockRejectedValueOnce(
+      new Error("connect ECONNREFUSED 10.0.0.12:443 key=test-key"),
+    );
+    const route: LighthouseRoute = await loadRoute();
+
+    const body = (await (
+      await route.GET(lighthouseRequest("path=/stats"))
+    ).json()) as LighthouseResponse;
+
+    expect(body.source).toBe("fallback");
+    expect(JSON.stringify(body)).not.toContain("ECONNREFUSED");
+    expect(JSON.stringify(body)).not.toContain("test-key");
+    expect(console.error).toHaveBeenCalled();
   });
 });
