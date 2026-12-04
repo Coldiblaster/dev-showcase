@@ -17,12 +17,15 @@ export const FILE_STRUCTURE_TREE = `messages/
 ├── en/                 # Gerado automaticamente
 └── es/                 # Gerado automaticamente
 
-src/i18n/
+src/lib/i18n/
 ├── config.ts           # Locales suportados
-├── routing.ts          # Config next-intl
-├── request.ts          # Resolver locale (cookie)
+├── routing.ts          # Prefixo por idioma (/en/...) + cookie
+├── navigation.ts       # Link e router que mantem o idioma
+├── paths.ts            # URL de cada idioma (hreflang, sitemap)
 ├── load-messages.ts    # Carregar JSONs
-└── types.d.ts          # TypeScript autocomplete`;
+└── types.d.ts          # TypeScript autocomplete
+
+src/proxy.ts            # Resolve o idioma pela URL`;
 
 /**
  * Returns the .env.local example with the translated "get key" message.
