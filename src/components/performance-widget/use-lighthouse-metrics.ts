@@ -29,7 +29,7 @@ function lighthouseMetricsToVitals(m: LighthouseMetrics): PerfMetric[] {
       unit: "ms",
       description: "",
       thresholds: { good: 2500, needs: 4000 },
-      higherIsBetter: true,
+      higherIsBetter: false,
     });
   }
   if (m.fcp != null) {
@@ -40,7 +40,7 @@ function lighthouseMetricsToVitals(m: LighthouseMetrics): PerfMetric[] {
       unit: "ms",
       description: "",
       thresholds: { good: 1800, needs: 3000 },
-      higherIsBetter: true,
+      higherIsBetter: false,
     });
   }
   if (m.ttfb != null) {
@@ -51,7 +51,7 @@ function lighthouseMetricsToVitals(m: LighthouseMetrics): PerfMetric[] {
       unit: "ms",
       description: "",
       thresholds: { good: 800, needs: 1800 },
-      higherIsBetter: true,
+      higherIsBetter: false,
     });
   }
   if (m.cls != null) {

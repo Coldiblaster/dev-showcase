@@ -39,7 +39,7 @@ function collectMetrics(getLcpMs: () => number | null): PerfMetricsData | null {
         unit: "ms",
         description: "",
         thresholds: { good: 1800, needs: 3000 },
-        higherIsBetter: true,
+        higherIsBetter: false,
       },
       {
         label: "",
@@ -48,7 +48,7 @@ function collectMetrics(getLcpMs: () => number | null): PerfMetricsData | null {
         unit: "ms",
         description: "",
         thresholds: { good: 800, needs: 1800 },
-        higherIsBetter: true,
+        higherIsBetter: false,
       },
       {
         label: "",
@@ -57,7 +57,7 @@ function collectMetrics(getLcpMs: () => number | null): PerfMetricsData | null {
         unit: "ms",
         description: "",
         thresholds: { good: 2500, needs: 4000 },
-        higherIsBetter: true,
+        higherIsBetter: false,
       },
       {
         label: "",
@@ -68,7 +68,7 @@ function collectMetrics(getLcpMs: () => number | null): PerfMetricsData | null {
         unit: "ms",
         description: "",
         thresholds: { good: 1500, needs: 3500 },
-        higherIsBetter: true,
+        higherIsBetter: false,
       },
     ];
 
@@ -101,7 +101,7 @@ const FALLBACK: PerfMetricsData = {
       unit: "ms",
       description: "",
       thresholds: { good: 1800, needs: 3000 },
-      higherIsBetter: true,
+      higherIsBetter: false,
     },
     {
       label: "",
@@ -110,7 +110,7 @@ const FALLBACK: PerfMetricsData = {
       unit: "ms",
       description: "",
       thresholds: { good: 800, needs: 1800 },
-      higherIsBetter: true,
+      higherIsBetter: false,
     },
     {
       label: "",
@@ -119,7 +119,7 @@ const FALLBACK: PerfMetricsData = {
       unit: "ms",
       description: "",
       thresholds: { good: 2500, needs: 4000 },
-      higherIsBetter: true,
+      higherIsBetter: false,
     },
     {
       label: "",
@@ -128,7 +128,7 @@ const FALLBACK: PerfMetricsData = {
       unit: "ms",
       description: "",
       thresholds: { good: 1500, needs: 3500 },
-      higherIsBetter: true,
+      higherIsBetter: false,
     },
   ],
 };
