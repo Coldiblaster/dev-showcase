@@ -36,9 +36,9 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="relative px-6 py-16 md:py-32" ref={ref}>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,hsl(var(--primary)/0.06),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,color-mix(in_oklab,var(--color-primary)_6%,transparent),transparent_60%)]" />
 
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto max-w-6xl">
         {/* Header */}
         <div className="mb-8 text-center md:mb-16">
           <motion.span

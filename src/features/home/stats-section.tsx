@@ -27,7 +27,7 @@ export function StatsSection() {
       ref={ref}
       className="relative border-y border-border/40 bg-muted/20 px-4 py-12 md:px-6 md:py-16"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
           {stats.map((stat, index) => {
             const Icon = iconList[index] ?? Code2;

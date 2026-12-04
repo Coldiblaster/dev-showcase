@@ -3,10 +3,12 @@
   "subtitle": "Trabalhos em destaque",
   "viewCode": "Ver Código",
   "viewSite": "Ver Site",
+  "showAll": "Ver todos os {count} projetos",
+  "showLess": "Mostrar menos",
   "items": [
     {
       "title": "Evolufin",
-      "description": "Plataforma de finanças pessoais (beta) que estou construindo em público, do front ao back: receitas e despesas, dashboard, gamificação com missões e uso compartilhado entre usuários, além do Evolu IA, um assistente financeiro que usa tools sobre os dados do usuário. Assinaturas com Stripe, back-end NestJS com DDD e testes E2E com Playwright em mobile, tablet e desktop.",
+      "description": "Finanças pessoais (beta) com gamificação, assinatura via Stripe e o Evolu IA, um assistente financeiro com tools.",
       "tags": [
         "Next.js 16",
         "React 19",
@@ -21,7 +23,7 @@
     },
     {
       "title": "Fagulha 3D",
-      "description": "Plataforma full stack que desenvolvi para gerir minha marca de impressão 3D: orçamentos, pedidos, catálogo público e estúdio de posts. Tem prévia 3D do modelo com Three.js, sugestões de nome com a API do Claude, processamento de imagem no navegador (ONNX Runtime) e integração com a impressora via MQTT.",
+      "description": "Gestão da minha marca de impressão 3D: pedidos, catálogo, prévia 3D com Three.js e impressora integrada via MQTT.",
       "tags": [
         "Next.js 16",
         "React 19",
@@ -36,7 +38,7 @@
     },
     {
       "title": "Dev Showcase",
-      "description": "Plataforma de portfólio e conteúdo técnico com i18n (4 idiomas), SEO avançado, chatbot IA, busca global e implementações reais. O site que você está acessando agora.",
+      "description": "Portfólio e conteúdo técnico em 4 idiomas, com chatbot IA e busca global. O site que você está vendo agora.",
       "tags": [
         "Next.js 16",
         "React 19",
@@ -50,7 +52,7 @@
     },
     {
       "title": "Azul Seguros",
-      "description": "Azul Seguro Auto por Assinatura é o seguro para o seu carro por assinatura mensal. Plataforma completa com fluxo de contratação.",
+      "description": "Seguro auto por assinatura mensal, com todo o fluxo de contratação online.",
       "tags": [
         "React",
         "Next.js",
@@ -64,7 +66,7 @@
     },
     {
       "title": "Auto Fácil Itaú",
-      "description": "Seguro Auto Fácil é um produto da Azul Seguros em parceria com o Itaú. Seguro para carro por assinatura mensal com UX simplificada.",
+      "description": "Seguro auto por assinatura da Azul Seguros em parceria com o Itaú, com contratação simplificada.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -77,7 +79,7 @@
     },
     {
       "title": "Rio Card Mais",
-      "description": "Sistema de busca de pontos de atendimento mais próximos do usuário, com mapa interativo e filtros avançados.",
+      "description": "Busca dos pontos de atendimento mais próximos, com mapa interativo e filtros.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -92,7 +94,7 @@
     },
     {
       "title": "Mind Schedule",
-      "description": "Painel administrativo onde profissionais cadastram negócios, configuram horários, definem serviços e valores. Integra autenticação via Clerk, sugestões por IA e deploy na Vercel.",
+      "description": "Painel para profissionais cadastrarem negócio, horários, serviços e preços, com sugestões por IA.",
       "tags": [
         "Next.js 15",
         "TypeScript",
@@ -106,7 +108,7 @@
     },
     {
       "title": "Safira Energia",
-      "description": "Landing page criada para disponibilizar os serviços prestados pela Safira Energia, com design moderno e integrações.",
+      "description": "Landing page que apresenta os serviços da Safira Energia.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -119,7 +121,7 @@
     },
     {
       "title": "UChallenger",
-      "description": "Plataforma inovadora que otimiza o tempo dos jogadores, permitindo que obtenham lucratividade a qualquer momento em competições online.",
+      "description": "Plataforma de competições online em que jogadores podem lucrar a qualquer hora.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -134,14 +136,14 @@
     },
     {
       "title": "Stellantis Financiamentos APP",
-      "description": "Portal do Cliente Stellantis Financiamentos: plataforma para gerenciamento completo de financiamentos, pagamentos seguros e consulta de parcelas.",
+      "description": "App do cliente para acompanhar financiamentos, consultar parcelas e pagar com segurança.",
       "tags": ["TypeScript", "React Native", "Native Base"],
       "image": "/portfolio/stellantis-financiamentos-app.webp",
       "link": "https://play.google.com/store/apps/details?id=com.app.plataforma.digital&hl=pt_BR"
     },
     {
       "title": "Stellantis Financial",
-      "description": "Soluções completas para consumidor final e concessionárias de financiamentos, seguros e consórcios.",
+      "description": "Financiamentos, seguros e consórcios para consumidor final e concessionárias.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -155,14 +157,14 @@
     },
     {
       "title": "Stellantis Seguros",
-      "description": "Produto focado em cotações de seguros de automóveis com fluxo intuitivo e design limpo.",
+      "description": "Cotação de seguro auto com fluxo direto e design limpo.",
       "tags": ["Next.js", "TypeScript", "Tailwind", "Radix UI", "Storybook"],
       "image": "/portfolio/stellantis-seguros.webp",
       "link": "https://www.stellantisseguros.com.br/"
     },
     {
       "title": "Dynamic Form Builder",
-      "description": "Aplicação para criação e resposta de formulários dinâmicos com perguntas condicionais, múltiplos tipos de resposta e painel de visualização.",
+      "description": "Criação de formulários dinâmicos com perguntas condicionais e painel de respostas.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -174,7 +176,7 @@
     },
     {
       "title": "GoBarber",
-      "description": "Plataforma completa de agendamento para barbearias com backend em Node.js (TDD, Clean Architecture, SOLID) e frontend React.",
+      "description": "Agendamento para barbearias: API em Node.js com TDD e Clean Architecture, front em React.",
       "tags": ["React", "Node.js", "TypeScript", "Styled Components", "TDD"],
       "github": "https://github.com/Coldiblaster/go-barber-web"
     }

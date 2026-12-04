@@ -78,7 +78,7 @@ export function Footer() {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-8"
+          className="mb-8 max-w-md"
         >
           <NewsletterForm />
         </motion.div>

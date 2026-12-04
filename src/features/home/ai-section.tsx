@@ -29,7 +29,7 @@ export function AISection() {
 
   return (
     <section id="ai" className="relative px-6 py-16 md:py-32" ref={ref}>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.04),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--color-primary)_4%,transparent),transparent_60%)]" />
 
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-8 text-center md:mb-16">

@@ -3,10 +3,12 @@
   "subtitle": "Featured works",
   "viewCode": "View Code",
   "viewSite": "View Site",
+  "showAll": "See all {count} projects",
+  "showLess": "Show less",
   "items": [
     {
       "title": "Evolufin",
-      "description": "Personal finance platform (beta) I'm building in public, front to back: income and expenses, dashboard, gamification with missions and shared use between users, plus Evolu IA, a financial assistant that uses tools over the user's data. Subscriptions with Stripe, NestJS back end with DDD and Playwright E2E tests on mobile, tablet and desktop.",
+      "description": "Personal finance app (beta) with gamification, Stripe subscriptions and Evolu IA, an AI financial assistant with tools.",
       "tags": [
         "Next.js 16",
         "React 19",
@@ -21,7 +23,7 @@
     },
     {
       "title": "Fagulha 3D",
-      "description": "Full stack platform I built to run my 3D printing brand: quotes, orders, a public catalog and a post studio. It features 3D model previews with Three.js, name suggestions with the Claude API, in-browser image processing (ONNX Runtime) and printer integration via MQTT.",
+      "description": "Management for my 3D printing brand: orders, catalog, 3D preview with Three.js and a printer integrated via MQTT.",
       "tags": [
         "Next.js 16",
         "React 19",
@@ -36,7 +38,7 @@
     },
     {
       "title": "Dev Showcase",
-      "description": "Portfolio and technical content platform with i18n (4 languages), advanced SEO, AI chatbot, global search and real implementations. The site you are browsing right now.",
+      "description": "Portfolio and technical content in 4 languages, with an AI chatbot and global search. The site you are on right now.",
       "tags": [
         "Next.js 16",
         "React 19",
@@ -50,7 +52,7 @@
     },
     {
       "title": "Azul Seguros",
-      "description": "Azul Auto Insurance by Subscription is a monthly car insurance plan. Complete platform with subscription flow.",
+      "description": "Monthly subscription car insurance, with the whole purchase flow online.",
       "tags": [
         "React",
         "Next.js",
@@ -64,7 +66,7 @@
     },
     {
       "title": "Auto Fácil Itaú",
-      "description": "Auto Fácil is a product by Azul Seguros in partnership with Itaú. Monthly car insurance with simplified UX.",
+      "description": "Subscription car insurance by Azul Seguros in partnership with Itaú, with a simplified purchase flow.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -77,7 +79,7 @@
     },
     {
       "title": "Rio Card Mais",
-      "description": "Search system for nearby service points with interactive map and advanced filters.",
+      "description": "Finds the nearest service points, with an interactive map and filters.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -92,7 +94,7 @@
     },
     {
       "title": "Mind Schedule",
-      "description": "Admin panel where professionals register businesses, configure schedules, define services and prices. Integrates Clerk authentication, AI suggestions and Vercel deployment.",
+      "description": "Dashboard where professionals set up their business, hours, services and prices, with AI suggestions.",
       "tags": [
         "Next.js 15",
         "TypeScript",
@@ -106,7 +108,7 @@
     },
     {
       "title": "Safira Energia",
-      "description": "Landing page created to showcase services provided by Safira Energia, with modern design and integrations.",
+      "description": "Landing page presenting Safira Energia's services.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -119,7 +121,7 @@
     },
     {
       "title": "UChallenger",
-      "description": "Innovative platform that optimizes player time, enabling them to earn profits anytime in online competitions.",
+      "description": "Online competition platform where players can earn money at any time.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -134,14 +136,14 @@
     },
     {
       "title": "Stellantis Financiamentos APP",
-      "description": "Stellantis Financing Customer Portal: platform for complete financing management, secure payments and installment tracking.",
+      "description": "Customer app to track financing, check installments and pay securely.",
       "tags": ["TypeScript", "React Native", "Native Base"],
       "image": "/portfolio/stellantis-financiamentos-app.webp",
       "link": "https://play.google.com/store/apps/details?id=com.app.plataforma.digital&hl=pt_BR"
     },
     {
       "title": "Stellantis Financial",
-      "description": "Complete solutions for consumers and dealerships including financing, insurance, and consortia.",
+      "description": "Financing, insurance and consortium plans for consumers and dealerships.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -155,14 +157,14 @@
     },
     {
       "title": "Stellantis Seguros",
-      "description": "Product focused on car insurance quotes with intuitive flow and clean design.",
+      "description": "Car insurance quotes with a straightforward flow and clean design.",
       "tags": ["Next.js", "TypeScript", "Tailwind", "Radix UI", "Storybook"],
       "image": "/portfolio/stellantis-seguros.webp",
       "link": "https://www.stellantisseguros.com.br/"
     },
     {
       "title": "Dynamic Form Builder",
-      "description": "Application for creating and responding to dynamic forms with conditional questions, multiple response types and preview panel.",
+      "description": "Dynamic form builder with conditional questions and a responses dashboard.",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -174,7 +176,7 @@
     },
     {
       "title": "GoBarber",
-      "description": "Complete scheduling platform for barbershops with Node.js backend (TDD, Clean Architecture, SOLID) and React frontend.",
+      "description": "Barbershop scheduling: Node.js API with TDD and Clean Architecture, React front end.",
       "tags": ["React", "Node.js", "TypeScript", "Styled Components", "TDD"],
       "github": "https://github.com/Coldiblaster/go-barber-web"
     }

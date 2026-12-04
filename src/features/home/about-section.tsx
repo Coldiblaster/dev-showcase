@@ -28,7 +28,7 @@ export function AboutSection() {
   return (
     <section id="about" className="relative px-6 py-16 md:py-32" ref={ref}>
       <div className="mx-auto max-w-6xl">
-        <div className="grid items-start gap-8 md:gap-16 lg:grid-cols-2">
+        <div className="grid items-start gap-8 md:gap-16 lg:grid-cols-2 lg:items-center">
           {/* Left - Title area */}
           <div>
             <motion.span

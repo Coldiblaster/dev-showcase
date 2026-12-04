@@ -4,7 +4,6 @@ import { motion, useInView } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface TechItem {
@@ -41,7 +40,7 @@ export function StackSection() {
       className="relative px-4 py-16 md:px-6 md:py-32"
       ref={ref}
     >
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto max-w-6xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -49,13 +48,14 @@ export function StackSection() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-10 text-center md:mb-16"
         >
-          <Badge variant="secondary" className="mb-4 font-mono text-xs md:mb-6">
+          <span className="mb-2 inline-block font-mono text-sm text-primary">
+            {"// "}
             {t("badge")}
-          </Badge>
-          <h2 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-foreground md:mb-6 md:text-5xl lg:text-6xl">
+          </span>
+          <h2 className="mb-4 text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             {t("title")}
           </h2>
-          <p className="mx-auto max-w-2xl text-balance text-sm text-muted-foreground md:text-lg">
+          <p className="mx-auto max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
             {t("subtitle")}
           </p>
         </motion.div>

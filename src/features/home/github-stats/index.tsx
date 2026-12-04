@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { ExternalLink, GitBranch, Loader2, RefreshCw } from "lucide-react";
+import { ExternalLink, Loader2, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
@@ -26,12 +26,15 @@ export function GitHubStatsSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          className="mb-12 text-center"
+          className="mb-8 text-center md:mb-16"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-muted/30 px-4 py-1.5 text-sm text-muted-foreground">
-            <GitBranch className="h-4 w-4" /> {t("title")}
-          </div>
-          <h2 className="text-3xl font-bold md:text-4xl">{t("subtitle")}</h2>
+          <span className="mb-2 inline-block font-mono text-sm text-primary">
+            {"// "}
+            {t("title")}
+          </span>
+          <h2 className="text-balance text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+            {t("subtitle")}
+          </h2>
         </motion.div>
 
         {loading && (

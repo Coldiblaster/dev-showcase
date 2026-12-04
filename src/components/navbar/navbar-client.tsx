@@ -30,16 +30,18 @@ export function NavbarClient({ badgePaths }: NavbarClientProps) {
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
-        <div className="flex min-w-0 flex-1 items-center gap-6">
-          <NavLogo />
-          <DesktopNav badgePaths={badgePaths} />
-        </div>
-        <div className="shrink-0">
-          <NavActions
-            isMobileOpen={isMobileOpen}
-            onMobileToggle={toggleMobile}
-          />
+      <nav className="px-6 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <div className="flex min-w-0 flex-1 items-center gap-6">
+            <NavLogo />
+            <DesktopNav badgePaths={badgePaths} />
+          </div>
+          <div className="shrink-0">
+            <NavActions
+              isMobileOpen={isMobileOpen}
+              onMobileToggle={toggleMobile}
+            />
+          </div>
         </div>
       </nav>
 
