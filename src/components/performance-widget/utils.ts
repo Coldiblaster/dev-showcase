@@ -13,7 +13,7 @@ export function getScoreColor(
   thresholds: { good: number; needs: number },
   higherIsBetter: boolean,
 ): string {
-  if (value === null) return "hsl(var(--muted-foreground))";
+  if (value === null) return "var(--color-muted-foreground)";
   const isGood = higherIsBetter
     ? value >= thresholds.good
     : value <= thresholds.good;

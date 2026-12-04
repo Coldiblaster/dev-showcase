@@ -202,7 +202,10 @@ export function EvolutionPlayer() {
         <div
           className="h-1 bg-border"
           role="progressbar"
-          aria-valuenow={progress}
+          aria-label={t("ui.stepLabel", { number: currentStep + 1 })}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
         >
           <motion.div
             className="h-full bg-primary"

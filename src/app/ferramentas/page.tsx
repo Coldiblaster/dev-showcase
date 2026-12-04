@@ -27,7 +27,6 @@ export default function FerramentasPage() {
       category="tool"
       titleKey="tools"
       descriptionKey="toolsDesc"
-      badgeKey="sectionTools"
       countKey="toolCount"
       basePath="/ferramentas"
       iconMap={iconMap}

@@ -57,7 +57,7 @@ function TrackCard({
           </motion.div>
         )}
       </div>
-      <h3 className="mb-1 text-sm font-semibold">{label}</h3>
+      <p className="mb-1 text-sm font-semibold">{label}</p>
       <p className="text-xs leading-relaxed text-muted-foreground">
         {description}
       </p>

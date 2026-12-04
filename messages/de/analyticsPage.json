@@ -6,8 +6,8 @@
     "description": "Wie wir die Zählung von Seitenaufrufen und Unique Visitors auf dieser Plattform implementiert haben: ViewTracker auf dem Client, Track- und Lese-APIs, Redis mit HyperLogLog und Sorted Set, Rate Limiting und Bot-Filter. Alles, was Entwickler zum Replizieren benötigen.",
     "ctaMetrics": "Live-Metriken anzeigen",
     "ctaDocs": "Dokumente Upstash",
-    "ctaMetricsAriaLabel": "Zum Abschnitt Live-Metriken auf dieser Seite springen",
-    "ctaDocsAriaLabel": "Upstash-Dokumentation in neuem Tab öffnen"
+    "ctaMetricsAriaLabel": "Live-Metriken anzeigen (auf dieser Seite)",
+    "ctaDocsAriaLabel": "Dokumente Upstash (öffnet in neuem Tab)"
   },
   "sectionNav": {
     "overview": "Übersicht",

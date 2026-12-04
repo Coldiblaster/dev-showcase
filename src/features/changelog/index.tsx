@@ -55,7 +55,7 @@ export function ChangelogPage() {
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
         aria-hidden
       >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.3)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.3)_1px,transparent_1px)] bg-[size:60px_60px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-border)_30%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--color-border)_30%,transparent)_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
 
       <section className="relative overflow-hidden px-4 pb-16 pt-24 md:px-6 md:pb-24 md:pt-32">
@@ -63,7 +63,7 @@ export function ChangelogPage() {
           className="pointer-events-none absolute inset-0 overflow-hidden"
           aria-hidden
         >
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.3)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.3)_1px,transparent_1px)] bg-[size:60px_60px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-border)_30%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--color-border)_30%,transparent)_1px,transparent_1px)] bg-[size:60px_60px]" />
           <div className="absolute left-1/2 top-1/3 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-[100px]" />
         </div>
 
@@ -223,8 +223,12 @@ export function ChangelogPage() {
                                   <Link
                                     href={item.href}
                                     className="ml-1.5 inline-flex items-center gap-0.5 text-primary underline-offset-2 hover:underline"
+                                    aria-label={t("openItem")}
                                   >
-                                    <ArrowRight className="h-3 w-3" />
+                                    <ArrowRight
+                                      className="h-3 w-3"
+                                      aria-hidden
+                                    />
                                   </Link>
                                 )}
                               </span>
@@ -233,7 +237,7 @@ export function ChangelogPage() {
                         })}
                       </ul>
 
-                      <p className="mt-4 text-right font-mono text-xs text-muted-foreground/50">
+                      <p className="mt-4 text-right font-mono text-xs text-muted-foreground">
                         {t("itemsCount", { count: version.items.length })}
                       </p>
                     </motion.div>

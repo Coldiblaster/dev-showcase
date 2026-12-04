@@ -29,17 +29,19 @@ export function ChecklistSection() {
         aria-label={t("checklist.title")}
       >
         {(t.raw("checklist.items") as ChecklistItems).map((item, i) => (
-          <AnimatedSection key={i} delay={0.1 + i * 0.03}>
-            <li className="flex items-center gap-3 rounded-lg border border-border/50 bg-card px-4 py-3">
-              <div
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary"
-                aria-hidden
-              >
-                <Check className="h-3.5 w-3.5" />
+          <li key={i}>
+            <AnimatedSection delay={0.1 + i * 0.03}>
+              <div className="flex items-center gap-3 rounded-lg border border-border/50 bg-card px-4 py-3">
+                <div
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary"
+                  aria-hidden
+                >
+                  <Check className="h-3.5 w-3.5" />
+                </div>
+                <span className="text-sm text-foreground">{item}</span>
               </div>
-              <span className="text-sm text-foreground">{item}</span>
-            </li>
-          </AnimatedSection>
+            </AnimatedSection>
+          </li>
         ))}
       </ul>
     </SectionWrapper>

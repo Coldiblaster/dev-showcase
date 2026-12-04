@@ -133,7 +133,7 @@ export function FileTree({ nodes, className, ariaLabel }: FileTreeProps) {
         "overflow-hidden rounded-xl border border-border bg-card/50 p-3 backdrop-blur-sm",
         className,
       )}
-      role="tree"
+      role="group"
       aria-label={ariaLabel}
     >
       {nodes.map((node) => (

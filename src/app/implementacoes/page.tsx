@@ -30,7 +30,6 @@ export default function ImplementacoesPage() {
       category="implementation"
       titleKey="implementations"
       descriptionKey="implementationsDesc"
-      badgeKey="sectionImplementations"
       countKey="implementationCount"
       basePath="/implementacoes"
       iconMap={iconMap}

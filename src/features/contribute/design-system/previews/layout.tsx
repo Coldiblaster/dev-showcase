@@ -11,7 +11,7 @@ function HeroSectionPreview() {
   return (
     <div className="mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-border bg-background/50">
       <div className="relative px-4 py-6 text-center">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.15)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.15)_1px,transparent_1px)] bg-[size:30px_30px]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-border)_15%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--color-border)_15%,transparent)_1px,transparent_1px)] bg-[size:30px_30px]" />
         <div className="relative">
           <Badge
             variant="outline"

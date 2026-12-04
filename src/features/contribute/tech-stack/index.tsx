@@ -96,7 +96,7 @@ function LibCategorySection({
             <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
               {lib.description}
             </p>
-            <p className="text-xs text-muted-foreground/80">{lib.why}</p>
+            <p className="text-xs text-muted-foreground">{lib.why}</p>
           </motion.div>
         ))}
       </motion.div>

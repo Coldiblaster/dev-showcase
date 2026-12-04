@@ -33,7 +33,6 @@ export function I18nHero({ onScrollToDemo }: { onScrollToDemo: () => void }) {
             badge={t("hero.badge")}
             badgeIcon={Globe}
             title={t("hero.title")}
-            subtitle={t("hero.subtitle")}
             description={t("hero.description")}
             backHref="/implementacoes"
             badgeSlot={

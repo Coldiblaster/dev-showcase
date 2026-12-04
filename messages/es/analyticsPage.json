@@ -6,8 +6,8 @@
     "description": "Cómo implementamos el recuento de visitas a la página y visitantes únicos en esta plataforma: ViewTracker en el cliente, API de seguimiento y lectura, Redis con HyperLogLog y Sorted Set, limitación de velocidad y filtro de bots. Todo lo que el desarrollador necesita para replicar.",
     "ctaMetrics": "Ver métricas en vivo",
     "ctaDocs": "Docs Upstash",
-    "ctaMetricsAriaLabel": "Ir a la sección Métricas en vivo en esta página",
-    "ctaDocsAriaLabel": "Abrir documentación de Upstash en una nueva pestaña"
+    "ctaMetricsAriaLabel": "Ver métricas en vivo en esta página",
+    "ctaDocsAriaLabel": "Docs Upstash (se abre en una nueva pestaña)"
   },
   "sectionNav": {
     "overview": "Descripción general",

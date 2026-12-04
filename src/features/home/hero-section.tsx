@@ -34,6 +34,7 @@ export function HomeHeroSection() {
         subtitle={t("role")}
         description={""}
         showBackLink={false}
+        fullHeight
         badgeSlot={
           <HeroReveal delay={0.2} className="mb-4 md:mb-6">
             <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary md:px-4 md:py-1.5 md:text-sm">

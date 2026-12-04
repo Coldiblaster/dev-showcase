@@ -86,7 +86,6 @@ export function ArchNodeCard({
         onClick={onClick}
         className={`w-full rounded-xl border p-3 text-left transition-all duration-200 ${borderClass}`}
         aria-pressed={isSelected}
-        aria-label={label}
       >
         <div className="flex items-start gap-2">
           <div

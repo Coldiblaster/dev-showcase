@@ -40,9 +40,12 @@ export function SemanticsSection() {
             <tbody>
               {(t.raw("semantics.landmarks") as Landmark[]).map((lm, i) => (
                 <tr key={lm.tag} className={i % 2 === 0 ? "bg-card/30" : ""}>
-                  <td className="px-4 py-3 font-mono text-xs text-primary whitespace-nowrap">
+                  <th
+                    scope="row"
+                    className="px-4 py-3 text-left font-mono text-xs font-normal text-primary whitespace-nowrap"
+                  >
                     {lm.tag}
-                  </td>
+                  </th>
                   <td className="px-4 py-3 font-mono text-xs text-muted-foreground whitespace-nowrap">
                     {lm.role}
                   </td>

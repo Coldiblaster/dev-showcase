@@ -52,7 +52,6 @@ export default function DicasPage() {
       category="guide"
       titleKey="tips"
       descriptionKey="tipsDesc"
-      badgeKey="sectionTips"
       countKey="guideCount"
       basePath="/dicas"
       iconMap={iconMap}

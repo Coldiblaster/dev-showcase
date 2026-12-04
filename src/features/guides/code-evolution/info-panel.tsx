@@ -18,9 +18,9 @@ function ImprovementsList({ improvements }: ImprovementsListProps) {
 
   return (
     <div className="mb-6">
-      <h4 className="mb-3 text-sm font-semibold text-foreground">
+      <h3 className="mb-3 text-sm font-semibold text-foreground">
         {t("ui.whatChanged")}
-      </h4>
+      </h3>
       <div className="space-y-2">
         {entries.map((improvement, i) => (
           <motion.div
@@ -57,9 +57,9 @@ function MetricsTable({
 
   return (
     <div className="mt-auto">
-      <h4 className="mb-3 text-sm font-semibold text-foreground">
+      <h3 className="mb-3 text-sm font-semibold text-foreground">
         {t("ui.metrics")}
-      </h4>
+      </h3>
       <div className="space-y-3">
         {metrics.map((metric, i) => (
           <div key={i} className="flex items-center justify-between">
@@ -130,9 +130,9 @@ export function InfoPanel({
             <span className="font-mono text-xs text-muted-foreground">
               {t("ui.version")} {stepIndex + 1} {t("ui.of")} {stepCount}
             </span>
-            <h3 className="mt-1 text-lg font-semibold text-foreground capitalize">
+            <h2 className="mt-1 text-lg font-semibold text-foreground capitalize">
               {title}
-            </h3>
+            </h2>
           </div>
 
           <ImprovementsList improvements={improvements} />

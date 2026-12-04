@@ -181,7 +181,7 @@ export function ArchitectureMap() {
             className="absolute inset-0 opacity-[0.025]"
             style={{
               backgroundImage:
-                "radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)",
+                "radial-gradient(circle, var(--color-foreground) 1px, transparent 1px)",
               backgroundSize: "24px 24px",
             }}
             aria-hidden="true"

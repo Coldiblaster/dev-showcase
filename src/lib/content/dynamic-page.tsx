@@ -107,6 +107,7 @@ export async function generateMetadataForSlug(
     description,
     path: `/${prefix}/${content.slug}`,
     locale,
+    type: "article",
   });
 }
 

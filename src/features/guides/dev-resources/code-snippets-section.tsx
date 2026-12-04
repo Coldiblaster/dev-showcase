@@ -195,7 +195,7 @@ export function CodeSnippetsSection({ level }: CodeSnippetsSectionProps) {
                           className="gap-1 text-xs md:gap-2 md:text-sm"
                         >
                           <Code className="h-3.5 w-3.5 md:h-4 md:w-4" />
-                          <span className="hidden sm:inline">
+                          <span className="sr-only sm:not-sr-only">
                             {t("tabs.code")}
                           </span>
                         </TabsTrigger>
@@ -204,7 +204,7 @@ export function CodeSnippetsSection({ level }: CodeSnippetsSectionProps) {
                           className="gap-1 text-xs md:gap-2 md:text-sm"
                         >
                           <Play className="h-3.5 w-3.5 md:h-4 md:w-4" />
-                          <span className="hidden sm:inline">
+                          <span className="sr-only sm:not-sr-only">
                             {t("tabs.usage")}
                           </span>
                         </TabsTrigger>
@@ -213,7 +213,7 @@ export function CodeSnippetsSection({ level }: CodeSnippetsSectionProps) {
                           className="gap-1 text-xs md:gap-2 md:text-sm"
                         >
                           <BookOpen className="h-3.5 w-3.5 md:h-4 md:w-4" />
-                          <span className="hidden sm:inline">
+                          <span className="sr-only sm:not-sr-only">
                             {t("tabs.explanation")}
                           </span>
                         </TabsTrigger>

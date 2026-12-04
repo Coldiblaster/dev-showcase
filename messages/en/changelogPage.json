@@ -18,5 +18,6 @@
     "refactor": "Refactor",
     "improvement": "Improvement"
   },
-  "itemsCount": "{count} items"
+  "itemsCount": "{count} items",
+  "openItem": "See what changed"
 }

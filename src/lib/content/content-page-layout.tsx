@@ -32,29 +32,32 @@ export function ContentPageLayout({
 
       {children}
 
-      <div className="container mx-auto max-w-4xl px-6 pb-16">
-        <div data-hide-focus>
-          <RelatedContent
-            currentSlug={content.slug}
-            currentCategory={content.category}
-          />
-        </div>
+      {/* Mesmo recuo e largura do SectionWrapper, para alinhar com as seções acima. */}
+      <div className="px-4 pb-16 sm:px-6">
+        <div className="mx-auto max-w-5xl">
+          <div data-hide-focus>
+            <RelatedContent
+              currentSlug={content.slug}
+              currentCategory={content.category}
+            />
+          </div>
 
-        <div
-          data-hide-focus
-          className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
-        >
-          {content.readingMinutes ? (
-            <ReadingTime minutes={content.readingMinutes} />
-          ) : (
-            <span />
-          )}
-          <ShareButtons title={content.title} />
-        </div>
+          <div
+            data-hide-focus
+            className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
+          >
+            {content.readingMinutes ? (
+              <ReadingTime minutes={content.readingMinutes} />
+            ) : (
+              <span />
+            )}
+            <ShareButtons title={content.title} />
+          </div>
 
-        {/* key={path} força remount ao navegar — evita state stale no ContentFooter */}
-        <div data-hide-focus>
-          <ContentFooter key={path} path={path} />
+          {/* key={path} força remount ao navegar — evita state stale no ContentFooter */}
+          <div data-hide-focus>
+            <ContentFooter key={path} path={path} />
+          </div>
         </div>
       </div>
     </>

@@ -43,6 +43,7 @@ export function ComponentShowcase({
       {preview && (
         <div
           className="flex min-h-[120px] items-center justify-center overflow-x-auto border-b border-border/50 bg-background/30 p-6"
+          role="group"
           aria-label={`${name} ${t("preview")}`}
         >
           <div className="w-full">

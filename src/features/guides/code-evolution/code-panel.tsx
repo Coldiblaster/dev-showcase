@@ -23,9 +23,14 @@ function CodeLine({ lineNumber, content, isHighlighted }: CodeLineProps) {
           : "text-muted-foreground"
       }`}
     >
-      <span className="inline-block w-8 shrink-0 select-none pr-3 text-right text-xs text-muted-foreground/40">
-        {lineNumber}
-      </span>
+      {/* Número de linha é texto incidental (fora da exigência de contraste da
+          WCAG 1.4.3), por isso o tom apagado. Vem do ::before para ficar fora
+          da seleção do código e da árvore de acessibilidade. */}
+      <span
+        data-line={lineNumber}
+        className="inline-block w-8 shrink-0 select-none pr-3 text-right text-xs text-muted-foreground/40 before:content-[attr(data-line)]"
+        aria-hidden
+      />
       <code className="whitespace-pre font-mono">{content || " "}</code>
     </div>
   );

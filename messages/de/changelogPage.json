@@ -18,5 +18,6 @@
     "refactor": "Refaktorierung",
     "improvement": "Verbesserung"
   },
-  "itemsCount": "{count} Einträge"
+  "itemsCount": "{count} Einträge",
+  "openItem": "Änderung ansehen"
 }

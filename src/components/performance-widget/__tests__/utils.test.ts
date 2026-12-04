@@ -10,7 +10,7 @@ import {
 const GOOD = "hsl(166 76% 58%)";
 const NEEDS_IMPROVEMENT = "hsl(43 74% 66%)";
 const POOR = "hsl(0 84% 60%)";
-const MUTED = "hsl(var(--muted-foreground))";
+const MUTED = "var(--color-muted-foreground)";
 
 /** Limiares oficiais do web.dev: em todas estas métricas, menor é melhor. */
 const LCP = { good: 2500, needs: 4000 };

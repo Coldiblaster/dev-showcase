@@ -6,8 +6,8 @@
     "description": "How we implement page view and unique visitor counting on this platform: ViewTracker on the client, track and read APIs, Redis with HyperLogLog and Sorted Set, rate limiting, and bot filtering. Everything a developer needs to replicate.",
     "ctaMetrics": "View live metrics",
     "ctaDocs": "Docs Upstash",
-    "ctaMetricsAriaLabel": "Go to Live metrics section on this page",
-    "ctaDocsAriaLabel": "Open Upstash documentation in a new tab"
+    "ctaMetricsAriaLabel": "View live metrics on this page",
+    "ctaDocsAriaLabel": "Docs Upstash (opens in a new tab)"
   },
   "sectionNav": {
     "overview": "Overview",

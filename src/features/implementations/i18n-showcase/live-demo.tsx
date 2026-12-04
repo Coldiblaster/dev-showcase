@@ -154,7 +154,13 @@ export function LiveDemo() {
                             : "text-foreground hover:bg-secondary",
                         ].join(" ")}
                       >
-                        <span className="font-mono text-xs text-muted-foreground">
+                        <span
+                          className={
+                            demoLocale === loc
+                              ? "font-mono text-xs text-primary/80"
+                              : "font-mono text-xs text-muted-foreground"
+                          }
+                        >
                           {loc}
                         </span>
                         <span className="font-medium">

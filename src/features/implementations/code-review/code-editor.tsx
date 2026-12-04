@@ -50,7 +50,10 @@ export function CodeEditor({
           </div>
           <div className="mx-2 h-4 w-px bg-border/50" />
           <Select value={language} onValueChange={onLanguageChange}>
-            <SelectTrigger className="h-7 w-36 border-border/30 bg-background/50 text-xs">
+            <SelectTrigger
+              aria-label={t("editor.language")}
+              className="h-7 w-36 border-border/30 bg-background/50 text-xs"
+            >
               <SelectValue placeholder={t("editor.autoDetect")} />
             </SelectTrigger>
             <SelectContent>
@@ -100,7 +103,7 @@ export function CodeEditor({
                     ? "#ef4444"
                     : charPercentage > 70
                       ? "#eab308"
-                      : "hsl(var(--primary))",
+                      : "var(--color-primary)",
               }}
             />
           </div>

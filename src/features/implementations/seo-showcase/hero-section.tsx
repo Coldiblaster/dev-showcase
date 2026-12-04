@@ -29,7 +29,6 @@ export function SeoHero() {
             badge={t("hero.badge")}
             badgeIcon={Search}
             title={t("hero.title")}
-            subtitle={t("hero.subtitle")}
             description={t("hero.description")}
             backHref="/implementacoes"
             badgeSlot={

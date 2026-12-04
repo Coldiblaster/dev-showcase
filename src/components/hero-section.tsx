@@ -5,10 +5,14 @@ import { ReactNode } from "react";
 import { BackLink } from "@/components/back-link";
 import { HeroReveal } from "@/components/hero-reveal";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 /**
  * Hero de sessão extensível com badge, título, descrição, warning e slots customizáveis.
  * Permite children para customizações (ex: CTAs, stats, social links).
+ *
+ * @param fullHeight Ocupa a tela inteira; só a home usa. Nas páginas de conteúdo
+ * o hero tem a altura do próprio conteúdo, para o texto começar acima da dobra.
  */
 export function HeroSection({
   badge,
@@ -19,6 +23,7 @@ export function HeroSection({
   warning,
   backHref = "/",
   showBackLink = true,
+  fullHeight = false,
   children,
   badgeSlot,
   titleSlot,
@@ -36,6 +41,7 @@ export function HeroSection({
   warning?: string;
   backHref?: string;
   showBackLink?: boolean;
+  fullHeight?: boolean;
   children?: ReactNode;
   badgeSlot?: ReactNode;
   titleSlot?: ReactNode;
@@ -55,10 +61,17 @@ export function HeroSection({
             "url(\"data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none' stroke='%23fff' stroke-width='.5'/%3E%3C/svg%3E\")",
         }}
       />
-      <section className="relative flex min-h-[90dvh] flex-col justify-center overflow-hidden px-4 md:px-6 pt-24 pb-16 md:min-h-screen md:py-32">
+      <section
+        className={cn(
+          "relative flex flex-col justify-center overflow-hidden px-4 md:px-6",
+          fullHeight
+            ? "min-h-[90dvh] pb-16 pt-24 md:min-h-screen md:py-32"
+            : "pb-10 pt-28 md:pb-16 md:pt-36",
+        )}
+      >
         {/* Animated grid background */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.3)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.3)_1px,transparent_1px)] bg-[size:60px_60px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-border)_30%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--color-border)_30%,transparent)_1px,transparent_1px)] bg-[size:60px_60px]" />
           <div className="absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-[120px]" />
         </div>
         <div className="relative mx-auto max-w-4xl text-center">

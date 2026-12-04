@@ -29,7 +29,6 @@ export function AiChatbotHero() {
             badge={t("hero.badge")}
             badgeIcon={Bot}
             title={t("hero.title")}
-            subtitle={t("hero.subtitle")}
             description={t("hero.description")}
             backHref="/implementacoes"
             badgeSlot={

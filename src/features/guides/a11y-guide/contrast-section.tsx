@@ -40,7 +40,12 @@ export function ContrastSection() {
                       key={req.type}
                       className={i % 2 === 0 ? "bg-card/30" : ""}
                     >
-                      <td className="px-4 py-3 text-foreground">{req.type}</td>
+                      <th
+                        scope="row"
+                        className="px-4 py-3 text-left font-normal text-foreground"
+                      >
+                        {req.type}
+                      </th>
                       <td className="px-4 py-3 font-mono text-sm font-bold text-primary">
                         {req.ratio}
                       </td>

@@ -9,7 +9,7 @@ export function NavLogo() {
   const t = useTranslations("global");
 
   return (
-    <Link href="/" aria-label={t("goHome")}>
+    <Link href="/" aria-label={`VB — ${t("goHome")}`}>
       <motion.div
         className="flex items-center gap-2 text-foreground"
         whileHover={{ scale: 1.05 }}
