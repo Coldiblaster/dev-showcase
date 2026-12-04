@@ -31,6 +31,32 @@ export type DynamicPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+/** Props do layout do segmento `[slug]` das páginas de conteúdo. */
+export type ContentSlugLayoutProps = DynamicPageProps & {
+  children: React.ReactNode;
+};
+
+/**
+ * Responde 404 quando o slug não existe ou pertence a outra categoria
+ * (ex.: `/dicas/seo`, que é implementação).
+ *
+ * Precisa rodar no layout do segmento `[slug]`, não na página: a página fica
+ * dentro do Suspense do `loading.tsx`, e quando o `notFound()` acontece ali o
+ * status 200 já foi enviado (soft 404, até para o Googlebot). No layout, o
+ * erro vem antes do primeiro byte e o status sai 404.
+ */
+export async function ensureContentInCategory(
+  params: Promise<{ slug: string }>,
+  category: ContentItem["category"],
+): Promise<void> {
+  const { slug } = await params;
+  const content = getContentBySlug(slug);
+
+  if (!content || content.category !== category) {
+    notFound();
+  }
+}
+
 /**
  * Gera parâmetros estáticos para páginas de uma categoria específica.
  *

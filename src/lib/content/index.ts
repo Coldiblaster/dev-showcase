@@ -7,6 +7,8 @@
  */
 
 export {
+  type ContentSlugLayoutProps,
+  ensureContentInCategory,
   generateMetadataForSlug,
   generateStaticParamsForCategory,
   renderDynamicContent,

@@ -14,13 +14,6 @@ import {
  * Exemplos: /dicas/ai-tips, /dicas/tailwind-tips
  */
 
-/**
- * Todo slug válido sai de `generateStaticParams` no build. Desligar params
- * dinâmicos faz slug desconhecido (ou de outra categoria) responder 404 de
- * verdade, em vez de 200 com a tela de não encontrado (soft 404).
- */
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   return generateStaticParamsForCategory("guide");
 }
