@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { PERSONAL } from "@/lib/constants";
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-type BreadcrumbCrumb = { name: string; path: string };
+export type BreadcrumbCrumb = { name: string; path: string };
 
 type BreadcrumbSchema = {
   "@context": "https://schema.org";
@@ -52,6 +52,60 @@ export function BreadcrumbJsonLd({ trail }: { trail: BreadcrumbCrumb[] }) {
       type="application/ld+json"
       dangerouslySetInnerHTML={{
         __html: serializeJsonLd(buildBreadcrumbSchema(trail)),
+      }}
+    />
+  );
+}
+
+/** O que a página de conteúdo informa para virar `TechArticle`. */
+export type ArticleInput = {
+  title: string;
+  description: string;
+  /** Caminho relativo da página (ex.: `/dicas/ai-tips`). */
+  path: string;
+  /** Caminho relativo da imagem de compartilhamento (ex.: `/og/ai-tips`). */
+  image: string;
+  locale: string;
+  /** YYYY-MM-DD */
+  publishedAt: string;
+  /** YYYY-MM-DD */
+  updatedAt: string;
+};
+
+/**
+ * `TechArticle` do schema.org para guias e implementações: dá ao Google as
+ * datas de publicação e atualização e o autor da página.
+ *
+ * O autor vai inline, e não por `@id` apontando para o `Person` do layout: o
+ * Google não garante ligar referências entre blocos JSON-LD diferentes.
+ */
+export function buildArticleSchema(article: ArticleInput) {
+  const url = `${SITE_URL}${article.path}`;
+  const author = { "@type": "Person", name: SITE_AUTHOR, url: SITE_URL };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: article.title,
+    description: article.description,
+    url,
+    mainEntityOfPage: url,
+    image: `${SITE_URL}${article.image}`,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    inLanguage: article.locale,
+    author,
+    publisher: author,
+  };
+}
+
+/** JSON-LD de artigo da página de conteúdo atual. */
+export function ArticleJsonLd(article: ArticleInput) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: serializeJsonLd(buildArticleSchema(article)),
       }}
     />
   );

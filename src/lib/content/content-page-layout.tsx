@@ -1,4 +1,6 @@
+import { BreadcrumbProvider } from "@/components/breadcrumb-context";
 import { ContentFooter } from "@/components/content-footer";
+import type { BreadcrumbCrumb } from "@/components/json-ld";
 import { ReadingProgress } from "@/components/reading-progress";
 import { ReadingTime } from "@/components/reading-time";
 import { RelatedContent } from "@/components/related-content";
@@ -11,11 +13,17 @@ type ContentPageLayoutProps = {
   children: React.ReactNode;
   /** Dados do item de conteúdo para footer, related e share. */
   content: ContentItem;
+  /** Caminho da home até a página, o mesmo do JSON-LD de breadcrumb. */
+  breadcrumb: BreadcrumbCrumb[];
 };
 
 /**
  * Layout padrão para páginas de conteúdo dinâmico.
- * Inclui barra de progresso, conteúdo, related content, tempo de leitura e share.
+ * Inclui barra de progresso, breadcrumb, conteúdo, related content, tempo de
+ * leitura e share.
+ *
+ * O breadcrumb aparece no hero, no lugar do link "Voltar" (ver `BackLink`):
+ * o provider leva a trilha até lá sem mexer no componente de cada página.
  *
  * @param children - Componente da página (ex: AiTips, SeoShowcase)
  * @param content - Metadados do conteúdo (slug, category, title, readingMinutes)
@@ -23,6 +31,7 @@ type ContentPageLayoutProps = {
 export function ContentPageLayout({
   children,
   content,
+  breadcrumb,
 }: ContentPageLayoutProps) {
   const path = `/${getCategoryPath(content.category)}/${content.slug}`;
 
@@ -30,7 +39,7 @@ export function ContentPageLayout({
     <>
       <ReadingProgress />
 
-      {children}
+      <BreadcrumbProvider trail={breadcrumb}>{children}</BreadcrumbProvider>
 
       {/* Mesmo recuo e largura do SectionWrapper, para alinhar com as seções acima. */}
       <div className="px-4 pb-16 sm:px-6">

@@ -19,3 +19,15 @@ export function getCategoryPath(category: ContentCategory): string {
 export function getContentUrl(category: ContentCategory, slug: string): string {
   return `/${getCategoryPath(category)}/${slug}`;
 }
+
+/** Chave em `nav` com o nome da listagem de cada categoria (2º nível do breadcrumb). */
+export const CATEGORY_NAV_KEY = {
+  implementation: "implementations",
+  guide: "tips",
+  tool: "tools",
+} as const satisfies Record<ContentCategory, string>;
+
+/** Imagem de compartilhamento do conteúdo, gerada por `src/app/og/[slug]/route.tsx`. */
+export function getContentOgImagePath(slug: string): string {
+  return `/og/${slug}`;
+}

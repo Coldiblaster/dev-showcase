@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { buildBreadcrumbSchema } from "@/components/json-ld";
+import {
+  type ArticleInput,
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+} from "@/components/json-ld";
 import { SITE_URL } from "@/lib/seo";
 
 describe("buildBreadcrumbSchema", () => {
@@ -38,5 +42,47 @@ describe("buildBreadcrumbSchema", () => {
 
     expect(schema["@context"]).toBe("https://schema.org");
     expect(schema["@type"]).toBe("BreadcrumbList");
+  });
+});
+
+describe("buildArticleSchema", () => {
+  const article: ArticleInput = {
+    title: "Dicas de IA para Desenvolvedores",
+    description: "Prompts e ferramentas de IA",
+    path: "/dicas/ai-tips",
+    image: "/og/ai-tips",
+    locale: "pt-BR",
+    publishedAt: "2026-02-16",
+    updatedAt: "2026-12-04",
+  };
+
+  it("leva as datas de publicação e de atualização da página", () => {
+    const schema = buildArticleSchema(article);
+
+    expect(schema).toMatchObject({
+      "@type": "TechArticle",
+      headline: article.title,
+      datePublished: "2026-02-16",
+      dateModified: "2026-12-04",
+      inLanguage: "pt-BR",
+    });
+  });
+
+  it("usa URL e imagem absolutas", () => {
+    const schema = buildArticleSchema(article);
+
+    expect(schema.url).toBe(`${SITE_URL}/dicas/ai-tips`);
+    expect(schema.mainEntityOfPage).toBe(schema.url);
+    expect(schema.image).toBe(`${SITE_URL}/og/ai-tips`);
+  });
+
+  it("traz o autor inline, sem depender de @id de outro bloco", () => {
+    const schema = buildArticleSchema(article);
+
+    expect(schema.author).toEqual({
+      "@type": "Person",
+      name: expect.any(String),
+      url: SITE_URL,
+    });
   });
 });

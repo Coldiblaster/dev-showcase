@@ -80,6 +80,7 @@
   "a11yDesc": "Skip links, ARIA, teclado y contraste",
   "tutorial": "Tutorial",
   "tutorialDesc": "Guía interactiva paso a paso para contribuir",
+  "breadcrumb": "Ruta de navegación",
   "home": "Inicio",
   "mainMenu": "Menú principal",
   "openMenu": "Abrir menú",

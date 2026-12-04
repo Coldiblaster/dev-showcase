@@ -44,6 +44,19 @@ describe("sitemap", () => {
     expect(lastModified.some((iso) => iso.startsWith("2031"))).toBe(false);
   });
 
+  it("data cada conteúdo pela última atualização registrada", () => {
+    const entries: MetadataRoute.Sitemap = sitemap();
+
+    for (const item of CONTENT_ITEMS) {
+      const entry = entries.find(
+        (candidate) =>
+          candidate.url ===
+          `${SITE_URL}${getContentUrl(item.category, item.slug)}`,
+      );
+      expect(entry?.lastModified).toBe(item.updatedAt);
+    }
+  });
+
   it("data /novidades pela entrada mais recente do changelog", () => {
     const latest: string = CHANGELOG.map((entry) => entry.date)
       .sort()

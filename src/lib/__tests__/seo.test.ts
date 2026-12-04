@@ -32,6 +32,22 @@ describe("buildPageMetadata", () => {
     ]);
   });
 
+  it("usa a imagem da própria página em Open Graph e Twitter", () => {
+    const metadata: Metadata = buildPageMetadata({
+      ...PAGE,
+      image: { url: "/og/ai-tips", alt: "Dicas de IA" },
+    });
+
+    const expected = expect.objectContaining({
+      url: "/og/ai-tips",
+      alt: "Dicas de IA",
+      width: 1200,
+      height: 630,
+    });
+    expect(getImages(metadata.openGraph?.images)).toEqual([expected]);
+    expect(getImages(metadata.twitter?.images)).toEqual([expected]);
+  });
+
   it("marca página de conteúdo como article", () => {
     const metadata: Metadata = buildPageMetadata({ ...PAGE, type: "article" });
 

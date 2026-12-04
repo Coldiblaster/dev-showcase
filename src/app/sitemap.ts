@@ -15,10 +15,10 @@ function getLatestChangelogDate(): string {
 /**
  * Sitemap com as páginas fixas e todo conteúdo de `CONTENT_ITEMS`.
  *
- * `lastModified` só aparece onde a data é real (/novidades, pelo changelog).
- * Usar o horário do build diria ao Google que tudo muda a cada deploy, e ele
- * passa a ignorar o campo no site inteiro; sem a data, ele decide sozinho
- * quando recrawlear.
+ * `lastModified` só aparece onde a data é real: /novidades, pelo changelog, e
+ * cada conteúdo, pelo `updatedAt`. Usar o horário do build diria ao Google que
+ * tudo muda a cada deploy, e ele passa a ignorar o campo no site inteiro; sem
+ * a data, ele decide sozinho quando recrawlear.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
@@ -103,6 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const dynamicPages: MetadataRoute.Sitemap = CONTENT_ITEMS.map((item) => {
     return {
       url: `${SITE_URL}/${getCategoryPath(item.category)}/${item.slug}`,
+      lastModified: item.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     };
