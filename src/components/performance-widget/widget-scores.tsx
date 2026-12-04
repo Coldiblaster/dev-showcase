@@ -31,7 +31,7 @@ export function PerformanceWidgetScores({
           >
             <CircleScore score={s.value} size={36} />
             <span
-              className="w-full text-center font-mono text-[10px] leading-tight text-muted-foreground sm:max-w-[5rem] sm:break-words sm:leading-snug"
+              className="w-full text-center font-mono text-[10px] leading-tight text-muted-foreground sm:max-w-[5rem] sm:break-words sm:hyphens-auto sm:leading-snug"
               title={getScoreLabel(s.scoreKey)}
             >
               {getScoreLabel(s.scoreKey)}
