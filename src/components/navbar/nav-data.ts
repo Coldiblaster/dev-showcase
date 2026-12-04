@@ -472,6 +472,7 @@ export const metricsGroup: NavGroup = {
   ],
 };
 
+/** Grupos do menu principal na ordem de exibição, usados no desktop e no mobile. */
 export const navGroups: NavGroup[] = [
   homeGroup,
   contentGroup,

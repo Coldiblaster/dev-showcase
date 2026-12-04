@@ -70,6 +70,12 @@ const SCORE_KEYS: PerfScoreKey[] = [
   "seo",
 ];
 
+/**
+ * Painel arrastável com os scores do Lighthouse da página atual.
+ *
+ * Abre pelo evento global `open-performance-widget` e só busca dados enquanto
+ * está aberto. A posição arrastada fica salva no `localStorage`.
+ */
 export function PerformanceWidget() {
   const t = useTranslations("performanceWidget");
   const pathname = usePathname();

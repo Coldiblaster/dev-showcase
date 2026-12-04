@@ -131,6 +131,14 @@ Required JSON schema:
 // Handler
 // ---------------------------------------------------------------------------
 
+/**
+ * Gera a descrição de um PR (resumo, mudanças, como testar e notas) a partir
+ * do contexto enviado.
+ *
+ * @returns 200 `{ summary, changes, testing, notes }` · 400 · 413 acima de
+ * 8 KB · 429 acima de 5/min por IP · 502 resposta da IA inválida ·
+ * 503 sem OpenAI · 500 genérico.
+ */
 export async function POST(request: Request) {
   try {
     // 1. Body size guard

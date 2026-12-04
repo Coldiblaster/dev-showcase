@@ -21,6 +21,10 @@ function formatDate(dateStr: string): string {
   }
 }
 
+/**
+ * E-mail de novidades com a última entrada do changelog. Estilos inline de
+ * propósito: clientes de e-mail descartam CSS externo.
+ */
 export function NewsletterTemplate({ entry }: NewsletterTemplateProps) {
   const link = `${PERSONAL.siteUrl}/novidades`;
   const dateFormatted = formatDate(entry.date);

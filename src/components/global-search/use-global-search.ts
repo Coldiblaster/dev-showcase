@@ -24,6 +24,10 @@ const FALLBACK_TERMS = [
   "deploy",
 ];
 
+/**
+ * Soma o termo ao ranking de buscas populares. Telemetria best-effort: a falha
+ * é descartada de propósito, porque não pode atrapalhar a navegação.
+ */
 function trackSearch(term: string) {
   if (term.trim().length < 2) return;
   fetch("/api/search", {
@@ -33,6 +37,14 @@ function trackSearch(term: string) {
   }).catch(() => {});
 }
 
+/**
+ * Estado e atalhos da busca global.
+ *
+ * Abre com ⌘K / Ctrl+K (fora de campos de texto) ou pelo evento global
+ * `open-search`. A busca é fuzzy e local (Fuse.js) sobre os itens já
+ * traduzidos, com debounce de 200 ms e cache por termo. Setas e Enter navegam
+ * nos resultados; escolher um registra o termo no ranking de populares.
+ */
 export function useGlobalSearch() {
   const t = useTranslations("search");
   const router = useRouter();

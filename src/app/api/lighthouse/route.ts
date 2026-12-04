@@ -152,6 +152,17 @@ function parseScores(data: unknown): {
   }
 }
 
+/**
+ * Scores e métricas de laboratório do Lighthouse para uma página do site.
+ *
+ * Query: `path` (pathname do site), `url` (só do próprio host; outro host vira
+ * a home), `strategy` (`desktop` padrão ou `mobile`) e `refresh=1`, que ignora
+ * os caches e chama o PageSpeed de novo.
+ *
+ * Responde sempre 200. O campo `source` diz de onde veio o dado: `redis`,
+ * `memory`, `api` ou `fallback` (sem chave do PageSpeed ou erro do Google,
+ * explicado em `reason`).
+ */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const apiKey = process.env.PAGESPEED_INSIGHTS_API_KEY;

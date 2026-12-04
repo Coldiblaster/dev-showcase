@@ -8,6 +8,13 @@ interface ContactEmailProps {
   message: string;
 }
 
+/**
+ * Corpo do e-mail de contato enviado ao dono do portfolio.
+ *
+ * Estilos inline de propósito: clientes de e-mail descartam CSS externo. Nome
+ * e mensagem entram como texto do React, que escapa HTML, então o visitante
+ * não consegue injetar marcação no e-mail.
+ */
 export function ContactEmailTemplate({
   name,
   email,

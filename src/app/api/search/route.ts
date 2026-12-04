@@ -26,6 +26,10 @@ const postSchema = z.object({
     .transform((s) => s.trim().toLowerCase()),
 });
 
+/**
+ * Os 8 termos mais buscados, com cache de CDN de 60 s. Sem Redis, ou com ele
+ * fora, `{ terms: [] }`, e o cliente mostra os termos padrão.
+ */
 export async function GET() {
   if (!redis) return Response.json({ terms: [] });
   try {
@@ -45,6 +49,14 @@ export async function GET() {
   }
 }
 
+/**
+ * Soma um termo ao ranking de buscas populares.
+ *
+ * Termo fora do formato (menos de 2 ou mais de 60 caracteres) é descartado com
+ * `{ ok: true }`, sem dar feedback a quem tenta manipular o ranking.
+ *
+ * @returns 200 `{ ok: true }` · 400 corpo não-JSON · 429 acima de 30/min por IP.
+ */
 export async function POST(request: Request) {
   if (!redis) return Response.json({ ok: true });
   try {

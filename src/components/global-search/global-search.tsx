@@ -19,6 +19,10 @@ import { SearchResults } from "./search-results";
 import { SearchTrigger } from "./search-trigger";
 import { useGlobalSearch } from "./use-global-search";
 
+/**
+ * Busca global do site: botão de abertura e diálogo de resultados. Estado e
+ * atalhos de teclado vivem em `useGlobalSearch`.
+ */
 export function GlobalSearch() {
   const {
     open,

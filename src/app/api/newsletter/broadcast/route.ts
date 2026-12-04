@@ -19,6 +19,17 @@ function getAuthToken(request: Request): string | null {
   return auth.slice(7).trim();
 }
 
+/**
+ * Envia a entrada mais recente do changelog para todos os inscritos.
+ *
+ * Rota administrativa, chamada por `scripts/newsletter-broadcast.ts`: exige
+ * `Authorization: Bearer <NEWSLETTER_BROADCAST_TOKEN>` e, sem o token
+ * configurado no servidor, recusa qualquer chamada.
+ *
+ * @returns 200 `{ success, sent, total, errors? }`: a falha de um destinatário
+ * não interrompe os outros e aparece em `errors` · 401 · 503 sem Redis ou
+ * Resend · 500 genérico.
+ */
 export async function POST(request: Request) {
   try {
     const token = getAuthToken(request);

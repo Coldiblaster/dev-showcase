@@ -94,6 +94,13 @@ function responseToPerfData(data: LighthouseResponse): PerfMetricsData {
 
 export type LighthouseWidgetSource = LighthouseResponse["source"];
 
+/**
+ * Busca os scores do Lighthouse da página atual em `/api/lighthouse`, só
+ * enquanto `active` for true (widget aberto).
+ *
+ * Trocar de página ou de estratégia cancela a requisição anterior, para uma
+ * resposta atrasada não sobrescrever a atual. `reload` busca de novo.
+ */
 export function useLighthouseMetrics(
   active: boolean,
   strategy: "desktop" | "mobile",

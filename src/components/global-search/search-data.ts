@@ -565,6 +565,10 @@ const HOME_SECTIONS: SearchResult[] = [
   },
 ];
 
+/**
+ * Índice da busca global: páginas, listagens, seções da home e todo conteúdo
+ * de `CONTENT_ITEMS`. Título e descrição são chaves de `search.items`.
+ */
 export const SEARCH_ITEMS: SearchResult[] = [
   ...META_PAGES,
   ...STANDALONE_PAGES,

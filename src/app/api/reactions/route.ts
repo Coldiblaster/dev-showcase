@@ -92,6 +92,12 @@ async function getCurrentVote(
   return null;
 }
 
+/**
+ * Contagem de reações da página e o voto atual do visitante.
+ *
+ * `path` fora do formato seguro devolve zeros sem consultar o Redis. Com o
+ * Redis fora também devolve zeros: reação é enfeite e não pode quebrar a página.
+ */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const path = searchParams.get("path") ?? "";
@@ -116,6 +122,13 @@ export async function GET(request: Request) {
   return Response.json({ ...counts, userVote });
 }
 
+/**
+ * Registra, troca ou desfaz o voto do visitante (regras no topo do arquivo).
+ *
+ * @returns 200 `{ ok, userVote }` · 400 corpo não-JSON, tipo ou path inválido ·
+ * 429 acima de 15/min por IP. Falha do Redis responde `{ ok: true }` e vai para
+ * o log: o optimistic update do cliente continua valendo.
+ */
 export async function POST(request: Request) {
   // Sem Redis: retorna só ok para preservar o optimistic update no cliente
   if (!redis) return Response.json({ ok: true });

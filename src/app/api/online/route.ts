@@ -26,6 +26,13 @@ function getIpHash(ip: string): string {
     .slice(0, 16);
 }
 
+/**
+ * Registra a presença do visitante e devolve quantos estão ativos agora.
+ *
+ * O IP vira hash com salt antes de ir para o Redis. Sem Redis ou sem IP
+ * identificável, responde `{ ok: true }` sem registrar. Com o Redis fora,
+ * `{ count: 0 }`: o contador é decorativo e nunca quebra a página.
+ */
 export async function POST(request: Request) {
   if (!redis) return Response.json({ ok: true });
 
@@ -52,6 +59,10 @@ export async function POST(request: Request) {
   }
 }
 
+/**
+ * Quantos visitantes estiveram ativos nos últimos 5 minutos, sem cache
+ * (`no-store`). Sem Redis, ou com ele fora, `{ count: 0 }`.
+ */
 export async function GET() {
   if (!redis) return Response.json({ count: 0 });
 

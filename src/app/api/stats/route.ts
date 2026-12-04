@@ -23,6 +23,15 @@ let cache: { data: StatsResponse | null; updatedAt: number } = {
 
 const EMPTY_STATS: StatsResponse = { views: 0, visitors: 0, topPages: [] };
 
+/**
+ * Totais públicos do site: views, visitantes únicos e top 10 páginas.
+ *
+ * Cache em memória de 60 s por instância (`X-Cache: HIT | MISS`). Se o Redis
+ * falhar, serve o último valor em cache (`X-Cache: STALE`); sem cache, 500 com
+ * os números zerados para o painel não quebrar. Sem Redis, 200 zerado.
+ *
+ * @returns 200 · 429 acima de 30/min por IP · 500 com estatísticas zeradas.
+ */
 export async function GET(request: Request) {
   if (!redis) {
     return Response.json(EMPTY_STATS, {

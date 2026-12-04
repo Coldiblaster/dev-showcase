@@ -22,6 +22,15 @@ const newsletterSchema = z.object({
 
 const MAX_BODY_SIZE = 500;
 
+/**
+ * Inscreve um e-mail na newsletter e avisa o dono do portfolio.
+ *
+ * O e-mail é normalizado em minúsculas e guardado num Set do Redis, então
+ * reinscrever não duplica. Sem Redis, só o aviso por e-mail acontece.
+ *
+ * @returns 200 · 400 e-mail inválido ou honeypot preenchido · 413 acima de
+ * 500 bytes · 429 acima de 3/h por IP · 503 sem Resend · 500 genérico.
+ */
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);

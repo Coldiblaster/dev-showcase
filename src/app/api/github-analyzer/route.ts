@@ -152,6 +152,17 @@ Required JSON schema:
 // Handler
 // ---------------------------------------------------------------------------
 
+/**
+ * Analisa um perfil público do GitHub com IA.
+ *
+ * O username passa por regex estrita antes de virar parte da URL da API do
+ * GitHub, o que bloqueia path traversal e query string. Usuário inexistente
+ * responde 404 sem gastar chamada de IA.
+ *
+ * @returns 200 `{ profile, repos, analysis }` · 400 · 404 · 413 acima de 2 KB ·
+ * 429 acima de 3/min por IP · 502 GitHub fora ou resposta da IA inválida ·
+ * 503 sem OpenAI · 500 genérico.
+ */
 export async function POST(request: Request) {
   try {
     // 1. Body size guard

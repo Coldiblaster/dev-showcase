@@ -46,6 +46,17 @@ async function verifyRecaptcha(token: string): Promise<boolean> {
   }
 }
 
+/**
+ * Envia a mensagem do formulário de contato para o e-mail do portfolio (Resend).
+ *
+ * Guardas, nesta ordem: rate limit (5 a cada 5 min por IP), tamanho (8 KB),
+ * Resend configurado, schema com honeypot e reCAPTCHA v3 (score ≥ 0.5, só
+ * quando `RECAPTCHA_SECRET_KEY` existe). O e-mail do visitante vira `replyTo`.
+ *
+ * @returns 200 `{ success: true }` · 400 dados inválidos, honeypot preenchido
+ * ou token ausente · 403 reCAPTCHA reprovado · 413 · 429 · 503 sem Resend ·
+ * 500 genérico (o detalhe fica só no log).
+ */
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);

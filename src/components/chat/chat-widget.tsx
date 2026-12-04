@@ -23,6 +23,12 @@ import type { ChatMessage } from "./types";
 
 const FULLSCREEN_QUERY = "(max-width: 420px)";
 
+/**
+ * Chat flutuante com a IA do portfolio, com resposta em streaming de `/api/chat`.
+ *
+ * Abre pelo evento global `open-chat-widget` e ocupa a tela inteira em telas
+ * de até 420 px. Cada sessão aceita até `MAX_USER_MESSAGES` perguntas.
+ */
 export function ChatWidget() {
   const t = useTranslations("chat");
   const pathname = usePathname();

@@ -35,6 +35,16 @@ function isBot(request: Request): boolean {
   return BOT_PATTERN.test(ua);
 }
 
+/**
+ * Conta uma page view.
+ *
+ * Bot (User-Agent conhecido ou ausente) recebe `{ ok: true }` sem contar: não
+ * infla as métricas nem descobre que foi filtrado. O IP vira hash com salt
+ * antes de entrar no HyperLogLog de visitantes únicos.
+ *
+ * @returns 200 `{ ok: true }` · 400 corpo não-JSON ou path inválido · 429 acima
+ * de 60/min por IP. Falha do Redis responde 200 e vai para o log.
+ */
 export async function POST(request: Request) {
   if (!redis) {
     return Response.json({ ok: true });
