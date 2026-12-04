@@ -3,5 +3,3 @@ export interface ChatMessage {
   content: string;
   timestamp: Date;
 }
-
-export const MAX_MESSAGES = 10;

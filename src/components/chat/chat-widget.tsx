@@ -13,11 +13,13 @@ import {
 } from "react";
 
 import { useScrollLock } from "@/hooks/use-scroll-lock";
+import { MAX_USER_MESSAGES } from "@/lib/chat/limits";
 
 import { ChatHeader } from "./chat-header";
 import { ChatInput } from "./chat-input";
 import { ChatMessages } from "./chat-messages";
-import { type ChatMessage, MAX_MESSAGES } from "./types";
+import { buildChatPayload } from "./chat-payload";
+import type { ChatMessage } from "./types";
 
 const FULLSCREEN_QUERY = "(max-width: 420px)";
 
@@ -68,7 +70,7 @@ export function ChatWidget() {
   }, []);
 
   const limitReached = useMemo(
-    () => messages.filter((m) => m.role === "user").length >= MAX_MESSAGES,
+    () => messages.filter((m) => m.role === "user").length >= MAX_USER_MESSAGES,
     [messages],
   );
 
@@ -90,12 +92,9 @@ export function ChatWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: newMessages
-            .filter((m) => m.role === "user" || m.content !== t("error"))
-            .map(({ role, content }) => ({ role, content })),
-          currentPage: pathname.replace(/^\/(pt-BR|en|es|de)/, "") || "/",
-        }),
+        body: JSON.stringify(
+          buildChatPayload(newMessages, pathname, t("error")),
+        ),
       });
 
       if (!res.ok || !res.body) {

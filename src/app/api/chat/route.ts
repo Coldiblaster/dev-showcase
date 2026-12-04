@@ -18,6 +18,7 @@ import {
   sanitizeUserInput,
   secureStreamHeaders,
 } from "@/lib/api-security";
+import { CONTEXT_WINDOW, MAX_PAYLOAD_MESSAGES } from "@/lib/chat/limits";
 import { buildSystemPrompt } from "@/lib/chat/system-prompt";
 import { getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 import { rateLimitAsync } from "@/lib/redis-rate-limit";
@@ -26,7 +27,6 @@ import { rateLimitAsync } from "@/lib/redis-rate-limit";
 // Constantes
 // ---------------------------------------------------------------------------
 
-const MAX_MESSAGES = 10;
 const MAX_USER_MSG_LENGTH = 500;
 const MAX_ASSISTANT_MSG_LENGTH = 2_000;
 const MAX_BODY_SIZE = 16_000;
@@ -54,7 +54,7 @@ const VALID_PATH_RE = /^\/[a-zA-Z0-9\-_/]*$/;
 
 /** Schema do body da requisição. */
 const bodySchema = z.object({
-  messages: z.array(messageSchema).min(1).max(MAX_MESSAGES),
+  messages: z.array(messageSchema).min(1).max(MAX_PAYLOAD_MESSAGES),
   currentPage: z
     .string()
     .max(200)
@@ -96,12 +96,14 @@ export async function POST(request: Request) {
     if (!parsed.success) return jsonError("Dados inválidos", 400);
 
     // 6. Sanitizar inputs do usuário (apenas mensagens do user)
-    const sanitizedMessages = parsed.data.messages.slice(-6).map((msg) => {
-      if (msg.role === "user") {
-        return { ...msg, content: sanitizeUserInput(msg.content) };
-      }
-      return msg;
-    });
+    const sanitizedMessages = parsed.data.messages
+      .slice(-CONTEXT_WINDOW)
+      .map((msg) => {
+        if (msg.role === "user") {
+          return { ...msg, content: sanitizeUserInput(msg.content) };
+        }
+        return msg;
+      });
 
     // currentPage: validado pelo schema (regex de path URL), passa apenas caminhos limpos.
     // Qualquer valor inválido foi descartado pelo .catch(undefined) no schema.
