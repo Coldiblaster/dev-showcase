@@ -50,6 +50,15 @@ const PT_ES_IDENTICAL = [
   "exportar",
 ];
 
+/**
+ * Chaves que mostram português de propósito, por arquivo. Ex.: a página de
+ * i18n ilustra um vazamento de tradução com `"back": "Voltar"`. Cada entrada
+ * aqui é uma exceção consciente; o resto do arquivo continua verificado.
+ */
+const INTENTIONAL_PT_KEYS: Record<string, string[]> = {
+  "i18nPage.json": ["troubleshooting.ptLeak.codeError"],
+};
+
 function flatten(
   obj: Record<string, unknown>,
   prefix = "",
@@ -67,15 +76,18 @@ function flatten(
   return res;
 }
 
-async function checkFile(filePath: string, locale: string) {
+async function checkFile(filePath: string, file: string, locale: string) {
   try {
     const content = await fs.readFile(filePath, "utf-8");
     const json = JSON.parse(content);
     const flat = flatten(json as Record<string, unknown>);
 
     const issues: string[] = [];
+    const intentionalKeys: string[] = INTENTIONAL_PT_KEYS[file] ?? [];
 
     for (const [key, value] of Object.entries(flat)) {
+      if (intentionalKeys.includes(key)) continue;
+
       // Normalizar para comparação consistente
       const normalizedValue = value.normalize("NFC").toLowerCase();
 
@@ -151,7 +163,7 @@ async function main() {
 
     for (const file of files) {
       const filePath = path.join(localeDir, file);
-      const issues = await checkFile(filePath, locale.name);
+      const issues = await checkFile(filePath, file, locale.name);
 
       if (issues.length > 0) {
         console.log(`\n  📄 ${file}`);
