@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Linkedin, Share2, Twitter } from "lucide-react";
+import { Check, Linkedin, Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
@@ -10,17 +10,31 @@ interface ShareButtonsProps {
   title: string;
 }
 
-function buildTwitterUrl(title: string, url: string): string {
+function buildXUrl(title: string, url: string): string {
   const text = encodeURIComponent(title);
   const encodedUrl = encodeURIComponent(url);
-  return `https://twitter.com/intent/tweet?text=${text}&url=${encodedUrl}`;
+  return `https://x.com/intent/tweet?text=${text}&url=${encodedUrl}`;
+}
+
+/** Logo do X: o lucide-react só tem o pássaro antigo do Twitter. */
+function XLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden
+    >
+      <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+    </svg>
+  );
 }
 
 function buildLinkedInUrl(url: string): string {
   return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 }
 
-/** Botões de compartilhamento: genérico (Web Share/clipboard), Twitter e LinkedIn. */
+/** Botões de compartilhamento: genérico (Web Share/clipboard), X e LinkedIn. */
 export function ShareButtons({ title }: ShareButtonsProps) {
   const t = useTranslations("global");
   const [copied, setCopied] = useState(false);
@@ -55,12 +69,8 @@ export function ShareButtons({ title }: ShareButtonsProps) {
     } catch {}
   }
 
-  function handleTwitter() {
-    window.open(
-      buildTwitterUrl(title, getUrl()),
-      "_blank",
-      "noopener,noreferrer",
-    );
+  function handleX() {
+    window.open(buildXUrl(title, getUrl()), "_blank", "noopener,noreferrer");
   }
 
   function handleLinkedIn() {
@@ -91,12 +101,12 @@ export function ShareButtons({ title }: ShareButtonsProps) {
       <Button
         variant="outline"
         size="sm"
-        onClick={handleTwitter}
+        onClick={handleX}
         className="gap-1.5 rounded-full text-xs"
-        aria-label={t("shareTwitter")}
+        aria-label={t("shareXAriaLabel")}
       >
-        <Twitter className="h-3 w-3" />
-        {t("shareTwitter")}
+        <XLogo className="h-3 w-3" />
+        {t("shareX")}
       </Button>
       <Button
         variant="outline"

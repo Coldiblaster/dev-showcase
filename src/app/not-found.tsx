@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { NotFoundContent } from "@/features/not-found/not-found-content";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("notFound");
@@ -10,12 +10,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("meta.title"),
     description: t("meta.description"),
-    alternates: { canonical: `${SITE_URL}/404` },
+    // Página noindex não declara canonical; `null` também anula o do layout.
+    alternates: { canonical: null },
     robots: { index: false, follow: true },
     openGraph: {
       title: `${t("meta.title")} | ${SITE_NAME}`,
       description: t("meta.ogDescription"),
-      url: `${SITE_URL}/404`,
       siteName: SITE_NAME,
     },
   };

@@ -70,6 +70,9 @@ export function SectionNav({
           const nowInRange =
             entry.isIntersecting || entry.boundingClientRect.top < 0;
           setInRange(nowInRange);
+          // Acima da primeira seção nenhum item está ativo; sem isso, ao
+          // voltar a descer a nav reaparecia marcando a última seção vista.
+          if (!nowInRange) setActiveSection(null);
           if (nowInRange && !wasInRange) reveal();
           wasInRange = nowInRange;
         },
