@@ -33,12 +33,20 @@ function setCookie(name: string, value: string, maxAge: number): void {
 }
 
 /**
+ * Interpreta o valor bruto do cookie de consentimento. Qualquer coisa fora de
+ * "accepted" ou "rejected" conta como sem escolha, e o banner volta a aparecer.
+ * Serve ao servidor (via `cookies()`) e ao cliente (via `document.cookie`).
+ */
+export function parseConsent(raw: string | null | undefined): ConsentStatus {
+  if (raw === "accepted" || raw === "rejected") return raw;
+  return null;
+}
+
+/**
  * Retorna o status atual de consentimento (apenas no client).
  */
 export function getConsent(): ConsentStatus {
-  const raw = getCookie(COOKIE_CONSENT_NAME);
-  if (raw === "accepted" || raw === "rejected") return raw;
-  return null;
+  return parseConsent(getCookie(COOKIE_CONSENT_NAME));
 }
 
 /**

@@ -3,28 +3,27 @@
 import { Cookie } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import {
-  type ConsentStatus,
-  getConsent,
-  setConsent,
-} from "@/lib/cookie-consent";
+import { type ConsentStatus, setConsent } from "@/lib/cookie-consent";
 
 /**
- * Banner de consentimento de cookies (padrão mercado).
- * Exibido até o usuário aceitar ou recusar; persiste escolha em cookie.
+ * Banner de consentimento de cookies, exibido até o visitante aceitar ou
+ * recusar; a escolha persiste em cookie.
+ *
+ * O servidor lê esse cookie e passa `initialConsent`, então o banner já vem no
+ * HTML para quem ainda não escolheu. Esperar a hidratação para decidir fazia
+ * ele surgir segundos depois, e como é o maior texto da tela no mobile, era ele
+ * que definia o LCP da primeira visita.
  */
-export function CookieBanner() {
+export function CookieBanner({
+  initialConsent,
+}: {
+  initialConsent: ConsentStatus;
+}) {
   const t = useTranslations("cookieBanner");
-  const [consent, setConsentState] = useState<ConsentStatus>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setConsentState(getConsent());
-    setMounted(true);
-  }, []);
+  const [consent, setConsentState] = useState<ConsentStatus>(initialConsent);
 
   const handleAccept = useCallback(() => {
     setConsent("accepted");
@@ -36,7 +35,7 @@ export function CookieBanner() {
     setConsentState("rejected");
   }, []);
 
-  if (!mounted || consent !== null) return null;
+  if (consent !== null) return null;
 
   return (
     <aside

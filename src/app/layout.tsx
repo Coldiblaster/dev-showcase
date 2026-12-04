@@ -3,6 +3,7 @@ import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 
@@ -18,6 +19,7 @@ import { SkipLink } from "@/components/skip-link";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ViewTracker } from "@/components/view-tracker";
 import { PERSONAL } from "@/lib/constants";
+import { COOKIE_CONSENT_NAME, parseConsent } from "@/lib/cookie-consent";
 import { resolveLocale } from "@/lib/i18n/request";
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -96,6 +98,8 @@ export default async function RootLayout({
 }>) {
   const locale = await resolveLocale();
   const messages = await getMessages({ locale });
+  const cookieStore = await cookies();
+  const consent = parseConsent(cookieStore.get(COOKIE_CONSENT_NAME)?.value);
 
   return (
     <html lang={locale} className="dark">
@@ -116,7 +120,7 @@ export default async function RootLayout({
                 </main>
                 <ClientOverlays />
                 <Footer />
-                <CookieBanner />
+                <CookieBanner initialConsent={consent} />
               </CopyFeedbackProvider>
             </RecaptchaProvider>
           </TooltipProvider>
