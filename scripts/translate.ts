@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import "dotenv/config";
 
+import { existsSync, readFileSync } from "fs";
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -21,7 +22,12 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
-const LOCALES_DIR = path.join(ROOT, "messages");
+/**
+ * Pasta com as mensagens de todos os locales.
+ * Sobrescrevível via `I18N_MESSAGES_DIR` para que testes rodem numa pasta temporária.
+ */
+const LOCALES_DIR =
+  process.env.I18N_MESSAGES_DIR ?? path.join(ROOT, "messages");
 /**
  * Localidade de origem usada para gerar traduções.
  * Pode ser sobrescrita em tempo de execução via env var `TRANSLATION_SOURCE`.
@@ -34,7 +40,7 @@ const SOURCE_LOCALE = process.env.TRANSLATION_SOURCE ?? DEFAULT_LOCALE;
  * ou via env var PROTECTED_TERMS (separado por vírgula).
  * Prioridade: env var > arquivo > default.
  */
-let PROTECTED_TERMS: string[] = [
+const DEFAULT_PROTECTED_TERMS: string[] = [
   "Safer",
   "Cockpit",
   "next",
@@ -44,30 +50,34 @@ let PROTECTED_TERMS: string[] = [
   "React",
   "GitHub",
 ];
-try {
-  // 1. Tenta carregar do arquivo se existir
+
+/**
+ * Carrega os termos protegidos de forma síncrona, antes de qualquer tradução.
+ * Um protected-terms.json inválido derruba o script: traduzir sem proteção
+ * estraga nomes de tecnologia e empresa em silêncio.
+ */
+function loadProtectedTerms(): string[] {
+  if (process.env.PROTECTED_TERMS) {
+    return Array.from(
+      new Set(
+        process.env.PROTECTED_TERMS.split(",")
+          .map((term: string) => term.trim())
+          .filter(Boolean),
+      ),
+    );
+  }
+
   const protectedTermsPath = path.join(ROOT, "protected-terms.json");
-  import("fs").then((fsModule) => {
-    if (fsModule.existsSync(protectedTermsPath)) {
-      const fileTerms = JSON.parse(
-        fsModule.readFileSync(protectedTermsPath, "utf-8"),
-      );
-      if (Array.isArray(fileTerms)) {
-        PROTECTED_TERMS = fileTerms.map(String);
-      }
-    }
-    // 2. Se houver env var, sobrescreve
-    if (process.env.PROTECTED_TERMS) {
-      PROTECTED_TERMS = process.env.PROTECTED_TERMS.split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
-    }
-    // 3. Remove duplicatas
-    PROTECTED_TERMS = Array.from(new Set(PROTECTED_TERMS));
-  });
-} catch (e) {
-  // fallback para default
+  if (!existsSync(protectedTermsPath)) return DEFAULT_PROTECTED_TERMS;
+
+  const parsed: unknown = JSON.parse(readFileSync(protectedTermsPath, "utf-8"));
+  if (!Array.isArray(parsed)) {
+    throw new Error("protected-terms.json precisa ser um array de strings");
+  }
+  return Array.from(new Set(parsed.map(String)));
 }
+
+const PROTECTED_TERMS: string[] = loadProtectedTerms();
 
 /**
  * Flag --force: Re-traduz todos os valores, mesmo os que já existem.
@@ -93,8 +103,35 @@ if (process.env.NODE_ENV === "production") {
 // Campos que não devem ser traduzidos em arrays de objetos
 const FIELDS_TO_IGNORE: string[] = ["company"];
 
+/**
+ * Chaves cujo valor é copiado do locale de origem sem passar pelo tradutor:
+ * nomes de tecnologia, empresa, identificadores, níveis e URLs. Lista tirada
+ * das chaves que nunca diferem entre pt-BR e os outros locales.
+ */
+const NON_TRANSLATABLE_KEYS: ReadonlySet<string> = new Set([
+  "company",
+  "techs",
+  "tags",
+  "level",
+  "years",
+  "id",
+  "image",
+  "link",
+  "href",
+  "url",
+  "slug",
+  "color",
+  "variant",
+]);
+
 // Export para testes unitários
-export { flatten, unflatten };
+export {
+  flatten,
+  hasTranslatableText,
+  protectPlaceholders,
+  restorePlaceholders,
+  unflatten,
+};
 
 function flatten(
   obj: Record<string, unknown>,
@@ -265,44 +302,91 @@ async function listNamespaceFiles(): Promise<string[]> {
   }
 }
 
-function protectPlaceholders(text: string) {
-  const placeholders = Array.from(text.matchAll(/\{[^}]+\}/g));
-  let tmp = text;
-  const map: Record<string, string> = {};
+type ProtectedText = { text: string; map: Record<string, string> };
 
-  // Proteger placeholders ICU {variavel}
-  placeholders.forEach((ph, idx) => {
-    const key = `__PH${idx}__`;
-    map[key] = ph[0];
-    tmp = tmp.replace(ph[0], key);
-  });
+const TOKEN_PATTERN = /__(PH|TERM)(\d+)(?:x(\d+))?__/;
+const ANY_TOKEN_PATTERN = new RegExp(TOKEN_PATTERN.source, "g");
 
-  // Proteger termos que não devem ser traduzidos
-  PROTECTED_TERMS.forEach((term, idx) => {
-    const regex = new RegExp(`\\b${term}\\b`, "g");
-    const matches = tmp.match(regex);
-    if (matches) {
-      matches.forEach((match, matchIdx) => {
-        const key = `__TERM${idx}x${matchIdx}__`;
-        map[key] = match;
-        tmp = tmp.replace(match, key);
-      });
-    }
-  });
-
-  return { text: tmp, map } as { text: string; map: Record<string, string> };
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /**
- * Restore placeholder tokens to the original bracketed form.
- * @param text Translated text that may contain placeholder tokens
- * @param map Mapping from token to original placeholder
+ * Troca placeholders ICU e termos protegidos por tokens antes de traduzir.
+ * Termos mais longos entram primeiro ("React Native" antes de "React") e só
+ * casam como palavra inteira, inclusive com acento.
+ * @param text Texto no idioma de origem
+ * @param terms Termos que não podem ser traduzidos
  */
-function restorePlaceholders(text: string, map: Record<string, string>) {
-  let out = text;
-  for (const k of Object.keys(map))
-    out = out.replace(new RegExp(k, "g"), map[k]);
-  return out;
+function protectPlaceholders(
+  text: string,
+  terms: string[] = PROTECTED_TERMS,
+): ProtectedText {
+  const map: Record<string, string> = {};
+  let placeholderCount = 0;
+
+  let tmp = text.replace(/\{[^}]+\}/g, (placeholder: string): string => {
+    const key = `__PH${placeholderCount++}__`;
+    map[key] = placeholder;
+    return key;
+  });
+
+  const longestFirst: string[] = [...terms].sort(
+    (a: string, b: string) => b.length - a.length,
+  );
+  longestFirst.forEach((term: string, termIdx: number) => {
+    const regex = new RegExp(
+      `(?<![\\p{L}\\p{N}_])${escapeRegExp(term)}(?![\\p{L}\\p{N}_])`,
+      "gu",
+    );
+    let matchCount = 0;
+    tmp = tmp.replace(regex, (match: string): string => {
+      const key = `__TERM${termIdx}x${matchCount++}__`;
+      map[key] = match;
+      return key;
+    });
+  });
+
+  return { text: tmp, map };
+}
+
+/**
+ * Padrão que reconhece o token mesmo quando o tradutor o devolve mutilado:
+ * sem underscores, em outra caixa ou com espaço entre letras e números
+ * ("__TERM2x0__" voltando como "Term 2x0").
+ */
+function tolerantTokenPattern(token: string): RegExp {
+  const parts = token.match(TOKEN_PATTERN);
+  if (!parts) throw new Error(`Token de placeholder inválido: ${token}`);
+  const [, kind, first, second] = parts;
+  const gap = "[\\s_]*";
+  const suffix = second === undefined ? "" : `${gap}x${gap}${second}`;
+  return new RegExp(`_{0,2}${kind}${gap}${first}${suffix}(?!\\d)_{0,2}`, "gi");
+}
+
+/**
+ * Devolve placeholders e termos protegidos ao texto traduzido.
+ * @param text Texto traduzido, possivelmente com tokens mutilados
+ * @param map Mapa token → valor original, vindo de `protectPlaceholders`
+ */
+function restorePlaceholders(
+  text: string,
+  map: Record<string, string>,
+): string {
+  return Object.entries(map).reduce(
+    (out: string, [token, original]: [string, string]): string =>
+      out.replace(tolerantTokenPattern(token), () => original),
+    text,
+  );
+}
+
+/**
+ * Diz se ainda sobra algo para traduzir depois de proteger os termos. Texto
+ * que é só termo protegido, número ou pontuação não vai ao tradutor, que
+ * costuma devolver o token mutilado.
+ */
+function hasTranslatableText(protectedText: string): boolean {
+  return /\p{L}/u.test(protectedText.replace(ANY_TOKEN_PATTERN, ""));
 }
 
 function ensureDir(p: string) {
@@ -536,6 +620,10 @@ export async function run() {
               : {};
           const outObj: Record<string, unknown> = {};
           for (const k of Object.keys(srcObj)) {
+            if (NON_TRANSLATABLE_KEYS.has(k)) {
+              outObj[k] = srcObj[k];
+              continue;
+            }
             outObj[k] = await translateDeep(
               srcObj[k],
               tgtObj[k],
@@ -555,6 +643,7 @@ export async function run() {
             return tgt as T;
           }
           const { text: protectedText, map } = protectPlaceholders(src);
+          if (!hasTranslatableText(protectedText)) return src;
           try {
             const targetCode = providerTargetCode(provider, target as string);
             const sourceCode = providerSourceCode(provider, SOURCE_LOCALE);
