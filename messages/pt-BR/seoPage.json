@@ -68,7 +68,7 @@
   },
   "jsonLd": {
     "title": "JSON-LD Structured Data",
-    "description": "Schema.org com @graph contendo Person, WebSite, ProfilePage e BreadcrumbList — todos linkados via @id. Isso permite que o Google entenda o autor, navegação do site e exiba rich snippets.",
+    "description": "Schema.org com @graph contendo Person, WebSite e ProfilePage linkados via @id, mais um BreadcrumbList por página de conteúdo com o caminho real até ela. Assim o Google entende o autor, a navegação do site e exibe rich snippets.",
     "codeTitle": "src/components/json-ld.tsx",
     "testLabel": "Testar no Google Rich Results",
     "testUrl": "https://search.google.com/test/rich-results"
@@ -140,7 +140,10 @@
       { "label": "Keywords estratégicas no layout", "done": true },
       { "label": "Canonical URL por página", "done": true },
       { "label": "Open Graph image 1200x630", "done": true },
-      { "label": "Twitter Card por página (summary_large_image)", "done": true },
+      {
+        "label": "Twitter Card por página (summary_large_image)",
+        "done": true
+      },
       { "label": "JSON-LD Person + WebSite + ProfilePage", "done": true },
       { "label": "JSON-LD BreadcrumbList", "done": true },
       { "label": "JSON-LD @id para referência cruzada", "done": true },

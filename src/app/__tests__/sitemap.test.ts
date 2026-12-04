@@ -1,0 +1,72 @@
+import type { MetadataRoute } from "next";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { CHANGELOG } from "@/data/changelog";
+import { CONTENT_ITEMS } from "@/data/content";
+import { getContentUrl } from "@/lib/content-paths";
+import { SITE_URL } from "@/lib/seo";
+
+import robots from "../robots";
+import sitemap from "../sitemap";
+
+describe("sitemap", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("lista todo conteúdo publicado", () => {
+    const urls: string[] = sitemap().map((entry) => entry.url);
+
+    for (const item of CONTENT_ITEMS) {
+      expect(urls).toContain(
+        `${SITE_URL}${getContentUrl(item.category, item.slug)}`,
+      );
+    }
+  });
+
+  it("não repete URL", () => {
+    const urls: string[] = sitemap().map((entry) => entry.url);
+
+    expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  // lastmod igual ao horário do build diz ao Google que tudo mudou a cada
+  // deploy, e ele passa a ignorar o campo para o site inteiro.
+  it("não declara como modificada no momento do build uma página que não mudou", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2031-01-01T00:00:00Z"));
+
+    const lastModified: string[] = sitemap()
+      .map((entry) => entry.lastModified)
+      .filter((value): value is NonNullable<typeof value> => Boolean(value))
+      .map((value) => new Date(value).toISOString());
+
+    expect(lastModified.some((iso) => iso.startsWith("2031"))).toBe(false);
+  });
+
+  it("data /novidades pela entrada mais recente do changelog", () => {
+    const latest: string = CHANGELOG.map((entry) => entry.date)
+      .sort()
+      .at(-1)!;
+
+    const novidades: MetadataRoute.Sitemap[number] | undefined = sitemap().find(
+      (entry) => entry.url === `${SITE_URL}/novidades`,
+    );
+
+    expect(novidades?.lastModified).toBe(latest);
+  });
+});
+
+describe("robots", () => {
+  it("libera o site e bloqueia as rotas de API", () => {
+    const rules = robots().rules;
+    const rule = Array.isArray(rules) ? rules[0] : rules;
+
+    expect(rule.allow).toBe("/");
+    expect(rule.disallow).toBe("/api/");
+  });
+
+  it("aponta para o sitemap", () => {
+    expect(robots().sitemap).toBe(`${SITE_URL}/sitemap.xml`);
+  });
+});

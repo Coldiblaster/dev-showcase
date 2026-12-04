@@ -1,9 +1,11 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
+import { BreadcrumbJsonLd } from "@/components/json-ld";
 import {
   CONTENT_ITEMS,
+  type ContentCategory,
   type ContentItem,
   getContentBySlug,
 } from "@/data/content";
@@ -14,6 +16,13 @@ import { COMPONENT_MAP } from "./component-map";
 import { ContentPageLayout } from "./content-page-layout";
 
 type SearchItems = Record<string, { title: string; description: string }>;
+
+/** Chave em `nav` com o nome da listagem de cada categoria (2º nível do breadcrumb). */
+const CATEGORY_NAV_KEY = {
+  implementation: "implementations",
+  guide: "tips",
+  tool: "tools",
+} as const satisfies Record<ContentCategory, string>;
 
 /**
  * Props padrão para páginas dinâmicas do Next.js.
@@ -106,8 +115,24 @@ export async function renderDynamicContent(
     notFound();
   }
 
+  const [tNav, messages] = await Promise.all([
+    getTranslations("nav"),
+    getMessages(),
+  ]);
+  const searchItems = (messages.search as { items: SearchItems }).items;
+  const categoryPath = `/${getCategoryPath(content.category)}`;
+  const breadcrumb = [
+    { name: tNav("home"), path: "/" },
+    { name: tNav(CATEGORY_NAV_KEY[content.category]), path: categoryPath },
+    {
+      name: searchItems[slug]?.title ?? content.title,
+      path: `${categoryPath}/${content.slug}`,
+    },
+  ];
+
   return (
     <ContentPageLayout content={content}>
+      <BreadcrumbJsonLd trail={breadcrumb} />
       <Component />
     </ContentPageLayout>
   );

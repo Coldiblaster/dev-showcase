@@ -68,7 +68,7 @@
   },
   "jsonLd": {
     "title": "JSON-LD Structured Data",
-    "description": "Schema.org con @graph conteniendo Person, WebSite, ProfilePage y BreadcrumbList — todos enlazados via @id. Google entiende al autor, navegación del sitio y muestra rich snippets.",
+    "description": "Schema.org con @graph conteniendo Person, WebSite y ProfilePage enlazados vía @id, además de un BreadcrumbList en cada página de contenido con su ruta real. Así Google entiende al autor, la navegación del sitio y muestra rich snippets.",
     "codeTitle": "src/components/json-ld.tsx",
     "testLabel": "Probar en Google Rich Results",
     "testUrl": "https://search.google.com/test/rich-results"

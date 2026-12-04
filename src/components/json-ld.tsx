@@ -3,10 +3,66 @@ import { getTranslations } from "next-intl/server";
 import { PERSONAL } from "@/lib/constants";
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-/** Estruturado JSON-LD para SEO (Person, WebSite, ProfilePage, Breadcrumb). */
+type BreadcrumbCrumb = { name: string; path: string };
+
+type BreadcrumbSchema = {
+  "@context": "https://schema.org";
+  "@type": "BreadcrumbList";
+  itemListElement: Array<{
+    "@type": "ListItem";
+    position: number;
+    name: string;
+    item: string;
+  }>;
+};
+
+/**
+ * Serializa para `<script type="application/ld+json">` escapando `<`: sem isso,
+ * um `</script>` dentro de qualquer string fecharia a tag antes da hora.
+ */
+function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+/**
+ * BreadcrumbList do schema.org com o caminho até a página atual.
+ *
+ * `path` é relativo ao site; "/" vira a URL raiz sem barra final, igual ao
+ * canonical. O Google exige URL absoluta em `item`.
+ */
+export function buildBreadcrumbSchema(
+  trail: BreadcrumbCrumb[],
+): BreadcrumbSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.path === "/" ? SITE_URL : `${SITE_URL}${crumb.path}`,
+    })),
+  };
+}
+
+/** Breadcrumb estruturado da página atual: cada página de conteúdo emite o seu. */
+export function BreadcrumbJsonLd({ trail }: { trail: BreadcrumbCrumb[] }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: serializeJsonLd(buildBreadcrumbSchema(trail)),
+      }}
+    />
+  );
+}
+
+/**
+ * JSON-LD global do site (Person, WebSite e ProfilePage ligados por `@id`),
+ * renderizado no layout raiz. O breadcrumb é por página: ver `BreadcrumbJsonLd`.
+ */
 export async function JsonLd() {
   const tHero = await getTranslations("hero");
-  const tNav = await getTranslations("nav");
 
   const personSchema = {
     "@type": "Person",
@@ -14,6 +70,7 @@ export async function JsonLd() {
     name: SITE_AUTHOR,
     url: SITE_URL,
     jobTitle: PERSONAL.role,
+    worksFor: { "@type": "Organization", name: "BRQ Digital Solutions" },
     description: tHero("meta.personDescription"),
     sameAs: [PERSONAL.github, PERSONAL.linkedin],
     knowsAbout: [
@@ -34,6 +91,14 @@ export async function JsonLd() {
       "Expo",
       "Docker",
       "CI/CD",
+      "NestJS",
+      "Playwright",
+      "Core Web Vitals",
+      "Headless CMS",
+    ],
+    knowsLanguage: [
+      { "@type": "Language", name: "Portuguese", alternateName: "pt-BR" },
+      { "@type": "Language", name: "English", alternateName: "en" },
     ],
     image: `${SITE_URL}${PERSONAL.avatar}`,
     address: {
@@ -53,11 +118,6 @@ export async function JsonLd() {
     author: { "@id": `${SITE_URL}/#person` },
     publisher: { "@id": `${SITE_URL}/#person` },
     inLanguage: ["pt-BR", "en", "es", "de"],
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 
   const profilePageSchema = {
@@ -70,45 +130,15 @@ export async function JsonLd() {
     isPartOf: { "@id": `${SITE_URL}/#website` },
   };
 
-  const breadcrumbSchema = {
-    "@type": "BreadcrumbList",
-    "@id": `${SITE_URL}/#breadcrumb`,
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: tNav("home"),
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: tNav("implementations"),
-        item: `${SITE_URL}/implementacoes`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: tNav("tips"),
-        item: `${SITE_URL}/dicas`,
-      },
-    ],
-  };
-
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      personSchema,
-      websiteSchema,
-      profilePageSchema,
-      breadcrumbSchema,
-    ],
+    "@graph": [personSchema, websiteSchema, profilePageSchema],
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
     />
   );
 }

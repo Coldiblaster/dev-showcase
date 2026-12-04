@@ -4,10 +4,15 @@ export const JSON_LD_CODE = `const personSchema = {
   name: SITE_AUTHOR,
   url: SITE_URL,
   jobTitle: PERSONAL.role,
+  worksFor: { "@type": "Organization", name: "BRQ Digital Solutions" },
   sameAs: [PERSONAL.github, PERSONAL.linkedin],
   knowsAbout: [
     "React", "Next.js", "TypeScript",
     "React Native", "Tailwind CSS", "Node.js",
+  ],
+  knowsLanguage: [
+    { "@type": "Language", name: "Portuguese", alternateName: "pt-BR" },
+    { "@type": "Language", name: "English", alternateName: "en" },
   ],
   image: \`\${SITE_URL}\${PERSONAL.avatar}\`,
   address: {
@@ -26,10 +31,6 @@ const websiteSchema = {
   author: { "@id": \`\${SITE_URL}/#person\` },
   publisher: { "@id": \`\${SITE_URL}/#person\` },
   inLanguage: ["pt-BR", "en", "es", "de"],
-  potentialAction: {
-    "@type": "SearchAction",
-    target: \`\${SITE_URL}/?q={search_term_string}\`,
-  },
 };
 
 const profilePageSchema = {
@@ -40,32 +41,29 @@ const profilePageSchema = {
   isPartOf: { "@id": \`\${SITE_URL}/#website\` },
 };
 
-const breadcrumbSchema = {
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1,
-      name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2,
-      name: "Implementações",
-      item: \`\${SITE_URL}/implementacoes\` },
-    { "@type": "ListItem", position: 3,
-      name: "Dicas & Guias",
-      item: \`\${SITE_URL}/dicas\` },
-  ],
-};
+// Escapa "<" para um "</script>" em qualquer string não fechar a tag
+function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\\\u003c");
+}
 
-// Injetado no <head> via layout.tsx
+// Global, no layout.tsx: quem é o autor e o que é o site
 <script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
+    __html: serializeJsonLd({
       "@context": "https://schema.org",
-      "@graph": [
-        personSchema, websiteSchema,
-        profilePageSchema, breadcrumbSchema,
-      ],
+      "@graph": [personSchema, websiteSchema, profilePageSchema],
     }),
   }}
+/>
+
+// Por página de conteúdo: o caminho real até ela
+<BreadcrumbJsonLd
+  trail={[
+    { name: "Home", path: "/" },
+    { name: "Dicas & Guias", path: "/dicas" },
+    { name: "SEO", path: "/dicas/seo" },
+  ]}
 />`;
 
 export const SITEMAP_CODE = `import { CONTENT_ITEMS } from "@/data/content";
