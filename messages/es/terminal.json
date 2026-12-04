@@ -34,7 +34,7 @@
         "║  Presidente Prudente, SP, Brasil         ║",
         "╚══════════════════════════════════════════╝",
         "",
-        "  +10 años de experiencia con React,",
+        "  +9 años de experiencia, enfocado en React,",
         "  Next.js, React Native y TypeScript.",
         "  Apasionado por DX, rendimiento y",
         "  design systems."
@@ -48,13 +48,16 @@
         "   Tailwind CSS • shadcn/ui • Framer Motion",
         "",
         "⚙️  Backend:",
-        "   Node.js • Express • REST APIs",
+        "   Node.js • NestJS • REST APIs",
         "",
         "🗄️  Base de datos:",
-        "   PostgreSQL • MongoDB • Firebase",
+        "   PostgreSQL • MongoDB • Redis • Firebase",
+        "",
+        "🤖 IA:",
+        "   Claude Code • Cursor • Claude API • OpenAI",
         "",
         "🛠️  Herramientas:",
-        "   Git • Docker • Vercel • GitHub Actions"
+        "   Git • Docker • Vercel • GitHub Actions • Playwright"
       ]
     },
     "contact": {

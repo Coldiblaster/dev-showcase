@@ -1,12 +1,19 @@
 {
-  "title": "Experiencia",
-  "subtitle": "Minha trajetoria profissional",
+  "title": "Experiência",
+  "subtitle": "Minha trajetória profissional",
   "items": [
     {
-      "role": "Desenvolvedor Frontend Senior / Lider Tecnico",
+      "role": "Desenvolvedor Frontend Sênior",
+      "company": "BRQ Digital Solutions",
+      "period": "Mar/2026 - Atual",
+      "description": "Desenvolvo aplicações em Next.js (App Router, Server Components, SSG/ISR) pensando em performance, SEO e escalabilidade, dentro de um sistema white label. Cuido do SEO técnico — Core Web Vitals, dados estruturados e sitemap dinâmico — e trabalho com o CMS headless Contentstack sobre um design system componentizado. Implantei testes end-to-end com Playwright e escrevo testes unitários. Também criei skills de IA para o dia a dia do time de desenvolvimento: code review inteligente, análise de segurança e automação de pull requests.",
+      "techs": ["Next.js", "React", "TypeScript", "Contentstack", "Playwright"]
+    },
+    {
+      "role": "Desenvolvedor Frontend Sênior / Líder Técnico",
       "company": "FCamara",
-      "period": "Out/2025 - Atual",
-      "description": "Desenvolvimento de aplicacoes com React (Vite) e Next.js, aplicando boas praticas de arquitetura e organizacao por dominio. Implementacao de interfaces com Tailwind CSS, construcao de componentes reutilizaveis e padronizados (base para design system). Implementacao de layouts complexos e telas estrategicas, com foco em performance e UX. Integracao com APIs e gerenciamento de estado com React Query. Atuacao com Server Components e SSR no Next.js. Alinhamento continuo com Tech Lead para definicao de solucoes tecnicas e priorizacao. Participacao ativa em code reviews, refinamentos tecnicos e decisoes de arquitetura. Lideranca tecnica com mentoria e code reviews com o time.",
+      "period": "Out/2025 - Mar/2026",
+      "description": "Desenvolvi apps em React (Vite) e Next.js com arquitetura organizada por domínio, usando Server Components e SSR, integrando APIs e gerenciando estado com React Query. Criei componentes reutilizáveis com Tailwind CSS que viraram a base do design system, e construí layouts complexos e telas estratégicas com foco em performance e UX. Fui referência técnica do time — mentoria, code review, refinamentos e decisões de arquitetura — e trabalhei junto com o Tech Lead na definição de soluções técnicas e prioridades.",
       "techs": [
         "React 18",
         "Next.js 14+",
@@ -17,13 +24,13 @@
       ]
     },
     {
-      "role": "Analista de Sistemas Pleno / Lider Tecnico Frontend",
+      "role": "Analista de Sistemas Pleno (Líder Técnico Frontend)",
       "company": "CI&T",
       "period": "Jan/2025 - Jul/2025",
-      "description": "Atuei como referencia tecnica do frontend dentro de uma consultoria que atende grandes empresas. Meu papel ia alem de codar: participava das definicoes de arquitetura, fazia code reviews detalhados focando em performance e seguranca, e acompanhava de perto a evolucao dos devs mais junior com mentorias recorrentes. Colaboracao constante com squads multidisciplinares.",
+      "description": "Fui o responsável técnico pelo frontend de um projeto de consultoria, cuidando da evolução do site principal de uma grande empresa. Defini a arquitetura e os padrões de código do frontend, trabalhando em monorepo com código compartilhado entre as aplicações. Fiz code reviews detalhados com atenção a performance e segurança, mentorei desenvolvedores júnior de forma recorrente e participei da construção do produto das primeiras conversas até a entrega, junto com squads multidisciplinares — sempre de olho em acessibilidade.",
       "techs": [
         "React",
-        "Next.js 14+",
+        "Next.js",
         "TypeScript",
         "GraphQL",
         "Tailwind CSS",
@@ -31,31 +38,34 @@
       ]
     },
     {
-      "role": "Desenvolvedor React Senior (Web e Mobile)",
+      "role": "Desenvolvedor React Sênior",
       "company": "Silicon Village",
       "period": "Jul/2023 - Nov/2024",
-      "description": "Trabalhei numa fintech que atendia mais de 100 mil usuarios, desenvolvendo tanto o app mobile quanto a plataforma web. Um dos trabalhos que mais me orgulho foi criar um design system compartilhado entre Web e Mobile, que trouxe consistencia visual e acelerou o delivery. Tambem fiz otimizacoes que melhoraram em cerca de 40% a nota no Lighthouse.",
+      "description": "Trabalhei em uma fintech de financiamento de veículos com mais de 100 mil usuários, no app mobile e na plataforma web. Criei um design system compartilhado entre web e mobile, que trouxe mais consistência visual e acelerou as entregas, e fiz otimizações de performance que melhoraram em cerca de 40% a nota no Lighthouse. Tomei decisões técnicas do frontend, organizei a arquitetura de componentes e padronizei a UI. Lidei com renderização server-side, formulários complexos e integração com vários serviços externos, e implantei testes automatizados unitários e de integração (Jest, Testing Library) no processo de entrega.",
       "techs": [
         "React",
-        "React Native",
         "Next.js",
-        "Expo",
+        "React Native (Expo)",
         "TypeScript",
-        "Styled Components"
+        "TanStack Query",
+        "React Hook Form + Zod",
+        "shadcn/Radix UI",
+        "Prismic CMS",
+        "OneSignal"
       ]
     },
     {
       "role": "Desenvolvedor Frontend Pleno",
       "company": "Pixter",
       "period": "Nov/2021 - Jun/2023",
-      "description": "Aqui foi onde amadureci bastante como dev. Construi features complexas sempre pensando em escalabilidade e experiencia do usuario. Implementei acessibilidade WCAG nos componentes mais criticos do produto e liderei uma grande refatoracao de codebase legado, melhorando a manutenibilidade e reduzindo bugs recorrentes.",
+      "description": "Desenvolvi fluxos de contratação de planos, área restrita e landing pages, trabalhando lado a lado com o time de UX para transformar protótipos em interfaces responsivas. Implementei acessibilidade (WCAG) nos componentes mais críticos do produto e liderei a refatoração de uma base de código legada, o que facilitou a manutenção e reduziu bugs recorrentes. Trabalhei em monorepo, com código e componentes compartilhados entre as aplicações.",
       "techs": ["React", "Next.js", "TypeScript", "Styled Components", "Jest"]
     },
     {
       "role": "Desenvolvedor Full Stack",
       "company": "ConsulTi",
       "period": "Dez/2020 - Nov/2021",
-      "description": "Minha primeira experiencia mais completa trabalhando com front e back. Desenvolvi APIs REST, microsservicos e interfaces web com React e Next.js. Foi aqui que comecei a entender de verdade como o frontend se conecta com toda a engenharia por tras.",
+      "description": "Foi minha primeira experiência full stack, em que entendi como o frontend se conecta ao resto da engenharia. Desenvolvi APIs REST e microsserviços em Node.js e construí interfaces web com React e Next.js, com código limpo e atenção a segurança.",
       "techs": [
         "React",
         "Next.js",
@@ -65,11 +75,18 @@
       ]
     },
     {
-      "role": "Desenvolvedor Full Stack / Suporte Tecnico",
-      "company": "Oeste Saude",
+      "role": "Desenvolvedor Full Stack",
+      "company": "Oeste Saúde",
       "period": "Mai/2019 - Nov/2020",
-      "description": "Comecei na area de suporte tecnico e fui migrando para desenvolvimento por conta propria, estudando React e TypeScript nos horarios livres. Acabei assumindo a manutencao e evolucao do sistema web da empresa na area da saude. Foi onde tudo comecou e onde construi uma base solida.",
-      "techs": ["React", "TypeScript", "JavaScript", "HTML/CSS"]
+      "description": "Comecei no suporte técnico e, estudando React e TypeScript por conta própria, fiz a transição para desenvolvimento. Assumi a manutenção e a evolução do sistema web da empresa, voltado à área da saúde, com Node.js e React.",
+      "techs": ["React", "TypeScript", "Node.js", "JavaScript"]
+    },
+    {
+      "role": "Estágio em TI",
+      "company": "Anglo",
+      "period": "Out/2018 - Mai/2019",
+      "description": "",
+      "techs": []
     }
   ]
 }

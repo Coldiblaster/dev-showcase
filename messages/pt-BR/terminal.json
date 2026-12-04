@@ -30,11 +30,11 @@
       "output": [
         "╔══════════════════════════════════════════╗",
         "║  Vinicius Bastazin                       ║",
-        "║  Desenvolvedor Frontend Senior           ║",
+        "║  Desenvolvedor Frontend Sênior           ║",
         "║  Presidente Prudente, SP                 ║",
         "╚══════════════════════════════════════════╝",
         "",
-        "  +10 anos de experiência com React,",
+        "  +9 anos de experiência, focado em React,",
         "  Next.js, React Native e TypeScript.",
         "  Apaixonado por DX, performance e",
         "  design systems."
@@ -48,13 +48,16 @@
         "   Tailwind CSS • shadcn/ui • Framer Motion",
         "",
         "⚙️  Backend:",
-        "   Node.js • Express • REST APIs",
+        "   Node.js • NestJS • REST APIs",
         "",
         "🗄️  Database:",
-        "   PostgreSQL • MongoDB • Firebase",
+        "   PostgreSQL • MongoDB • Redis • Firebase",
+        "",
+        "🤖 IA:",
+        "   Claude Code • Cursor • Claude API • OpenAI",
         "",
         "🛠️  Tools:",
-        "   Git • Docker • Vercel • GitHub Actions"
+        "   Git • Docker • Vercel • GitHub Actions • Playwright"
       ]
     },
     "contact": {

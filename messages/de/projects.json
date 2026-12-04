@@ -5,51 +5,130 @@
   "viewSite": "Seite ansehen",
   "items": [
     {
+      "title": "Evolufin",
+      "description": "Plattform für persönliche Finanzen (Beta), die ich öffentlich entwickle – von Frontend bis Backend: Einnahmen und Ausgaben, Dashboard, Gamification mit Missionen und gemeinsame Nutzung zwischen Usern, dazu Evolu IA, ein Finanzassistent, der Tools auf den Daten des Nutzers einsetzt. Abos mit Stripe, NestJS-Backend mit DDD und Playwright-E2E-Tests auf Mobile, Tablet und Desktop.",
+      "tags": [
+        "Next.js 16",
+        "React 19",
+        "NestJS",
+        "MongoDB",
+        "Stripe",
+        "Clerk",
+        "Playwright"
+      ],
+      "image": "/portfolio/evolufin.webp",
+      "link": "https://evolufin.com.br"
+    },
+    {
+      "title": "Fagulha 3D",
+      "description": "Full-Stack-Plattform, die ich für meine 3D-Druck-Marke entwickelt habe: Angebote, Bestellungen, öffentlicher Katalog und ein Post-Studio. Mit 3D-Vorschau des Modells (Three.js), Namensvorschlägen über die Claude API, Bildverarbeitung im Browser (ONNX Runtime) und Druckeranbindung via MQTT.",
+      "tags": [
+        "Next.js 16",
+        "React 19",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Three.js",
+        "Claude API",
+        "Playwright"
+      ],
+      "image": "/portfolio/fagulha-3d.webp",
+      "link": "https://fagulha3d.vercel.app"
+    },
+    {
       "title": "Dev Showcase",
       "description": "Portfolio- und technische Content-Plattform mit i18n (4 Sprachen), erweitertem SEO, KI-Chatbot, globaler Suche und realen Implementierungen. Die Seite, die Sie gerade besuchen.",
-      "tags": ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "shadcn/ui", "OpenAI"],
+      "tags": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind 4",
+        "shadcn/ui",
+        "OpenAI"
+      ],
       "image": "/portfolio/dev-showcase.webp",
       "github": "https://github.com/Coldiblaster/dev-showcase"
     },
     {
       "title": "Azul Seguros",
       "description": "Azul Auto-Versicherung im Abo ist die monatliche Kfz-Versicherung. Komplette Plattform mit Abschlussfluss.",
-      "tags": ["React", "Next.js", "TypeScript", "Styled Components", "Framer Motion", "Storybook"],
+      "tags": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Styled Components",
+        "Framer Motion",
+        "Storybook"
+      ],
       "image": "/portfolio/azul-seguros-1.webp",
       "link": "https://assinatura.azulseguros.com.br/"
     },
     {
       "title": "Auto Fácil Itaú",
       "description": "Auto Fácil ist ein Produkt von Azul Seguros in Partnerschaft mit Itaú. Monatliche Autoversicherung mit vereinfachter UX.",
-      "tags": ["Next.js", "TypeScript", "Styled Components", "Framer Motion", "Storybook"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Styled Components",
+        "Framer Motion",
+        "Storybook"
+      ],
       "image": "/portfolio/auto-facil-itau.webp",
       "link": "https://autofacilitau.azulseguros.com.br/"
     },
     {
       "title": "Rio Card Mais",
       "description": "Suchsystem für nahegelegene Servicestellen mit interaktiver Karte und erweiterten Filtern.",
-      "tags": ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "React Query", "Zustand", "Leaflet"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "shadcn/ui",
+        "React Query",
+        "Zustand",
+        "Leaflet"
+      ],
       "image": "/portfolio/rio-card-mais.webp",
       "link": "https://ondeestamos.riocardmais.com.br/"
     },
     {
       "title": "Mind Schedule",
       "description": "Verwaltungsbereich, in dem Fachleute Unternehmen registrieren, Zeitpläne konfigurieren, Dienstleistungen und Preise festlegen. Integriert Clerk-Authentifizierung, KI-Vorschläge und Vercel-Bereitstellung.",
-      "tags": ["Next.js 15", "TypeScript", "Tailwind", "Clerk", "Zustand", "Zod"],
+      "tags": [
+        "Next.js 15",
+        "TypeScript",
+        "Tailwind",
+        "Clerk",
+        "Zustand",
+        "Zod"
+      ],
       "image": "/portfolio/mind-schedule.webp",
       "github": "https://github.com/Coldiblaster/mind-schedule"
     },
     {
       "title": "Safira Energia",
       "description": "Landingpage zur Präsentation der Dienstleistungen von Safira Energia, mit modernem Design und Integrationen.",
-      "tags": ["Next.js", "TypeScript", "Tailwind", "Framer Motion", "Firebase"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "Framer Motion",
+        "Firebase"
+      ],
       "image": "/portfolio/safira-energia.webp",
       "link": "https://safiraenergia.com.br/"
     },
     {
       "title": "UChallenger",
       "description": "Innovative Plattform, die die Zeit der Spieler optimiert und ihnen ermöglicht, jederzeit in Online-Wettbewerben Gewinne zu erzielen.",
-      "tags": ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "React Query", "Zod", "Zustand"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "shadcn/ui",
+        "React Query",
+        "Zod",
+        "Zustand"
+      ],
       "image": "/portfolio/uchallenger.webp",
       "link": "https://uchallenger.com/"
     },
@@ -63,7 +142,14 @@
     {
       "title": "Stellantis Financial",
       "description": "Komplette Lösungen für Verbraucher und Händler einschließlich Finanzierung, Versicherung und Konsortien.",
-      "tags": ["Next.js", "TypeScript", "Tailwind", "Radix UI", "Prisma", "Storybook"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "Radix UI",
+        "Prisma",
+        "Storybook"
+      ],
       "image": "/portfolio/stellantis-financial.webp",
       "link": "https://www.stellantis-sf.com.br/"
     },
@@ -77,7 +163,13 @@
     {
       "title": "Dynamic Form Builder",
       "description": "Anwendung zur Erstellung und Beantwortung dynamischer Formulare mit bedingten Fragen, mehreren Antworttypen und Vorschaufeld.",
-      "tags": ["Next.js", "TypeScript", "React Hook Form", "Tailwind", "shadcn/ui"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "React Hook Form",
+        "Tailwind",
+        "shadcn/ui"
+      ],
       "github": "https://github.com/Coldiblaster/dynamic-form-builder"
     },
     {

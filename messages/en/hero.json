@@ -1,9 +1,9 @@
 {
   "greeting": "✨ Plot twist: this isn't just another generic portfolio",
   "name": "Vinicius Bastazin",
-  "role": "Senior Frontend Developer | React, Next.js, React Native",
+  "role": "Senior Frontend Developer | React, Next.js, TypeScript, React Native, Applied AI",
   "description": {
-    "intro": "Yes, it contains my work from the last 8 years with React and Next.js.",
+    "intro": "Yes, it has my 9+ year career — most of it spent building products with React and Next.js.",
     "value": "But it also has real implementations, code you can use, and tips that will save you hours of \"why isn't this working?!\"",
     "mission": "Because sharing knowledge is cooler than keeping secrets."
   },
@@ -16,18 +16,18 @@
   "linkedinLabel": "LinkedIn",
   "emailLabel": "Email",
   "stats": {
-    "impact": "8+ years of experience",
+    "impact": "9+ years of experience",
     "implementations": "Real projects, not tutorials",
     "opensource": "From dev to devs",
     "visitors": "{count} visitors",
     "pageViews": "{count} page views"
   },
   "meta": {
-    "description": "Portfolio of Vinicius Bastazin. Senior Frontend Developer. 8+ years with React, Next.js & TypeScript. Expert in frontend architecture, design systems, and performance.",
-    "ogDescription": "Vinicius' portfolio and content platform. Over 8 years with React, Next.js, and React Native. Real implementations, guides, and tips for developers.",
-    "twitterDescription": "Vinicius' portfolio. Over 8 years with React, Next.js, and React Native. Real implementations and guides for developers.",
-    "ogImageDescription": "+8 years of experience in React, Next.js, and React Native. Frontend architecture, design systems, and technical leadership.",
-    "personDescription": "Senior Frontend Developer with over 8 years of experience in JavaScript, Node.js, and React Native. Expert in frontend architecture, design systems, performance, accessibility, and technical leadership.",
+    "description": "Portfolio of Vinicius Bastazin. Senior Frontend Developer with 9+ years of experience, focused on React, Next.js & TypeScript. Expert in frontend architecture, design systems, and performance.",
+    "ogDescription": "Vinicius' portfolio and content platform. Over 9 years of experience, focused on React, Next.js, and React Native. Real implementations, guides, and tips for developers.",
+    "twitterDescription": "Vinicius' portfolio. Over 9 years of experience, focused on React, Next.js, and React Native. Real implementations and guides for developers.",
+    "ogImageDescription": "9+ years of experience, focused on React, Next.js, and React Native. Frontend architecture, design systems, and technical leadership.",
+    "personDescription": "Senior Frontend Developer with over 9 years of experience, focused on React.js, Next.js, and React Native. Expert in frontend architecture, design systems, performance, accessibility, and technical leadership.",
     "websiteDescription": "Portfolio, real implementations, and technical guides by Vinicius — React, Next.js, React Native, and more.",
     "profileDescription": "Vinicius' professional portfolio. Projects, experience, technical implementations, and guides for developers."
   }

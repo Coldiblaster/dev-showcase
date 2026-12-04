@@ -65,34 +65,40 @@ export function ExperienceSection() {
                   bg="bg-card"
                   className="transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
                 >
-                  <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <h3 className="text-base font-semibold text-foreground md:text-lg">
-                        {item.role}
-                      </h3>
-                      <p className="font-mono text-sm text-primary">
-                        {item.company}
-                      </p>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <h3 className="text-base font-semibold text-foreground md:text-lg">
+                          {item.role}
+                        </h3>
+                        <p className="font-mono text-sm text-primary">
+                          {item.company}
+                        </p>
+                      </div>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {item.period}
+                      </span>
                     </div>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {item.period}
-                    </span>
-                  </div>
 
-                  <p className="mb-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-                    {item.description}
-                  </p>
+                    {item.description && (
+                      <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
+                        {item.description}
+                      </p>
+                    )}
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.techs.map((tech: string) => (
-                      <Badge
-                        key={tech}
-                        variant="secondary"
-                        className="border-border font-mono text-xs"
-                      >
-                        {tech}
-                      </Badge>
-                    ))}
+                    {item.techs.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.techs.map((tech: string) => (
+                          <Badge
+                            key={tech}
+                            variant="secondary"
+                            className="border-border font-mono text-xs"
+                          >
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </CardBlur>
               </motion.div>

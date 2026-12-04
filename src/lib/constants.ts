@@ -6,7 +6,7 @@
 export const PERSONAL = {
   name: "Vinicius Bastazin",
   fullName: "Vinicius Bastazin Araujo",
-  role: "Desenvolvedor Frontend Senior",
+  role: "Desenvolvedor Frontend Sênior",
   location: "Presidente Prudente, SP",
 
   email: "vbastazin@gmail.com",

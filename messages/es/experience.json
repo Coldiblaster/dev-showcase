@@ -3,10 +3,17 @@
   "subtitle": "Mi trayectoria profesional",
   "items": [
     {
+      "role": "Desarrollador Frontend Senior",
+      "company": "BRQ Digital Solutions",
+      "period": "Mar/2026 - Actual",
+      "description": "Desarrollo aplicaciones en Next.js (App Router, Server Components, SSG/ISR) pensando en rendimiento, SEO y escalabilidad, dentro de una plataforma white label. Me encargo del SEO técnico — Core Web Vitals, datos estructurados y sitemap dinámico — y trabajo con el CMS headless Contentstack sobre un design system basado en componentes. Introduje pruebas end-to-end con Playwright y escribo pruebas unitarias. También creé skills de IA para el día a día del equipo de desarrollo: code review inteligente, análisis de seguridad y automatización de pull requests.",
+      "techs": ["Next.js", "React", "TypeScript", "Contentstack", "Playwright"]
+    },
+    {
       "role": "Desarrollador Frontend Senior / Líder Técnico",
       "company": "FCamara",
-      "period": "Oct/2025 - Actual",
-      "description": "Desarrollo de aplicaciones con React (Vite) y Next.js, aplicando buenas prácticas de arquitectura y organización por dominio. Implementación de interfaces con Tailwind CSS, construcción de componentes reutilizables y estandarizados (base para design system). Implementación de layouts complejos y pantallas estratégicas con foco en performance y UX. Integración con APIs y gestión de estado con React Query. Trabajo con Server Components y SSR en Next.js. Alineación continua con Tech Lead para definición de soluciones técnicas y priorización. Participación activa en code reviews, refinamientos técnicos y decisiones de arquitectura. Liderazgo técnico con mentoría y code reviews con el equipo.",
+      "period": "Oct/2025 - Mar/2026",
+      "description": "Desarrollé apps en React (Vite) y Next.js con una arquitectura organizada por dominio, usando Server Components y SSR, integrando APIs y gestionando el estado con React Query. Creé componentes reutilizables con Tailwind CSS que se convirtieron en la base del design system, y construí layouts complejos y pantallas estratégicas con foco en rendimiento y UX. Fui la referencia técnica del equipo — mentoría, code review, refinamientos y decisiones de arquitectura — y trabajé junto al Tech Lead en la definición de soluciones técnicas y prioridades.",
       "techs": [
         "React 18",
         "Next.js 14+",
@@ -17,65 +24,69 @@
       ]
     },
     {
-      "role": "Analista de Sistemas Pleno / Lider Tecnico Frontend",
+      "role": "Analista de Sistemas Semi Senior (Líder Técnico Frontend)",
       "company": "CI&T",
-      "period": "Enero de 2025 - Julio de 2025",
-      "description": "Actué como referencia técnica del frontend dentro de una consultoría que atiende a grandes empresas. Mi papel iba más allá de la programación: participaba en las definiciones de arquitectura, realizaba revisiones detalladas del código centrándome en el rendimiento y la seguridad, y seguía de cerca la evolución de los desarrolladores más jóvenes con tutorías recurrentes. Colaboración constante con equipos multidisciplinares.",
+      "period": "Ene/2025 - Jul/2025",
+      "description": "Fui el responsable técnico del frontend en un proyecto de consultoría, a cargo de la evolución del sitio principal de una gran empresa. Definí la arquitectura y los estándares de código del frontend, trabajando en un monorepo con código compartido entre las aplicaciones. Hice code reviews detallados con atención al rendimiento y la seguridad, mentoreé a desarrolladores junior de forma recurrente y participé en la construcción del producto desde las primeras conversaciones hasta la entrega, junto a squads multidisciplinarios — siempre atento a la accesibilidad.",
       "techs": [
         "React",
-        "Next.js 14+",
+        "Next.js",
         "TypeScript",
         "GraphQL",
         "Tailwind CSS",
-        "Es"
+        "Jest"
       ]
     },
     {
-      "role": "Desarrollador sénior React (web y móvil)",
+      "role": "Desarrollador React Senior",
       "company": "Silicon Village",
       "period": "Jul/2023 - Nov/2024",
-      "description": "Trabajé en una empresa fintech que atendía a más de 100 000 usuarios, desarrollando tanto la aplicación móvil como la plataforma web. Uno de los trabajos de los que me siento más orgulloso fue crear un sistema de diseño compartido entre la web y el móvil, que aportó consistencia visual y aceleró la entrega. También realicé optimizaciones que mejoraron en aproximadamente un 40 % la puntuación en Lighthouse.",
+      "description": "Trabajé en una fintech de financiamiento de vehículos con más de 100 mil usuarios, en la app móvil y en la plataforma web. Creé un design system compartido entre web y mobile, que aportó más consistencia visual y aceleró las entregas, e hice optimizaciones de rendimiento que mejoraron cerca de un 40% la puntuación en Lighthouse. Tomé las decisiones técnicas del frontend, organicé la arquitectura de componentes y estandaricé la UI. Trabajé con renderizado del lado del servidor, formularios complejos e integración con varios servicios externos, e introduje pruebas automatizadas unitarias y de integración (Jest, Testing Library) en el proceso de entrega.",
       "techs": [
         "React",
-        "React Nativo",
         "Next.js",
-        "Exposición",
+        "React Native (Expo)",
         "TypeScript",
-        "Componentes con estilo"
+        "TanStack Query",
+        "React Hook Form + Zod",
+        "shadcn/Radix UI",
+        "Prismic CMS",
+        "OneSignal"
       ]
     },
     {
-      "role": "Desarrollador Frontend Pleno",
+      "role": "Desarrollador Frontend Semi Senior",
       "company": "Pixter",
-      "period": "Nuevo/2021 - Jun/2023",
-      "description": "Aquí fue donde maduré mucho como desarrollador. Creé funciones complejas pensando siempre en la escalabilidad y la experiencia del usuario. Implementé la accesibilidad WCAG en los componentes más críticos del producto y lideré una gran refactorización del código base heredado, mejorando la mantenibilidad y reduciendo los errores recurrentes.",
-      "techs": [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Componentes con estilo",
-        "Es"
-      ]
+      "period": "Nov/2021 - Jun/2023",
+      "description": "Desarrollé flujos de contratación de planes, área privada y landing pages, trabajando codo a codo con el equipo de UX para convertir prototipos en interfaces responsivas. Implementé accesibilidad (WCAG) en los componentes más críticos del producto y lideré la refactorización de una base de código legada, lo que facilitó el mantenimiento y redujo bugs recurrentes. Trabajé en un monorepo, con código y componentes compartidos entre las aplicaciones.",
+      "techs": ["React", "Next.js", "TypeScript", "Styled Components", "Jest"]
     },
     {
       "role": "Desarrollador Full Stack",
       "company": "ConsulTi",
-      "period": "Diciembre de 2020 - Noviembre de 2021",
-      "description": "Mi primera experiencia más completa trabajando con front y back. Desarrollé API REST, microservicios e interfaces web con React y Next.js. Fue aquí donde empecé a comprender realmente cómo el frontend se conecta con toda la ingeniería que hay detrás.",
+      "period": "Dic/2020 - Nov/2021",
+      "description": "Fue mi primera experiencia full stack, donde entendí cómo el frontend se conecta con el resto de la ingeniería. Desarrollé APIs REST y microservicios en Node.js y construí interfaces web con React y Next.js, con código limpio y atención a la seguridad.",
       "techs": [
         "React",
         "Next.js",
         "TypeScript",
         "Node.js",
-        "Componentes con estilo"
+        "Styled Components"
       ]
     },
     {
-      "role": "Desarrollador Full Stack / Soporte Técnico",
-      "company": "Oeste Saude",
-      "period": "Mayo/2019 - Noviembre/2020",
-      "description": "Empecé en el área de soporte técnico y fui migrando al desarrollo por mi cuenta, estudiando React y TypeScript en mi tiempo libre. Acabé asumiendo el mantenimiento y la evolución del sistema web de la empresa en el área de la salud. Ahí fue donde todo comenzó y donde construí una base sólida.",
-      "techs": ["React", "TypeScript", "JavaScript", "HTML/CSS"]
+      "role": "Desarrollador Full Stack",
+      "company": "Oeste Saúde",
+      "period": "May/2019 - Nov/2020",
+      "description": "Empecé en soporte técnico y, estudiando React y TypeScript por mi cuenta, hice la transición al desarrollo. Asumí el mantenimiento y la evolución del sistema web de la empresa, orientado al sector salud, con Node.js y React.",
+      "techs": ["React", "TypeScript", "Node.js", "JavaScript"]
+    },
+    {
+      "role": "Practicante de TI",
+      "company": "Anglo",
+      "period": "Oct/2018 - May/2019",
+      "description": "",
+      "techs": []
     }
   ]
 }
