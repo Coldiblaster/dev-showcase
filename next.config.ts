@@ -39,6 +39,23 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/feed.xml", destination: "/feed" }];
   },
+  // Imagens de compartilhamento de antes do idioma na URL (`/og/ai-tips`):
+  // previews já publicados continuam com imagem.
+  async redirects() {
+    return [
+      {
+        source: "/og/:slug",
+        destination: "/og/pt-BR/:slug",
+        permanent: true,
+      },
+      // Currículo antigo, ainda indexado por buscadores: leva ao atual.
+      {
+        source: "/documents/curriculum-vinicius-bastazin.pdf",
+        destination: "/curriculo_VINICIUS_BASTAZIN_ARAUJO.pdf",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

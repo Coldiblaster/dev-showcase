@@ -153,6 +153,9 @@ export default async function LocaleLayout({
   const messages = await getMessages({ locale });
   const cookieStore = await cookies();
   const consent = parseConsent(cookieStore.get(COOKIE_CONSENT_NAME)?.value);
+  // Os scripts da Vercel são servidos em `/_vercel/*`, que só existe no deploy
+  // da Vercel; fora dela (build local, outro host) dariam 404 no console.
+  const isOnVercel: boolean = process.env.VERCEL === "1";
 
   return (
     <html lang={locale} className="dark">
@@ -179,8 +182,8 @@ export default async function LocaleLayout({
           </TooltipProvider>
         </NextIntlClientProvider>
         <ViewTracker />
-        <AnalyticsGate />
-        <SpeedInsights />
+        {isOnVercel && <AnalyticsGate />}
+        {isOnVercel && <SpeedInsights />}
       </body>
     </html>
   );
