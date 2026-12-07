@@ -153,3 +153,12 @@ html.focus-mode [data-hide-focus] {
     animation: none;
   }
 }
+
+/* AnimatedSection abaixo da dobra: fica escondido até entrar na tela. Ao
+   remover a classe, a animação `hero-reveal` recomeça do zero. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -1,10 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
+import { AnimatedSection } from "@/components/animated-section";
 import { useCopyFeedback } from "@/components/copy-feedback";
 import { Button } from "@/components/ui/button";
 import { CardBlur } from "@/components/ui/card-blur";
@@ -12,7 +12,6 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { getDemoMessages } from "@/data/demo-messages";
 import { useQueryParams } from "@/hooks/use-query-params";
-import { useSectionInView } from "@/hooks/use-section-in-view";
 import type { Locale } from "@/lib/i18n";
 import { localeDisplayName, locales } from "@/lib/i18n";
 import { getPluralMessage, interpolate } from "@/lib/i18n/utils";
@@ -21,7 +20,6 @@ export function LiveDemo() {
   const t = useTranslations("i18nPage");
   // O locale real pode ser obtido via next-intl, mas para demo mantemos "pt-BR" como default
   const locale: Locale = "pt-BR";
-  const { ref, isInView } = useSectionInView();
   const [demoLocale, setDemoLocale] = useState<Locale>(locale);
   const [itemCount, setItemCount] = useState(5);
   const [name, setName] = useState("Vinicius");
@@ -101,39 +99,20 @@ export function LiveDemo() {
   );
 
   return (
-    <section ref={ref} id="live-demo" className="px-4 py-12 md:px-6 md:py-24">
+    <section id="live-demo" className="px-4 py-12 md:px-6 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={{
-            visible: { opacity: 1, y: 0 },
-            hidden: { opacity: 0, y: 30 },
-          }}
-          className="mb-8 md:mb-12 text-center"
-        >
-          <motion.h2
-            variants={{
-              visible: { opacity: 1, y: 0 },
-              hidden: { opacity: 0, y: 30 },
-            }}
-            className="mb-2 text-2xl font-bold text-foreground md:text-4xl"
-          >
-            {t("liveDemo.title")}
-          </motion.h2>
-          <motion.p
-            variants={{ visible: { opacity: 1 }, hidden: { opacity: 0 } }}
-            className="text-sm md:text-base text-muted-foreground"
-          >
-            {t("liveDemo.subtitle")}
-          </motion.p>
-        </motion.div>
+        <AnimatedSection>
+          <div className="mb-8 md:mb-12 text-center">
+            <h2 className="mb-2 text-2xl font-bold text-foreground md:text-4xl">
+              {t("liveDemo.title")}
+            </h2>
+            <p className="text-sm md:text-base text-muted-foreground">
+              {t("liveDemo.subtitle")}
+            </p>
+          </div>
+        </AnimatedSection>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
+        <AnimatedSection delay={0.2}>
           <div className="overflow-hidden border-primary/20 bg-card rounded-xl shadow">
             <div className="p-0">
               <div className="grid gap-0 lg:grid-cols-[minmax(200px,300px)_1fr]">
@@ -244,13 +223,11 @@ export function LiveDemo() {
                     </p>
                   </div>
 
-                  <motion.div
+                  {/* A `key` remonta o preview a cada troca, e a animação CSS
+                      roda de novo; no HTML do servidor ele já sai visível. */}
+                  <div
                     key={demoLocale + itemCount}
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.2 }}
-                    className="space-y-5"
+                    className="space-y-5 animate-in fade-in-0 slide-in-from-right-2 duration-200"
                   >
                     {/* Greeting */}
                     <CardBlur
@@ -328,12 +305,12 @@ export function LiveDemo() {
                         {pluralResult}
                       </p>
                     </CardBlur>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </motion.div>
+        </AnimatedSection>
       </div>
     </section>
   );

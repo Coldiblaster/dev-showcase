@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   Bug,
@@ -159,11 +158,11 @@ export function ChangelogPage() {
                     </div>
 
                     {/* Card da versão */}
-                    <motion.div
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: versionIndex * 0.05 + 0.1 }}
-                      className="rounded-2xl border border-border bg-secondary/10 p-5 md:p-6"
+                    <div
+                      style={{
+                        animationDelay: `${versionIndex * 0.05 + 0.1}s`,
+                      }}
+                      className="rounded-2xl border border-border bg-secondary/10 p-5 md:p-6 animate-in fade-in-0 slide-in-from-left-2 fill-mode-both duration-300"
                     >
                       {/* Cabeçalho */}
                       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
@@ -240,7 +239,7 @@ export function ChangelogPage() {
                       <p className="mt-4 text-right font-mono text-xs text-muted-foreground">
                         {t("itemsCount", { count: version.items.length })}
                       </p>
-                    </motion.div>
+                    </div>
                   </div>
                 </AnimatedSection>
               ))}

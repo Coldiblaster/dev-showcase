@@ -38,6 +38,9 @@ export function CodeEditor({
   const t = useTranslations("codeReviewPage");
   const languages = t.raw("languages") as string[];
   const charPercentage = Math.min((code.length / 5000) * 100, 100);
+  const selectedLanguageLabel: string =
+    languages.find((lang) => lang.toLowerCase() === language) ??
+    t("editor.autoDetect");
 
   return (
     <div className="overflow-hidden rounded-xl border border-border/40 bg-card shadow-lg">
@@ -54,7 +57,11 @@ export function CodeEditor({
               aria-label={t("editor.language")}
               className="h-7 w-36 border-border/30 bg-background/50 text-xs"
             >
-              <SelectValue placeholder={t("editor.autoDetect")} />
+              {/* Rótulo explícito: sem children, o Radix só põe o texto do item
+                  no gatilho depois da hidratação, e o LCP esperava por ele. */}
+              <SelectValue placeholder={t("editor.autoDetect")}>
+                {selectedLanguageLabel}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="auto">{t("editor.autoDetect")}</SelectItem>

@@ -54,13 +54,10 @@ export function HeroSection({
   const t = useTranslations("global.pageHero");
   return (
     <>
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none' stroke='%23fff' stroke-width='.5'/%3E%3C/svg%3E\")",
-        }}
-      />
+      {/* Grade em gradiente, não `url()`: imagem de fundo conta como candidata
+          a LCP, e quando o hero fica dentro de outra seção essa grade quase
+          invisível virava o "maior elemento" da página. */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#fff_0.5px,transparent_0.5px),linear-gradient(to_bottom,#fff_0.5px,transparent_0.5px)] bg-[size:40px_40px] opacity-[0.03]" />
       <section
         className={cn(
           "relative flex flex-col justify-center overflow-hidden px-4 md:px-6",

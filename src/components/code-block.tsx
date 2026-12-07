@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useCopyFeedback } from "@/components/copy-feedback";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import { cn } from "@/lib/utils";
 
 interface CodeBlockProps {
   code: string;
@@ -75,12 +75,13 @@ export function CodeBlock({ code, title, label, highlight }: CodeBlockProps) {
           {lines.map((line, i) => {
             const isHighlighted = highlight && line.includes(highlight);
             return (
-              <motion.div
+              // Fade por CSS, não framer-motion: o código já sai visível no HTML
+              // do servidor em vez de esperar a hidratação.
+              <div
                 key={i}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: i * 0.015 }}
-                className={
+                style={{ animationDelay: `${i * 0.015}s` }}
+                className={cn(
+                  "hero-reveal-fade",
                   isHighlighted
                     ? "rounded bg-primary/10 px-1 text-primary"
                     : line.includes("// ✅")
@@ -90,11 +91,11 @@ export function CodeBlock({ code, title, label, highlight }: CodeBlockProps) {
                         : line.startsWith("//") ||
                             line.trimStart().startsWith("//")
                           ? "text-muted-foreground/60"
-                          : "text-foreground/90"
-                }
+                          : "text-foreground/90",
+                )}
               >
                 {line || "\u00A0"}
-              </motion.div>
+              </div>
             );
           })}
         </pre>

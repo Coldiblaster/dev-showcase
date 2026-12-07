@@ -1,13 +1,23 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+
+import { cn } from "@/lib/utils";
+
+/** Quanto o bloco precisa entrar na tela antes de aparecer. */
+const REVEAL_MARGIN = "0px 0px -80px 0px";
 
 /**
- * Seção com animação de entrada ao entrar no viewport.
+ * Seção com animação de entrada: fade + subida de 30 px.
  *
- * Anima opacidade e posição Y quando o elemento entra na tela.
- * Usa Intersection Observer via framer-motion para performance.
+ * O HTML do servidor sai visível, com a animação CSS do `HeroReveal`
+ * começando no primeiro paint. Com framer-motion o estado inicial era
+ * `opacity: 0` no HTML, e o que estava acima da dobra só aparecia depois da
+ * hidratação, o que segurava o LCP das páginas de conteúdo em ~5,5 s.
+ *
+ * Depois da hidratação, o que estiver abaixo da dobra volta a ficar escondido
+ * (fora da vista, sem piscar) e anima quando entra na tela, uma vez só.
+ * Com `prefers-reduced-motion`, nada anima nem se esconde.
  *
  * @param children - Conteúdo a ser animado
  * @param delay - Atraso da animação em segundos (padrão: 0)
@@ -26,18 +36,41 @@ export function AnimatedSection({
   children: React.ReactNode;
   delay?: number;
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const ref = useRef<HTMLDivElement>(null);
+  const [isWaitingForView, setIsWaitingForView] = useState<boolean>(false);
+
+  // Layout effect: decide antes do paint, para o bloco abaixo da dobra não
+  // aparecer e sumir numa navegação client-side.
+  useLayoutEffect(() => {
+    const element: HTMLDivElement | null = ref.current;
+    if (!element || element.getBoundingClientRect().top < window.innerHeight) {
+      return;
+    }
+
+    setIsWaitingForView(true);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setIsWaitingForView(false);
+        observer.disconnect();
+      },
+      { rootMargin: REVEAL_MARGIN },
+    );
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay }}
-      className="min-w-0"
+      className={cn(
+        "hero-reveal min-w-0",
+        isWaitingForView && "reveal-pending",
+      )}
+      style={{ animationDelay: `${delay}s` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
