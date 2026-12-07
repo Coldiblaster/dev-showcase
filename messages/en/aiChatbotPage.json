@@ -2,8 +2,8 @@
   "hero": {
     "badge": "AI Chatbot",
     "title": "AI Chatbot with OpenAI",
-    "subtitle": "Intelligent assistant with real-time streaming",
-    "description": "How to create a chatbot with personality using the OpenAI API, response streaming, and Next.js App Router. From scratch to deploy."
+    "subtitle": "Streaming, system prompt and Next.js App Router",
+    "description": "How this site's chatbot was built: the OpenAI API, streamed responses and a system prompt with personality. From scratch to deploy."
   },
   "overview": {
     "title": "What was built",
@@ -237,8 +237,8 @@
     ]
   },
   "cta": {
-    "title": "Want to try it live?",
-    "description": "Click the chat icon in the bottom right corner and talk to this portfolio's AI assistant.",
+    "title": "Try it live",
+    "description": "The chat is in the bottom-right corner of the screen. Ask about the site, the projects or my experience.",
     "button": "Open OpenAI documentation",
     "buttonLink": "https://platform.openai.com/docs/guides/text-generation"
   }

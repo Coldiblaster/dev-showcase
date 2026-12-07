@@ -1,7 +1,7 @@
 {
   "title": "Über mich",
-  "subtitle": "Wer steckt hinter dem Code?",
-  "description": "Über 9 Jahre Produktentwicklung in den Bereichen Versicherungen, Finanzierung, Marktplätze und SaaS. Ich arbeite eng mit Design, Backend und Produkt zusammen, weil ich glaube, dass ein gutes Frontend das gesamte System versteht. Ich schreibe nicht nur schönen Code – ich beschäftige mich auch mit Architektur, Designsystemen, Tests, Barrierefreiheit und Leistung. Im Grunde alles, was den Unterschied zwischen „funktioniert auf meinem Rechner” und „funktioniert seit zwei Jahren in der Produktion ohne kritische Fehler” ausmacht.",
+  "subtitle": "Wer ich bin und wie ich arbeite",
+  "description": "Seit über 9 Jahren baue ich Produkte: Versicherungen, Finanzierung, Marktplätze und SaaS. Ich arbeite eng mit Design, Backend und Produkt zusammen, denn gutes Frontend setzt voraus, das ganze System zu verstehen. In der Praxis heißt das Architektur, Design-Systeme, Tests, Barrierefreiheit und Performance. Genau das unterscheidet eine Oberfläche, die in der Demo funktioniert, von einer, die jahrelang in Produktion hält.",
   "stats": {
     "years": "9+",
     "yearsLabel": "Jahre Erfahrung",

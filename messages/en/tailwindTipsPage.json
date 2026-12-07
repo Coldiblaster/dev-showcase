@@ -3,8 +3,8 @@
     "badge": "Practical Guide",
     "title": "Tailwind CSS + shadcn/ui",
     "subtitle": "Setup, components, and best practices in Next.js / React projects",
-    "description": "A straightforward guide on how I set up and use Tailwind CSS with shadcn/ui in my projects. No nonsense — just what really works on a daily basis.",
-    "warning": "Warning: This content reflects how I use these tools on a daily basis and may be outdated in relation to the latest versions. Always consult the official documentation for up-to-date information."
+    "description": "How I set up and use Tailwind CSS with shadcn/ui in my projects, without the fluff.",
+    "warning": "This is how I use these tools today, and it may fall behind newer versions. When in doubt, the official docs win."
   },
   "resources": {
     "title": "Useful Links",

@@ -46,7 +46,7 @@
     "heart": "Útil",
     "fire": "Increíble",
     "bulb": "Aprendí algo",
-    "voted": "¡Gracias por el feedback! 🙌",
+    "voted": "Gracias por el feedback.",
     "total": "{count, plural, one {# reacción} other {# reacciones}}"
   },
   "readingTime": "{minutes} min de lectura",

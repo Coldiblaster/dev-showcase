@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Plattform-Metriken — Live-Stats",
-    "description": "Echte Plattformdaten: Seitenaufrufe, eindeutige Besucher, meistbesuchte Seiten, beliebte Suchanfragen und Reaktionen — alles live via Redis."
+    "title": "Live-Metriken der Website",
+    "description": "Seitenaufrufe, eindeutige Besucher, Top-Seiten, Suchen und Reaktionen, live aus Redis."
   },
   "hero": {
     "badge": "Live-Stats",

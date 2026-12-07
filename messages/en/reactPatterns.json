@@ -3,7 +3,7 @@
     "badge": "Practical Guide",
     "title": "React Design Patterns",
     "subtitle": "// architecture, composition and best practices",
-    "description": "Architectural React patterns used in professional projects: Compound Components, Custom Hooks, Render Props, HOCs and more — with practical examples."
+    "description": "The React patterns you find in production code: Compound Components, Custom Hooks, Render Props, HOCs and more, with examples."
   },
   "sectionNav": {
     "composition": "Composition",
@@ -20,19 +20,31 @@
         "name": "Compound Components",
         "description": "Components that work together sharing implicit state via Context. Enables declarative and flexible API.",
         "code": "// Declarative and clean API\n<Select>\n  <Select.Trigger>Choose an option</Select.Trigger>\n  <Select.Content>\n    <Select.Item value=\"react\">React</Select.Item>\n    <Select.Item value=\"vue\">Vue</Select.Item>\n    <Select.Item value=\"angular\">Angular</Select.Item>\n  </Select.Content>\n</Select>\n\n// Implementation with Context\nconst SelectContext = createContext<SelectState | null>(null);\n\nfunction Select({ children }: { children: ReactNode }) {\n  const [value, setValue] = useState('');\n  return (\n    <SelectContext.Provider value={{ value, setValue }}>\n      {children}\n    </SelectContext.Provider>\n  );\n}\n\nSelect.Trigger = function Trigger({ children }) { /* ... */ };\nSelect.Content = function Content({ children }) { /* ... */ };\nSelect.Item = function Item({ value, children }) { /* ... */ };",
-        "useCases": ["Selects, Tabs, Accordions", "Menus and Dropdowns", "Composite Form Fields"]
+        "useCases": [
+          "Selects, Tabs, Accordions",
+          "Menus and Dropdowns",
+          "Composite Form Fields"
+        ]
       },
       {
         "name": "Render Props",
         "description": "Pass a function as prop (or children) that receives data and returns JSX. Useful for injecting logic without imposing UI.",
         "code": "// Component provides data, consumer decides UI\nfunction MouseTracker({ children }: {\n  children: (pos: { x: number; y: number }) => ReactNode\n}) {\n  const [pos, setPos] = useState({ x: 0, y: 0 });\n\n  useEffect(() => {\n    const handler = (e: MouseEvent) =>\n      setPos({ x: e.clientX, y: e.clientY });\n    window.addEventListener('mousemove', handler);\n    return () => window.removeEventListener('mousemove', handler);\n  }, []);\n\n  return <>{children(pos)}</>;\n}\n\n// Usage\n<MouseTracker>\n  {({ x, y }) => (\n    <div>Mouse: {x}, {y}</div>\n  )}\n</MouseTracker>",
-        "useCases": ["Data injection without imposing layout", "Headless components", "Form libraries"]
+        "useCases": [
+          "Data injection without imposing layout",
+          "Headless components",
+          "Form libraries"
+        ]
       },
       {
         "name": "Container / Presentational",
         "description": "Separate logic (Container) from presentation (Presentational). Container fetches data and manages state, Presentational only renders.",
         "code": "// Container — logic and data\nfunction UserListContainer() {\n  const { data, isLoading } = useQuery({\n    queryKey: ['users'],\n    queryFn: fetchUsers\n  });\n\n  if (isLoading) return <Skeleton />;\n  return <UserList users={data ?? []} />;\n}\n\n// Presentational — UI only, no logic\nfunction UserList({ users }: { users: User[] }) {\n  return (\n    <ul>\n      {users.map(user => (\n        <li key={user.id}>{user.name}</li>\n      ))}\n    </ul>\n  );\n}",
-        "useCases": ["Separation of concerns", "Testable components", "Visual layer reuse"]
+        "useCases": [
+          "Separation of concerns",
+          "Testable components",
+          "Visual layer reuse"
+        ]
       }
     ],
     "useCasesLabel": "When to use",
@@ -113,8 +125,8 @@
     "codeLabel": "React"
   },
   "cta": {
-    "title": "Ready for advanced React?",
-    "description": "Explore more guides and practical tools for developers.",
+    "title": "More guides",
+    "description": "There are more guides and tools in the Tips section.",
     "button": "Back to Tips"
   }
 }

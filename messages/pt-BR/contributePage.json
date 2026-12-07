@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Contribua",
-    "description": "Saiba como contribuir com o Dev Showcase — história do projeto, padrões, fluxo de trabalho e contribuidores."
+    "description": "Como contribuir com o Dev Showcase: história do projeto, padrões, fluxo de trabalho e quem já contribuiu."
   },
   "hero": {
     "badge": "Open Source",
-    "title": "Construído pela comunidade, para a comunidade",
-    "description": "O Dev Showcase é uma plataforma open source que combina portfólio profissional com conteúdo técnico real. Qualquer dev pode contribuir com guias, ferramentas e melhorias.",
+    "title": "Projeto aberto a contribuições",
+    "description": "O Dev Showcase é open source: é o meu portfólio e, junto com ele, conteúdo técnico que qualquer dev pode melhorar. Guia novo, ferramenta ou correção, tudo entra por pull request.",
     "cta": "Como contribuir"
   },
   "history": {
@@ -137,8 +137,8 @@
     "viewOnGithub": "Ver no GitHub"
   },
   "cta": {
-    "title": "Pronto para contribuir?",
-    "description": "Explore o código, escolha uma issue ou crie algo novo. Toda contribuição é bem-vinda.",
+    "title": "Quer contribuir?",
+    "description": "Pegue uma issue aberta ou proponha algo novo. Correção de texto também conta.",
     "github": "Ver no GitHub",
     "docs": "Ler documentação",
     "issues": "Ver issues"

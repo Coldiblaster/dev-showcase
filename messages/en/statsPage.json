@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Platform Metrics — Live Stats",
-    "description": "Real platform data: page views, unique visitors, most visited pages, popular searches and reactions — all live via Redis."
+    "title": "Live site metrics",
+    "description": "Page views, unique visitors, top pages, searches and reactions, live from Redis."
   },
   "hero": {
     "badge": "Live stats",

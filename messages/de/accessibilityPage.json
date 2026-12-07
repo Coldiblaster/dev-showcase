@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Barrierefreiheit | Dev Showcase",
-    "description": "Barrierefreiheitspraktiken im Dev Showcase — Skip Links, ARIA, Tastaturnavigation, Kontrast und mehr."
+    "description": "Wie diese Website Barrierefreiheit umsetzt: Skip-Links, ARIA, Tastaturnavigation und Kontrast."
   },
   "hero": {
     "badge": "Barrierefreiheit",
-    "title": "Zugänglich für alle",
-    "description": "Barrierefreiheit ist keine optionale Feature — sie ist fundamental. Lernen Sie alle im Dev Showcase implementierten Praktiken kennen.",
+    "title": "Barrierefreiheit im Projekt",
+    "description": "Alles, was Dev Showcase tut, damit es mit Tastatur, Screenreader und bei Sehschwäche funktioniert.",
     "cta": "Ressourcen anzeigen"
   },
   "sectionNav": {

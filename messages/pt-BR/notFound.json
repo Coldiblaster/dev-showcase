@@ -25,7 +25,7 @@
   ],
   "meta": {
     "title": "404 — Página não encontrada",
-    "description": "A página que você procura não existe ou foi removida. Explore o portfolio, implementações e guias disponíveis.",
-    "ogDescription": "Oops! Essa rota fez um git checkout pra outra dimensão. Volte ao portfolio e explore o conteúdo."
+    "description": "A página que você procura não existe ou foi removida. Volte ao início para ver portfólio, implementações e guias.",
+    "ogDescription": "Essa rota fez um git checkout para outra dimensão. Volte ao início e procure por lá."
   }
 }

@@ -3,7 +3,7 @@
     "badge": "Software-Architektur",
     "title": "Interaktive Architektur",
     "subtitle": "// live system design",
-    "description": "Erkunde reale Projektarchitekturen visuell und interaktiv. Klicke auf die Knoten, um zu verstehen, wie jedes Teil verbunden ist und welche technischen Entscheidungen hinter jeder Schicht stecken."
+    "description": "Architekturen echter Projekte in einem interaktiven Diagramm. Klicken Sie auf einen Knoten, um zu sehen, wie die Teile zusammenhängen und warum jede Schicht gewählt wurde."
   },
   "ui": {
     "groups": {

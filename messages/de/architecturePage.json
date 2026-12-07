@@ -6,7 +6,7 @@
   "hero": {
     "badge": "Architektur",
     "title": "Wie das Projekt organisiert ist",
-    "description": "Lernen Sie die Ordnerstruktur, die übernommenen Muster und die technischen Entscheidungen kennen, die die Entwicklung des Dev Showcase leiten.",
+    "description": "Ordnerstruktur, Konventionen und die technischen Entscheidungen hinter Dev Showcase.",
     "cta": "Struktur erkunden"
   },
   "sectionNav": {

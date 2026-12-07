@@ -3,7 +3,7 @@
     "badge": "Praktischer Leitfaden",
     "title": "React Design Patterns",
     "subtitle": "// Architektur, Komposition und Best Practices",
-    "description": "Architektonische React-Patterns aus professionellen Projekten: Compound Components, Custom Hooks, Render Props, HOCs und mehr — mit praktischen Beispielen."
+    "description": "Die React-Patterns, die in Produktionscode vorkommen: Compound Components, Custom Hooks, Render Props, HOCs und mehr, mit Beispielen."
   },
   "sectionNav": {
     "composition": "Komposition",
@@ -20,19 +20,31 @@
         "name": "Compound Components",
         "description": "Komponenten, die zusammenarbeiten und impliziten Zustand über Context teilen. Ermöglicht deklarative und flexible API.",
         "code": "// Deklarative und saubere API\n<Select>\n  <Select.Trigger>Wähle eine Option</Select.Trigger>\n  <Select.Content>\n    <Select.Item value=\"react\">React</Select.Item>\n    <Select.Item value=\"vue\">Vue</Select.Item>\n    <Select.Item value=\"angular\">Angular</Select.Item>\n  </Select.Content>\n</Select>\n\n// Implementierung mit Context\nconst SelectContext = createContext<SelectState | null>(null);\n\nfunction Select({ children }: { children: ReactNode }) {\n  const [value, setValue] = useState('');\n  return (\n    <SelectContext.Provider value={{ value, setValue }}>\n      {children}\n    </SelectContext.Provider>\n  );\n}\n\nSelect.Trigger = function Trigger({ children }) { /* ... */ };\nSelect.Content = function Content({ children }) { /* ... */ };\nSelect.Item = function Item({ value, children }) { /* ... */ };",
-        "useCases": ["Selects, Tabs, Accordions", "Menüs und Dropdowns", "Zusammengesetzte Form-Felder"]
+        "useCases": [
+          "Selects, Tabs, Accordions",
+          "Menüs und Dropdowns",
+          "Zusammengesetzte Form-Felder"
+        ]
       },
       {
         "name": "Render Props",
         "description": "Übergibt eine Funktion als Prop (oder children), die Daten erhält und JSX zurückgibt. Nützlich zum Injizieren von Logik ohne UI vorzuschreiben.",
         "code": "// Komponente liefert Daten, Consumer entscheidet UI\nfunction MouseTracker({ children }: {\n  children: (pos: { x: number; y: number }) => ReactNode\n}) {\n  const [pos, setPos] = useState({ x: 0, y: 0 });\n\n  useEffect(() => {\n    const handler = (e: MouseEvent) =>\n      setPos({ x: e.clientX, y: e.clientY });\n    window.addEventListener('mousemove', handler);\n    return () => window.removeEventListener('mousemove', handler);\n  }, []);\n\n  return <>{children(pos)}</>;\n}\n\n// Verwendung\n<MouseTracker>\n  {({ x, y }) => (\n    <div>Mouse: {x}, {y}</div>\n  )}\n</MouseTracker>",
-        "useCases": ["Daten-Injection ohne Layout-Vorgabe", "Headless-Komponenten", "Form-Bibliotheken"]
+        "useCases": [
+          "Daten-Injection ohne Layout-Vorgabe",
+          "Headless-Komponenten",
+          "Form-Bibliotheken"
+        ]
       },
       {
         "name": "Container / Presentational",
         "description": "Trenne Logik (Container) von Darstellung (Presentational). Container holt Daten und verwaltet Zustand, Presentational rendert nur.",
         "code": "// Container — Logik und Daten\nfunction UserListContainer() {\n  const { data, isLoading } = useQuery({\n    queryKey: ['users'],\n    queryFn: fetchUsers\n  });\n\n  if (isLoading) return <Skeleton />;\n  return <UserList users={data ?? []} />;\n}\n\n// Presentational — nur UI, keine Logik\nfunction UserList({ users }: { users: User[] }) {\n  return (\n    <ul>\n      {users.map(user => (\n        <li key={user.id}>{user.name}</li>\n      ))}\n    </ul>\n  );\n}",
-        "useCases": ["Trennung von Zuständigkeiten", "Testbare Komponenten", "Wiederverwendung der Darstellungsschicht"]
+        "useCases": [
+          "Trennung von Zuständigkeiten",
+          "Testbare Komponenten",
+          "Wiederverwendung der Darstellungsschicht"
+        ]
       }
     ],
     "useCasesLabel": "Wann verwenden",
@@ -113,8 +125,8 @@
     "codeLabel": "React"
   },
   "cta": {
-    "title": "Bereit für fortgeschrittenes React?",
-    "description": "Entdecke weitere Anleitungen und praktische Tools für Entwickler.",
+    "title": "Weitere Anleitungen",
+    "description": "Weitere Anleitungen und Werkzeuge finden Sie im Bereich Tipps.",
     "button": "Zurück zu Tipps"
   }
 }

@@ -3,7 +3,7 @@
     "badge": "Implementation",
     "title": "Analytics with Upstash Redis",
     "subtitle": "Live metrics without Google Analytics",
-    "description": "How we implement page view and unique visitor counting on this platform: ViewTracker on the client, track and read APIs, Redis with HyperLogLog and Sorted Set, rate limiting, and bot filtering. Everything a developer needs to replicate.",
+    "description": "How this site counts page views and unique visitors: a client-side ViewTracker, APIs to record and read, Redis with HyperLogLog and Sorted Sets, rate limiting and bot filtering. You can rebuild it by following the page.",
     "ctaMetrics": "View live metrics",
     "ctaDocs": "Docs Upstash",
     "ctaMetricsAriaLabel": "View live metrics on this page",

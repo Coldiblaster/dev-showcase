@@ -1,9 +1,9 @@
 {
   "hero": {
     "badge": "Datenschutz & Cookies",
-    "title": "Datenschutz und Cookies — Leitfaden für Entwickler",
+    "title": "Datenschutz und Cookies für Entwickler",
     "subtitle": "GDPR-konforme Einwilligung, Banner und Datenschutzerklärung",
-    "description": "Praktischer Leitfaden zur richtigen Umsetzung von Datenschutz und Cookies: Einwilligung vor Analytics, zugängliches Banner, klare Datenschutzerklärung und Respekt vor der Nutzerwahl. Diese Seite wendet diese Praktiken an; hier siehst du, was du für dein Projekt beachten solltest.",
+    "description": "Datenschutz und Cookies richtig umsetzen: Einwilligung vor Analytics, ein barrierefreier Banner, eine klare Richtlinie und LGPD/DSGVO. Diese Website folgt dem, was die Anleitung beschreibt.",
     "warning": "Dieser Leitfaden ist keine Rechtsberatung. Für volle rechtliche Konformität konsultiere einen Anwalt oder DSB in deiner Rechtsordnung."
   },
   "sectionNav": {
@@ -114,7 +114,7 @@
   },
   "cta": {
     "title": "Nächste Schritte",
-    "description": "Gehe die Checkliste oben für dein Projekt durch und sorge für eine klare Datenschutzerklärung. Um die Umsetzung in Aktion zu sehen, nutze Banner und Datenschutzseite dieser Website als Referenz.",
+    "description": "Gehen Sie die Checkliste oben für Ihr Projekt durch. Wie es in der Praxis aussieht, zeigen der Banner und die Datenschutzseite dieser Website.",
     "button": "Zurück zu Tipps",
     "privacyLink": "Datenschutzerklärung anzeigen"
   }

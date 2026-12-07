@@ -1,9 +1,9 @@
 {
   "hero": {
     "badge": "Privacy & Cookies",
-    "title": "Privacy and Cookies — Guide for Devs",
+    "title": "Privacy and cookies for developers",
     "subtitle": "GDPR-style consent, banner, and privacy policy",
-    "description": "Practical guide to implementing privacy and cookies the right way: consent before analytics, accessible banner, clear policy, and respect for user choice. This site applies these practices; here you see what to consider for your project.",
+    "description": "How to handle privacy and cookies properly: consent before analytics, an accessible banner, a clear policy and LGPD/GDPR. This site follows what the guide describes.",
     "warning": "This guide is not legal advice. For full legal compliance, consult a lawyer or DPO in your jurisdiction."
   },
   "sectionNav": {
@@ -114,7 +114,7 @@
   },
   "cta": {
     "title": "Next steps",
-    "description": "Review your project with the checklist above and ensure a clear privacy policy. To see the implementation in action, use this site's banner and privacy page as reference.",
+    "description": "Run the checklist above against your project. To see it working, use this site's banner and privacy page.",
     "button": "Back to Tips",
     "privacyLink": "View privacy policy"
   }

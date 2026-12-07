@@ -3,7 +3,7 @@
     "badge": "Guía práctica",
     "title": "Estado en React",
     "subtitle": "// useState, useCallback, useMemo, useRef, Context, Zustand",
-    "description": "Guía completa: estado local, hooks de rendimiento (useCallback, useMemo, useRef), useReducer, Context y store (Zustand). Ejemplos reales copiables y cuándo usar cada uno.",
+    "description": "Estado local, hooks de performance (useCallback, useMemo, useRef), useReducer, Context y store con Zustand. Ejemplos para copiar y cuándo usar cada uno.",
     "docLink": "Doc oficial React: Gestionar estado"
   },
   "sectionNav": {

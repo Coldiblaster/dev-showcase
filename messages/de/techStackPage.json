@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Tech Stack | Dev Showcase",
-    "description": "Alle Technologien, Bibliotheken und Tools im Dev Showcase — Versionen, Kategorien und Motivation jeder Wahl."
+    "description": "Technologien, Bibliotheken und Werkzeuge von Dev Showcase, mit Version, Kategorie und dem Grund für jede Wahl."
   },
   "hero": {
     "badge": "Tech Stack",
     "title": "Technologien, die wir nutzen",
-    "description": "Jede Bibliothek wurde mit Zweck gewählt. Lernen Sie den vollständigen Stack und die Motivation hinter jeder Entscheidung kennen.",
+    "description": "Der komplette Stack des Projekts, mit dem Grund für jede Wahl.",
     "cta": "Alle Libs anzeigen"
   },
   "sectionNav": {

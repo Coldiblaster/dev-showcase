@@ -68,8 +68,8 @@
   "hero": {
     "badge": "next-intl v4+",
     "title": "Sistema de Internacionalização",
-    "subtitle": "Arquitetura completa para aplicações multilinguais",
-    "description": "Demonstração interativa do sistema de i18n implementado com next-intl, suportando PT-BR, EN e ES com type-safety completo, tradução automática via DeepL/Google Cloud e validação de qualidade.",
+    "subtitle": "Arquitetura de i18n para apps em vários idiomas",
+    "description": "Demonstração interativa do i18n deste site: next-intl, 4 idiomas (PT-BR, EN, ES e DE), chaves tipadas, tradução automática via DeepL ou Google Cloud e validação das traduções.",
     "ctaDemo": "Ver Demo ao Vivo",
     "ctaDocs": "Documentação"
   },
@@ -290,8 +290,8 @@
     "description": "pt-BR é a fonte de verdade. en/ e es/ são gerados automaticamente. Cada módulo tem sua pasta com index.ts próprio."
   },
   "cta": {
-    "title": "Pronto para implementar?",
-    "description": "Este sistema de i18n demonstra uma arquitetura production-ready com type-safety, automação e qualidade. Tudo construído com next-intl v4+.",
+    "title": "Para usar no seu projeto",
+    "description": "É a mesma arquitetura que roda neste site: chaves tipadas, tradução automatizada e validação das traduções, com next-intl 4.",
     "button": "Voltar às Implementações"
   }
 }

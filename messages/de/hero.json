@@ -1,11 +1,11 @@
 {
-  "greeting": "✨ Plot Twist: Dies ist nicht nur ein weiteres generisches Portfolio.",
+  "greeting": "Portfolio und Labor, mit offenem Code",
   "name": "Vinicius Bastazin",
   "role": "Senior Frontend-Entwickler | React, Next.js, TypeScript, React Native, angewandte KI",
   "description": {
-    "intro": "Ja, hier stecken über 9 Jahre Berufserfahrung drin – den Großteil davon mit Produkten auf Basis von React und Next.js.",
-    "value": "Aber es gibt auch echte Implementierungen, Code, den Sie verwenden können, und Tipps, die Ihnen Stunden des Grübelns ersparen: „Warum funktioniert das nicht?!“.",
-    "mission": "Weil es cooler ist, Wissen zu teilen, als es geheim zu halten."
+    "intro": "Über 9 Jahre im Beruf, die meisten davon mit Produktentwicklung in React und Next.js.",
+    "value": "Neben dem Lebenslauf finden Sie hier Implementierungen, die in Produktion laufen, Code zum Kopieren und die Anleitungen, die ich gern früher gelesen hätte.",
+    "mission": "Alles offen auf GitHub."
   },
   "cta": "Implementierungen erkunden",
   "secondary": "Lassen Sie uns reden",
@@ -17,8 +17,8 @@
   "emailLabel": "E-Mail",
   "stats": {
     "impact": "Über 9 Jahre Erfahrung",
-    "implementations": "Echte Projekte, keine Tutorials",
-    "opensource": "Von Dev zu Devs",
+    "implementations": "Projekte in Produktion",
+    "opensource": "Open Source",
     "visitors": "{count} Besucher",
     "pageViews": "{count} Seitenaufrufe"
   },

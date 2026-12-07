@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "PR Description Generator — Gere PRs Profissionais com IA",
-    "description": "Gere descrições de Pull Request claras e padronizadas com IA. Informe o tipo, contexto e arquivos alterados — a IA monta o template completo."
+    "title": "PR Description Generator: descrição de PR com IA",
+    "description": "Descrição de pull request clara e padronizada: você informa tipo, contexto e arquivos alterados, e a IA monta o texto."
   },
   "hero": {
     "badge": "Ferramenta IA",
     "title": "PR Description Generator",
-    "subtitle": "Templates profissionais gerados por IA",
-    "description": "Preencha o contexto do seu PR e receba uma descrição profissional e padronizada em segundos. Tipos de PR, sumário, mudanças, testes e notas de breaking changes.",
+    "subtitle": "Descrição de PR a partir do contexto",
+    "description": "Preencha o contexto do PR e receba uma descrição padronizada com sumário, mudanças, testes e breaking changes.",
     "warning": "Limite de 5 gerações por minuto por IP. Revise sempre o resultado antes de publicar o PR."
   },
   "form": {

@@ -3,7 +3,7 @@
     "badge": "Implementação",
     "title": "Analytics com Upstash Redis",
     "subtitle": "Métricas ao vivo sem Google Analytics",
-    "description": "Como implementamos a contagem de page views e visitantes únicos nesta plataforma: ViewTracker no client, APIs de track e leitura, Redis com HyperLogLog e Sorted Set, rate limiting e filtro de bots. Tudo que o dev precisa para replicar.",
+    "description": "Como este site conta page views e visitantes únicos: ViewTracker no client, APIs de registro e leitura, Redis com HyperLogLog e Sorted Set, rate limiting e filtro de bots. Dá para replicar seguindo a página.",
     "ctaMetrics": "Ver métricas ao vivo",
     "ctaDocs": "Docs Upstash",
     "ctaMetricsAriaLabel": "Ver métricas ao vivo nesta página",

@@ -6,7 +6,7 @@
   "hero": {
     "badge": "Arquitetura",
     "title": "Como o projeto é organizado",
-    "description": "Conheça a estrutura de pastas, os padrões adotados e as decisões técnicas que guiam o desenvolvimento do Dev Showcase.",
+    "description": "Estrutura de pastas, padrões e as decisões técnicas por trás do Dev Showcase.",
     "cta": "Explorar estrutura"
   },
   "sectionNav": {

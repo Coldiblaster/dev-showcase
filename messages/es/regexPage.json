@@ -2,7 +2,7 @@
   "hero": {
     "badge": "Herramienta Interactiva",
     "title": "Regex Playground",
-    "subtitle": "// prueba, aprende y domina expresiones regulares",
+    "subtitle": "// prueba y entiende expresiones regulares",
     "description": "Editor interactivo de regex con resaltado en tiempo real, biblioteca de patterns listos y cheat sheet completo. Todo en el navegador, sin dependencias."
   },
   "sectionNav": {
@@ -115,61 +115,64 @@
       "basics": {
         "title": "Básicos",
         "items": [
-          {"token": ".", "description": "Cualquier carácter (excepto \\n)"},
-          {"token": "\\d", "description": "Dígito (0-9)"},
-          {"token": "\\D", "description": "No-dígito"},
-          {"token": "\\w", "description": "Alfanumérico (a-z, 0-9, _)"},
-          {"token": "\\W", "description": "No-alfanumérico"},
-          {"token": "\\s", "description": "Espacio en blanco"},
-          {"token": "\\S", "description": "No-espacio"}
+          { "token": ".", "description": "Cualquier carácter (excepto \\n)" },
+          { "token": "\\d", "description": "Dígito (0-9)" },
+          { "token": "\\D", "description": "No-dígito" },
+          { "token": "\\w", "description": "Alfanumérico (a-z, 0-9, _)" },
+          { "token": "\\W", "description": "No-alfanumérico" },
+          { "token": "\\s", "description": "Espacio en blanco" },
+          { "token": "\\S", "description": "No-espacio" }
         ]
       },
       "quantifiers": {
         "title": "Cuantificadores",
         "items": [
-          {"token": "*", "description": "0 o más"},
-          {"token": "+", "description": "1 o más"},
-          {"token": "?", "description": "0 o 1 (opcional)"},
-          {"token": "{n}", "description": "Exactamente n veces"},
-          {"token": "{n,}", "description": "n o más veces"},
-          {"token": "{n,m}", "description": "Entre n y m veces"}
+          { "token": "*", "description": "0 o más" },
+          { "token": "+", "description": "1 o más" },
+          { "token": "?", "description": "0 o 1 (opcional)" },
+          { "token": "{n}", "description": "Exactamente n veces" },
+          { "token": "{n,}", "description": "n o más veces" },
+          { "token": "{n,m}", "description": "Entre n y m veces" }
         ]
       },
       "anchors": {
         "title": "Anclas",
         "items": [
-          {"token": "^", "description": "Inicio de cadena/línea"},
-          {"token": "$", "description": "Fin de cadena/línea"},
-          {"token": "\\b", "description": "Límite de palabra (word boundary)"},
-          {"token": "\\B", "description": "No-límite de palabra"}
+          { "token": "^", "description": "Inicio de cadena/línea" },
+          { "token": "$", "description": "Fin de cadena/línea" },
+          {
+            "token": "\\b",
+            "description": "Límite de palabra (word boundary)"
+          },
+          { "token": "\\B", "description": "No-límite de palabra" }
         ]
       },
       "groups": {
         "title": "Grupos y Alternancia",
         "items": [
-          {"token": "(abc)", "description": "Grupo de captura"},
-          {"token": "(?:abc)", "description": "Grupo sin captura"},
-          {"token": "(?<name>abc)", "description": "Grupo nombrado"},
-          {"token": "a|b", "description": "Alternancia (a o b)"},
-          {"token": "\\1", "description": "Referencia al grupo 1"}
+          { "token": "(abc)", "description": "Grupo de captura" },
+          { "token": "(?:abc)", "description": "Grupo sin captura" },
+          { "token": "(?<name>abc)", "description": "Grupo nombrado" },
+          { "token": "a|b", "description": "Alternancia (a o b)" },
+          { "token": "\\1", "description": "Referencia al grupo 1" }
         ]
       },
       "lookaround": {
         "title": "Lookahead y Lookbehind",
         "items": [
-          {"token": "(?=abc)", "description": "Lookahead positivo"},
-          {"token": "(?!abc)", "description": "Lookahead negativo"},
-          {"token": "(?<=abc)", "description": "Lookbehind positivo"},
-          {"token": "(?<!abc)", "description": "Lookbehind negativo"}
+          { "token": "(?=abc)", "description": "Lookahead positivo" },
+          { "token": "(?!abc)", "description": "Lookahead negativo" },
+          { "token": "(?<=abc)", "description": "Lookbehind positivo" },
+          { "token": "(?<!abc)", "description": "Lookbehind negativo" }
         ]
       },
       "classes": {
         "title": "Clases de Caracteres",
         "items": [
-          {"token": "[abc]", "description": "a, b o c"},
-          {"token": "[^abc]", "description": "Cualquier excepto a, b o c"},
-          {"token": "[a-z]", "description": "Rango de a hasta z"},
-          {"token": "[0-9]", "description": "Rango de 0 hasta 9"}
+          { "token": "[abc]", "description": "a, b o c" },
+          { "token": "[^abc]", "description": "Cualquier excepto a, b o c" },
+          { "token": "[a-z]", "description": "Rango de a hasta z" },
+          { "token": "[0-9]", "description": "Rango de 0 hasta 9" }
         ]
       }
     }

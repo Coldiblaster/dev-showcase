@@ -1,23 +1,23 @@
 {
   "title": "AI in Development",
   "subtitle": "How I use AI in my daily life",
-  "description": "AI is no longer just hype; it has become an essential tool in my workflow. I use it daily to speed up development, write better code, and solve complex problems faster.",
+  "description": "I use AI every day, as a tool rather than an autopilot. It speeds up the repetitive parts and helps me review; the decisions are still mine.",
   "features": [
     {
       "title": "v0 by Vercel",
-      "description": "I generate complete React/Next.js components with descriptive prompts. I save hours of boilerplate and focus on business logic instead of writing HTML/CSS from scratch."
+      "description": "I use it to get the first version of a component off the ground. It saves the HTML and CSS boilerplate and leaves more time for business logic."
     },
     {
       "title": "GitHub Co-pilot",
-      "description": "Intelligent autocomplete that writes entire functions, tests, and documentation. Learns my patterns and suggests solutions that follow project conventions."
+      "description": "Autocomplete that already knows the project's conventions. Great for tests, types and repetitive code; I get suspicious when it suggests logic I didn't ask for."
     },
     {
       "title": "Vercel AI SDK",
-      "description": "I integrate chatbots, streaming responses, and text generation into Next.js apps. I use them in features such as automatic translation, content suggestions, and contextual assistants."
+      "description": "I integrate streaming chat and text generation into Next.js apps, for things like translation, content suggestions and context-aware assistants."
     },
     {
       "title": "Prompt Engineering",
-      "description": "I know how to structure effective prompts: clear context, examples, constraints, and output format. This ensures consistent responses and reduces iterations."
+      "description": "A good prompt is a well-written spec: context, an example, constraints and an output format. Fewer round trips, more predictable answers."
     }
   ],
   "tryChat": "Try the Chatbot",

@@ -1,23 +1,23 @@
 {
   "title": "KI in der Entwicklung",
   "subtitle": "Wie ich KI im Alltag nutze",
-  "description": "KI ist kein Hype mehr, sondern ein unverzichtbares Werkzeug in meinem Arbeitsablauf. Ich nutze es täglich, um die Entwicklung zu beschleunigen, besseren Code zu schreiben und komplexe Probleme schneller zu lösen.",
+  "description": "Ich nutze KI jeden Tag, als Werkzeug und nicht als Autopilot. Sie beschleunigt das Repetitive und hilft beim Review; die Entscheidungen treffe weiterhin ich.",
   "features": [
     {
       "title": "v0 von Vercel",
-      "description": "Ich erstelle vollständige React/Next.js-Komponenten mit beschreibenden Eingabeaufforderungen. So spare ich Stunden an Boilerplate-Arbeit und kann mich auf die Geschäftslogik konzentrieren, anstatt HTML/CSS von Grund auf neu zu schreiben."
+      "description": "Ich nutze es für die erste Version einer Komponente. Das spart HTML- und CSS-Boilerplate und lässt mehr Zeit für die Geschäftslogik."
     },
     {
       "title": "GitHub Copilot",
-      "description": "Intelligente Autovervollständigung, die ganze Funktionen, Tests und Dokumentation schreibt. Lernt meine Muster und schlägt Lösungen vor, die den Projektkonventionen entsprechen."
+      "description": "Autovervollständigung, die die Konventionen des Projekts schon kennt. Stark bei Tests, Typen und repetitivem Code; misstrauisch werde ich, wenn sie Logik vorschlägt, um die ich nicht gebeten habe."
     },
     {
       "title": "Vercel AI SDK",
-      "description": "Ich integriere Chatbots, Streaming-Antworten und Textgenerierung in Next.js-Apps. Ich verwende sie in Funktionen wie automatischer Übersetzung, Inhaltsvorschlägen und kontextbezogenen Assistenten."
+      "description": "Ich integriere Chat mit Streaming und Textgenerierung in Next.js-Apps, etwa für Übersetzung, Inhaltsvorschläge und kontextbezogene Assistenten."
     },
     {
       "title": "Prompt-Engineering",
-      "description": "Ich weiß, wie man effiziente Eingabeaufforderungen strukturiert: klarer Kontext, Beispiele, Einschränkungen und Ausgabeformat. Dies gewährleistet konsistente Antworten und reduziert Iterationen."
+      "description": "Ein guter Prompt ist eine gut geschriebene Spezifikation: Kontext, Beispiel, Einschränkungen und Ausgabeformat. Weniger Hin und Her, vorhersehbarere Antworten."
     }
   ],
   "tryChat": "Chatbot testen",

@@ -3,7 +3,7 @@
     "badge": "Guía práctica",
     "title": "Next.js Enrutador de aplicaciones",
     "subtitle": "// rotas, componentes del servidor y obtención de datos",
-    "description": "El App Router ha llegado para quedarse: carpetas son rutas, layouts compartidos, carga y error automáticos. Esta guía va de lo básico a las buenas prácticas — tanto si empiezas con App Router como si eres pleno o sénior consolidando decisiones de arquitectura. Ejemplos listos para copiar y pegar.",
+    "description": "Las carpetas se vuelven rutas, los layouts se comparten y loading y error vienen incluidos. La guía va de lo básico a las decisiones de arquitectura, con ejemplos para copiar.",
     "ctaDocs": "Documentación Next.js"
   },
   "sectionNav": {

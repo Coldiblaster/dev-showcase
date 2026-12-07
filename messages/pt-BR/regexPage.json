@@ -2,7 +2,7 @@
   "hero": {
     "badge": "Ferramenta Interativa",
     "title": "Regex Playground",
-    "subtitle": "// teste, aprenda e domine expressões regulares",
+    "subtitle": "// teste e entenda expressões regulares",
     "description": "Editor interativo de regex com highlight em tempo real, biblioteca de patterns prontos e cheat sheet completo. Tudo no navegador, sem dependências."
   },
   "sectionNav": {
@@ -140,7 +140,10 @@
         "items": [
           { "token": "^", "description": "Início da string/linha" },
           { "token": "$", "description": "Fim da string/linha" },
-          { "token": "\\b", "description": "Limite de palavra (word boundary)" },
+          {
+            "token": "\\b",
+            "description": "Limite de palavra (word boundary)"
+          },
           { "token": "\\B", "description": "Não-limite de palavra" }
         ]
       },

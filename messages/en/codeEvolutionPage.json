@@ -3,7 +3,7 @@
     "badge": "Code Evolution",
     "title": "Code Evolution",
     "subtitle": "// git log --pretty=improvements",
-    "description": "Watch how code evolves from the initial version to current best practices, commit by commit — like an animated git log with real-time quality metrics."
+    "description": "The same code going from its first version to current practice, commit by commit, with quality metrics at every step."
   },
   "sectionNav": {
     "lifecycle": "React Lifecycle",

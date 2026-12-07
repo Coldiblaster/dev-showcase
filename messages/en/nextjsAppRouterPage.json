@@ -3,7 +3,7 @@
     "badge": "Practical Guide",
     "title": "Next.js App Router",
     "subtitle": "// rotas, Server Components e data fetching",
-    "description": "App Router is here to stay: folders become routes, shared layouts, automatic loading and error handling. This guide covers basics to best practices — whether you're new to App Router or mid/senior consolidating architecture decisions. Ready-to-use examples to copy and paste.",
+    "description": "Folders become routes, layouts are shared, loading and error states come for free. The guide goes from the basics to architecture decisions, with examples to copy.",
     "ctaDocs": "Next.js Documentation"
   },
   "sectionNav": {
@@ -51,7 +51,7 @@
     "rule": "Golden rule: start as Server; add \"use client\" only to components that really need interactivity. Avoid \"use client\" at the page root — keep it on the smallest component possible (e.g. only the like button, not the whole list)."
   },
   "dataFetching": {
-    "title": "Data fetching em Server Components",
+    "title": "Data fetching in Server Components",
     "subtitle": "// fetch with cache and revalidation",
     "description": "In Server Components you can use fetch directly — no useEffect or external lib. Next.js extends fetch with caching: by default requests are cached, which avoids duplicate calls and makes navigation between routes faster when data was already fetched.",
     "inPractice": "Choose strategy by data type: revalidate in seconds for data that can be slightly stale (listings, catalog); cache: 'no-store' for real-time data (cart, balance). In development (npm run dev) cache may behave differently; in production revalidate works as expected.",
@@ -59,7 +59,7 @@
     "tip": "next: '{' revalidate: 60 '}' revalidates the response every 60 seconds. For data that changes every request (or must not be cached), use cache: 'no-store'. fetch() in Server Components is automatic per request in dynamic routes."
   },
   "loadingError": {
-    "title": "Loading e Error boundaries",
+    "title": "Loading and error boundaries",
     "subtitle": "// UX without blank screen",
     "description": "loading.tsx displays a fallback while the route content loads (Streaming): the user sees that segment's loading state and the rest of the page can already be visible. error.tsx captures errors in that segment and below, and lets you show an error UI instead of breaking the whole page. These are conventions: just create the files at the desired route level.",
     "inPractice": "The user can try again without reloading: error.tsx receives reset() and you call it from a \"Try again\" button. Because reset is used in onClick, error.tsx must be a Client Component. Put loading.tsx and error.tsx in the folder of the route you want to protect (e.g. app/dashboard/).",

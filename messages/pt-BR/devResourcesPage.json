@@ -3,7 +3,7 @@
     "badge": "Guia",
     "title": "Recursos para Desenvolvedores",
     "subtitle": "Hooks, utilitários e patterns que você vai usar de verdade.",
-    "description": "Snippets copy-paste prontos para produção e refatorações reais de código. Sem tutorial básico — apenas código prático que resolve problemas do dia a dia."
+    "description": "Snippets prontos para produção e refatorações de código real, sem tutorial básico."
   },
   "levelSelector": {
     "title": "Qual seu nível como dev?",
@@ -83,7 +83,7 @@
   },
   "cta": {
     "title": "Curtiu o conteúdo?",
-    "description": "Confira meus projetos e veja esses patterns aplicados em código real.",
+    "description": "Nos meus projetos dá para ver esses patterns aplicados em código real.",
     "github": "Ver no GitHub",
     "projects": "Voltar às Dicas"
   }

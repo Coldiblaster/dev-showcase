@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Changelog — Novidades e Melhorias",
-    "description": "Acompanhe a evolução do projeto: novos guias, implementações, ferramentas e melhorias técnicas adicionadas a cada versão."
+    "title": "Changelog: o que mudou no projeto",
+    "description": "Cada versão do projeto: guias, implementações, ferramentas e melhorias técnicas novas."
   },
   "hero": {
     "badge": "Changelog",
-    "title": "Novidades & Melhorias",
-    "description": "Acompanhe a evolução do projeto. Cada versão traz novos guias, implementações, ferramentas e melhorias técnicas.",
+    "title": "Novidades",
+    "description": "O histórico do projeto, versão por versão: guias, implementações, ferramentas e melhorias técnicas.",
     "latestBadge": "Mais recente",
     "statCurrentVersion": "versão atual",
     "statVersions": "versões",

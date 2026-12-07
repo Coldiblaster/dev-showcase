@@ -3,7 +3,7 @@
     "badge": "Software Architecture",
     "title": "Interactive Architecture",
     "subtitle": "// live system design",
-    "description": "Explore real project architectures visually and interactively. Click the nodes to understand how each piece connects and the technical decisions behind each layer."
+    "description": "Architectures of real projects in an interactive diagram. Click each node to see how the pieces connect and why each layer was chosen."
   },
   "ui": {
     "groups": {

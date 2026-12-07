@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Accessibility | Dev Showcase",
-    "description": "Accessibility practices implemented in Dev Showcase — skip links, ARIA, keyboard navigation, contrast and more."
+    "description": "How this site handles accessibility: skip links, ARIA, keyboard navigation and contrast."
   },
   "hero": {
     "badge": "Accessibility",
-    "title": "Accessible to all",
-    "description": "Accessibility is not an optional feature — it's foundational. Learn about all practices implemented in Dev Showcase.",
+    "title": "Accessibility in this project",
+    "description": "Everything Dev Showcase does to work with a keyboard, a screen reader and low vision.",
     "cta": "View resources"
   },
   "sectionNav": {

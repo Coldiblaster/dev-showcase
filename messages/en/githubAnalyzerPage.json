@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "GitHub Profile Analyzer — AI-Powered Profile Analysis",
-    "description": "Enter any GitHub username and receive a detailed analysis: dominant languages, project types, commit patterns and an AI-generated summary."
+    "title": "GitHub Profile Analyzer: AI profile analysis",
+    "description": "Enter a GitHub username to see top languages, project types, commit patterns and an AI-written summary."
   },
   "hero": {
     "badge": "AI Tool",
     "title": "GitHub Profile Analyzer",
     "subtitle": "AI-generated profile analysis",
-    "description": "Enter a GitHub username and receive an analysis of dominant languages, highlighted projects, activity patterns and suggestions for profile improvement.",
+    "description": "Enter a GitHub username to see top languages, featured projects, activity patterns and suggestions to improve the profile.",
     "warning": "Limit of 3 analyses per minute per IP. Only public GitHub data is used."
   },
   "form": {

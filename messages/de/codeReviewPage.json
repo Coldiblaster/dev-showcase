@@ -2,8 +2,8 @@
   "hero": {
     "badge": "AI Code Review",
     "title": "KI Code Reviewer",
-    "subtitle": "Füge deinen Code ein und erhalte eine professionelle Analyse in Sekunden",
-    "description": "Powered by GPT-4o Mini — Bug-Analyse, Performance, Sicherheit und Best Practices mit Verbesserungsvorschlägen."
+    "subtitle": "Code-Ausschnitt einfügen und in Sekunden ein Review erhalten",
+    "description": "Läuft auf GPT-4o mini und zeigt Bugs, Performance- und Sicherheitsprobleme samt Korrekturvorschlägen. Nutzen Sie es als zweite Meinung, nicht als Freigabe."
   },
   "editor": {
     "placeholder": "// Füge deinen Code hier ein...\n// Unterstützt jede Sprache\n\nfunction example() {\n  return 'Hello World';\n}",
@@ -37,10 +37,35 @@
   "how": {
     "title": "So funktioniert's",
     "steps": [
-      { "title": "Code einfügen", "description": "Füge einen Code-Schnipsel im Editor oben ein" },
-      { "title": "KI analysiert", "description": "GPT-4o Mini analysiert Bugs, Performance, Sicherheit und Stil" },
-      { "title": "Feedback erhalten", "description": "Siehe Score, gefundene Probleme und Verbesserungsvorschläge" }
+      {
+        "title": "Code einfügen",
+        "description": "Füge einen Code-Schnipsel im Editor oben ein"
+      },
+      {
+        "title": "KI analysiert",
+        "description": "GPT-4o Mini analysiert Bugs, Performance, Sicherheit und Stil"
+      },
+      {
+        "title": "Feedback erhalten",
+        "description": "Siehe Score, gefundene Probleme und Verbesserungsvorschläge"
+      }
     ]
   },
-  "languages": ["TypeScript", "JavaScript", "Python", "Java", "Go", "Rust", "C++", "CSS", "HTML", "SQL", "Shell", "Ruby", "PHP", "Swift", "Kotlin"]
+  "languages": [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Java",
+    "Go",
+    "Rust",
+    "C++",
+    "CSS",
+    "HTML",
+    "SQL",
+    "Shell",
+    "Ruby",
+    "PHP",
+    "Swift",
+    "Kotlin"
+  ]
 }

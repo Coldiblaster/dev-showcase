@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Design Patterns in TypeScript — Observer, Strategy, Factory und mehr",
+    "title": "Design Patterns in TypeScript: Observer, Strategy, Factory und mehr",
     "description": "Die 5 am häufigsten verwendeten GoF-Muster in der täglichen Entwicklung mit TypeScript: echte Beispiele, wann jedes zu verwenden ist und Vorher/Nachher-Vergleiche."
   },
   "hero": {
     "badge": "Design Patterns",
     "title": "Design Patterns in TypeScript",
     "subtitle": "GoF auf die echte Welt angewendet",
-    "description": "Die 5 am häufigsten verwendeten Entwurfsmuster in der modernen Entwicklung, mit echten TypeScript-Beispielen, Vorher/Nachher-Vergleichen und einem Leitfaden, wann jedes zu verwenden ist."
+    "description": "Die 5 GoF-Patterns, die im Alltag am häufigsten vorkommen, mit TypeScript-Beispielen, Vorher-nachher-Refactorings und wann sich welches lohnt."
   },
   "sectionNav": {
     "overview": "Übersicht",
@@ -163,7 +163,7 @@
     ]
   },
   "cta": {
-    "title": "In Ihrem Projekt anwenden",
+    "title": "Bevor Sie sie einsetzen",
     "description": "Muster sind Werkzeuge, keine Regeln. Verwenden Sie sie, wenn sie das Design vereinfachen, nicht um zu beeindrucken.",
     "button": "Mehr Leitfäden",
     "github": "Auf GitHub ansehen"

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "API Reference | Dev Showcase",
-    "description": "Documentação completa das APIs internas do Dev Showcase — endpoints, parâmetros, rate limiting e segurança."
+    "description": "Documentação das APIs internas do Dev Showcase: endpoints, parâmetros, rate limiting e segurança."
   },
   "hero": {
     "badge": "API Reference",

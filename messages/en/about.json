@@ -1,7 +1,7 @@
 {
   "title": "About Me",
-  "subtitle": "Who is behind the code",
-  "description": "Over 9 years building products in insurance, financing, marketplaces, and SaaS. I work closely with design, backend, and product because I believe that good frontend understands the whole system. I don't just write beautiful code—I'm involved in architecture, design systems, testing, accessibility, and performance. Basically, everything that makes the difference between \"it works on my machine\" and \"it has been working in production for two years without any critical bugs.\"",
+  "subtitle": "Who I am and how I work",
+  "description": "I've been building products for over 9 years: insurance, financing, marketplaces and SaaS. I work closely with design, backend and product, because good frontend depends on understanding the whole system. In practice that means architecture, design systems, tests, accessibility and performance, which is what separates a screen that works in the demo from one that holds up in production for years.",
   "stats": {
     "years": "9+",
     "yearsLabel": "Years of experience",

@@ -21,7 +21,7 @@
   "items": {
     "about": {
       "title": "Sobre mim",
-      "description": "Conheça o Vinicius — Frontend Sênior com +9 anos em tecnologia"
+      "description": "Dev frontend sênior, mais de 9 anos em tecnologia"
     },
     "projects": {
       "title": "Projetos",
@@ -29,19 +29,19 @@
     },
     "experience": {
       "title": "Experiência",
-      "description": "Timeline de carreira — de suporte técnico a líder técnico frontend"
+      "description": "Carreira, do suporte técnico à liderança técnica no frontend"
     },
     "techStack": {
       "title": "Tech Stack",
-      "description": "Tecnologias e ferramentas utilizadas — React, Next.js, TypeScript e mais"
+      "description": "React, Next.js, TypeScript e o resto da stack"
     },
     "github": {
       "title": "GitHub Stats",
-      "description": "Estatísticas do GitHub — linguagens, repositórios e contribuições"
+      "description": "Linguagens, repositórios e contribuições no GitHub"
     },
     "ai": {
       "title": "IA & Inovação",
-      "description": "Como IA acelera o desenvolvimento — Copilot, ChatGPT e ferramentas de IA"
+      "description": "Como uso Copilot, ChatGPT e outras ferramentas de IA"
     },
     "contact": {
       "title": "Contato",
@@ -49,15 +49,15 @@
     },
     "implementations": {
       "title": "Implementações",
-      "description": "Todas as implementações técnicas — i18n, SEO, AI Chatbot e mais"
+      "description": "i18n, SEO, chatbot com IA e outras implementações"
     },
     "guides": {
       "title": "Dicas & Guias",
-      "description": "Todos os guias práticos — React, TypeScript, Git, Tailwind e mais"
+      "description": "Guias de React, TypeScript, Git, Tailwind e outros"
     },
     "tools": {
       "title": "Ferramentas",
-      "description": "Ferramentas interativas — Code Review com IA, Regex Playground e mais"
+      "description": "Code review com IA, regex, JSON e outras ferramentas"
     },
     "i18n": {
       "title": "i18n Showcase",
@@ -65,7 +65,7 @@
     },
     "seo": {
       "title": "SEO Showcase",
-      "description": "Meta tags, Open Graph, JSON-LD, Sitemap — Next.js vs React + Vite"
+      "description": "Meta tags, Open Graph, JSON-LD e sitemap, em Next.js e em React + Vite"
     },
     "ai-chatbot": {
       "title": "AI Chatbot com OpenAI",
@@ -73,14 +73,14 @@
     },
     "analytics": {
       "title": "Analytics com Upstash Redis",
-      "description": "Page views, visitantes únicos e top páginas — Redis, bot filter e rate limiting"
+      "description": "Page views, visitantes únicos e páginas mais vistas com Redis, filtro de bots e rate limiting"
     },
     "testing": {
       "title": "Como implementar testes unitários",
       "description": "Guia prático: Vitest, Testing Library, Playwright e alternativas (Jest, Cypress). Estrutura, exemplos e checklist do que testar primeiro"
     },
     "contact-form": {
-      "title": "Formulário de Contato — API, Resend e Validação",
+      "title": "Formulário de contato com API, Resend e validação",
       "description": "Como implementar formulário de contato: API route, Zod, rate limit, reCAPTCHA e Resend. Passo a passo para replicar."
     },
     "ai-tips": {
@@ -109,7 +109,7 @@
     },
     "code-review": {
       "title": "AI Code Reviewer",
-      "description": "Cole seu código e receba análise profissional com IA — bugs, performance e boas práticas"
+      "description": "Cole um código e receba a revisão da IA: bugs, performance e boas práticas"
     },
     "regex": {
       "title": "Regex Playground",
@@ -136,16 +136,16 @@
       "description": "Routing, Server vs Client Components, data fetching e loading/error boundaries — guia com exemplos replicáveis"
     },
     "code-evolution": {
-      "title": "Evolução de Código — De Legado a Best Practice",
-      "description": "Veja como um código evolui commit a commit: React Lifecycle, State Management e mais exemplos animados"
+      "title": "Evolução de código: do legado à prática atual",
+      "description": "Um código evoluindo commit a commit: ciclo de vida do React, gerenciamento de estado e outros exemplos animados"
     },
     "state-management": {
-      "title": "Estado no React — useState, Context e libs",
+      "title": "Estado no React: useState, Context e libs",
       "description": "Quando usar estado local, Context ou Zustand. Fluxo de dados e exemplos para júnior e pleno."
     },
     "changelog": {
-      "title": "Changelog — Novidades & Melhorias",
-      "description": "Acompanhe a evolução do projeto: novos guias, implementações, ferramentas e melhorias técnicas."
+      "title": "Changelog",
+      "description": "O que mudou em cada versão: guias, implementações, ferramentas e melhorias técnicas."
     },
     "contribute": {
       "title": "Contribua",
@@ -176,12 +176,12 @@
       "description": "Guia interativo passo a passo para contribuir — do setup ao Pull Request"
     },
     "arch-map": {
-      "title": "Arquitetura Interativa — System Design Visual",
-      "description": "Explore arquiteturas de E-commerce SaaS e Real-time Dashboard: nodes interativos, tech stack e decisões técnicas por camada."
+      "title": "Arquitetura interativa: system design visual",
+      "description": "Arquiteturas de um e-commerce SaaS e de um dashboard em tempo real: nós interativos, stack e decisões por camada."
     },
     "api-security": {
       "title": "Segurança em APIs Next.js",
-      "description": "Pipeline de segurança completo: rate limiting, Zod, sanitização de input/output, anti-XSS e secure headers."
+      "description": "As camadas de segurança: rate limiting, Zod, sanitização de input e output, anti-XSS e secure headers."
     },
     "design-patterns": {
       "title": "Design Patterns em TypeScript",
@@ -193,7 +193,7 @@
     },
     "pr-generator": {
       "title": "PR Description Generator",
-      "description": "Ferramenta IA para gerar descrições profissionais de Pull Request com tipo, mudanças e testes."
+      "description": "Gera a descrição do pull request com IA: tipo, mudanças e testes."
     },
     "github-analyzer": {
       "title": "GitHub Profile Analyzer",
@@ -205,7 +205,7 @@
     },
     "performance": {
       "title": "Performance",
-      "description": "Core Web Vitals e Lighthouse em tempo real — LCP, INP, CLS, FCP e TTFB."
+      "description": "Core Web Vitals e Lighthouse em tempo real: LCP, INP, CLS, FCP e TTFB."
     }
   }
 }

@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Contribute",
-    "description": "Learn how to contribute to Dev Showcase — project history, standards, workflow and contributors."
+    "description": "How to contribute to Dev Showcase: the project's history, conventions, workflow and who has contributed."
   },
   "hero": {
     "badge": "Open Source",
-    "title": "Built by the community, for the community",
-    "description": "Dev Showcase is an open source platform that combines a professional portfolio with real technical content. Any developer can contribute with guides, tools and improvements.",
+    "title": "Open to contributions",
+    "description": "Dev Showcase is open source: it's my portfolio and, alongside it, technical content any developer can improve. A new guide, a tool or a fix, it all goes in through a pull request.",
     "cta": "How to contribute"
   },
   "history": {
@@ -137,8 +137,8 @@
     "viewOnGithub": "View on GitHub"
   },
   "cta": {
-    "title": "Ready to contribute?",
-    "description": "Explore the code, pick an issue or create something new. Every contribution is welcome.",
+    "title": "Want to contribute?",
+    "description": "Pick an open issue or propose something new. Fixing a typo counts too.",
     "github": "View on GitHub",
     "docs": "Read documentation",
     "issues": "View issues"

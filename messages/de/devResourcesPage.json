@@ -3,7 +3,7 @@
     "badge": "Leitfaden",
     "title": "Entwickler-Ressourcen",
     "subtitle": "Hooks, Utilities und Patterns, die du wirklich nutzen wirst.",
-    "description": "Produktionsreife Copy-Paste-Snippets und echte Code-Refactorings. Keine Grundlagen-Tutorials — nur praktischer Code, der alltägliche Probleme löst."
+    "description": "Produktionsreife Snippets und Refactorings von echtem Code, ohne Grundlagen-Tutorials."
   },
   "levelSelector": {
     "title": "Welches Level hast du als Entwickler?",
@@ -83,7 +83,7 @@
   },
   "cta": {
     "title": "Hat dir der Inhalt gefallen?",
-    "description": "Schau dir meine Projekte an und sieh diese Patterns in echtem Code.",
+    "description": "In meinen Projekten sehen Sie diese Patterns in echtem Code.",
     "github": "Auf GitHub ansehen",
     "projects": "Zurück zu den Tipps"
   }

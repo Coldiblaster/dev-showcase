@@ -3,7 +3,7 @@
     "badge": "Guia Prático",
     "title": "Next.js App Router",
     "subtitle": "// rotas, Server Components e data fetching",
-    "description": "O App Router veio para ficar: pastas viram rotas, layouts compartilhados, loading e error automáticos. Este guia cobre do básico às boas práticas — seja você júnior entrando no App Router ou pleno/sênior consolidando decisões de arquitetura. Exemplos prontos para copiar e colar.",
+    "description": "Pastas viram rotas, layouts são compartilhados, loading e error vêm de graça. O guia vai do básico às decisões de arquitetura, com exemplos para copiar.",
     "ctaDocs": "Documentação Next.js"
   },
   "sectionNav": {

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Next.js API-Sicherheit — Rate Limit, Zod & Anti-Injection",
+    "title": "Sicherheit für Next.js-APIs: Rate Limiting, Zod und Anti-Injection",
     "description": "Praxisleitfaden mit der echten Sicherheits-Pipeline dieses Projekts: In-memory- und Redis-Rate-Limiting, Zod-Validierung, Input-Sanitization, Anti-XSS und Secure Headers."
   },
   "hero": {
     "badge": "Sicherheitsleitfaden",
     "title": "Next.js API-Sicherheit",
     "subtitle": "Vom Rate Limit bis Anti-XSS",
-    "description": "Die vollständige Sicherheits-Pipeline dieses Projekts: jede Schicht mit echtem Code, Begründung und Beispielen zum Replizieren.",
+    "description": "Die Sicherheitsschichten, die dieses Projekt in Produktion nutzt, jeweils mit Code, Begründung und Hinweisen zur Anpassung.",
     "warning": "Die Beispiele zeigen echten Produktionscode dieses Projekts. Passen Sie Rate-Limit-Schwellenwerte und Sanitization-Regeln an Ihren Anwendungsfall an."
   },
   "sectionNav": {
@@ -180,7 +180,7 @@
     "templateTitle": "Vollständiges Template"
   },
   "cta": {
-    "title": "Erkunde den echten Code",
+    "title": "Der Code ist offen",
     "description": "Das gesamte Sicherheitsmodul befindet sich in src/lib/api-security.ts. Lies den Code, verstehe die Entscheidungen und passe es an dein Projekt an.",
     "button": "Mehr Leitfäden",
     "github": "Auf GitHub ansehen"

@@ -6,7 +6,7 @@
   "hero": {
     "badge": "Arquitectura",
     "title": "Cómo está organizado el proyecto",
-    "description": "Conoce la estructura de carpetas, los patrones adoptados y las decisiones técnicas que guían el desarrollo del Dev Showcase.",
+    "description": "Estructura de carpetas, patrones y las decisiones técnicas detrás de Dev Showcase.",
     "cta": "Explorar estructura"
   },
   "sectionNav": {

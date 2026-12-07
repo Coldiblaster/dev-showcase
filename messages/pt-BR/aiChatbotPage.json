@@ -2,19 +2,43 @@
   "hero": {
     "badge": "AI Chatbot",
     "title": "Chatbot IA com OpenAI",
-    "subtitle": "Assistente inteligente com streaming em tempo real",
-    "description": "Como criar um chatbot com personalidade usando a API da OpenAI, streaming de respostas e Next.js App Router. Do zero ao deploy."
+    "subtitle": "Streaming, system prompt e Next.js App Router",
+    "description": "Como o chatbot deste site foi feito: API da OpenAI, respostas em streaming e um system prompt com personalidade. Do zero ao deploy."
   },
   "overview": {
     "title": "O que foi construído",
     "description": "Um assistente IA integrado ao portfolio que responde perguntas sobre o desenvolvedor, suas habilidades e projetos.",
     "items": [
-      { "title": "Streaming em tempo real", "description": "Respostas aparecem token por token usando ReadableStream, sem esperar a resposta completa.", "icon": "Zap" },
-      { "title": "System Prompt personalizado", "description": "Personalidade, tom de voz e knowledge base definidos para responder como assistente do portfolio.", "icon": "Brain" },
-      { "title": "Validação com Zod", "description": "Mensagens validadas no backend com schemas diferenciados para user e assistant.", "icon": "Shield" },
-      { "title": "Rate limiting e segurança", "description": "Limite de mensagens por sessão e detecção de quota/rate limit da API.", "icon": "Lock" },
-      { "title": "UI responsiva", "description": "Widget flutuante com fullscreen no mobile, ScrollArea, timestamps e sugestões iniciais.", "icon": "Smartphone" },
-      { "title": "Internacionalizado", "description": "Todas as strings do chat traduzidas em 4 idiomas via next-intl.", "icon": "Globe" }
+      {
+        "title": "Streaming em tempo real",
+        "description": "Respostas aparecem token por token usando ReadableStream, sem esperar a resposta completa.",
+        "icon": "Zap"
+      },
+      {
+        "title": "System Prompt personalizado",
+        "description": "Personalidade, tom de voz e knowledge base definidos para responder como assistente do portfolio.",
+        "icon": "Brain"
+      },
+      {
+        "title": "Validação com Zod",
+        "description": "Mensagens validadas no backend com schemas diferenciados para user e assistant.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Rate limiting e segurança",
+        "description": "Limite de mensagens por sessão e detecção de quota/rate limit da API.",
+        "icon": "Lock"
+      },
+      {
+        "title": "UI responsiva",
+        "description": "Widget flutuante com fullscreen no mobile, ScrollArea, timestamps e sugestões iniciais.",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Internacionalizado",
+        "description": "Todas as strings do chat traduzidas em 4 idiomas via next-intl.",
+        "icon": "Globe"
+      }
     ]
   },
   "setup": {
@@ -54,9 +78,27 @@
     "title": "Quanto custa?",
     "description": "Os modelos nano da OpenAI são extremamente baratos. Para um portfolio, o custo é praticamente zero.",
     "models": [
-      { "name": "gpt-4.1-nano", "input": "$0.10/1M tokens", "output": "$0.40/1M tokens", "best": "Melhor custo-benefício para chatbots simples", "recommended": true },
-      { "name": "gpt-4.1-mini", "input": "$0.40/1M tokens", "output": "$1.60/1M tokens", "best": "Mais inteligente, bom para respostas complexas", "recommended": false },
-      { "name": "gpt-4.1", "input": "$2.00/1M tokens", "output": "$8.00/1M tokens", "best": "Modelo mais capaz, para casos avançados", "recommended": false }
+      {
+        "name": "gpt-4.1-nano",
+        "input": "$0.10/1M tokens",
+        "output": "$0.40/1M tokens",
+        "best": "Melhor custo-benefício para chatbots simples",
+        "recommended": true
+      },
+      {
+        "name": "gpt-4.1-mini",
+        "input": "$0.40/1M tokens",
+        "output": "$1.60/1M tokens",
+        "best": "Mais inteligente, bom para respostas complexas",
+        "recommended": false
+      },
+      {
+        "name": "gpt-4.1",
+        "input": "$2.00/1M tokens",
+        "output": "$8.00/1M tokens",
+        "best": "Modelo mais capaz, para casos avançados",
+        "recommended": false
+      }
     ],
     "recommended": "Recomendado",
     "inputLabel": "Input",
@@ -68,10 +110,22 @@
     "title": "Arquitetura da solução",
     "description": "Visão geral de como as peças se conectam.",
     "items": [
-      { "title": "Frontend (React)", "description": "Widget flutuante com estado local, streaming via fetch + ReadableStream, e UI com framer-motion." },
-      { "title": "API Route (Next.js)", "description": "Route handler em /api/chat que recebe mensagens, valida com Zod e faz streaming da resposta da OpenAI." },
-      { "title": "OpenAI SDK", "description": "SDK oficial com stream: true. Modelo gpt-4.1-nano com system prompt customizado e max_tokens controlado." },
-      { "title": "System Prompt", "description": "Arquivo dedicado com personalidade, regras de comportamento e knowledge base completo sobre o desenvolvedor." }
+      {
+        "title": "Frontend (React)",
+        "description": "Widget flutuante com estado local, streaming via fetch + ReadableStream, e UI com framer-motion."
+      },
+      {
+        "title": "API Route (Next.js)",
+        "description": "Route handler em /api/chat que recebe mensagens, valida com Zod e faz streaming da resposta da OpenAI."
+      },
+      {
+        "title": "OpenAI SDK",
+        "description": "SDK oficial com stream: true. Modelo gpt-4.1-nano com system prompt customizado e max_tokens controlado."
+      },
+      {
+        "title": "System Prompt",
+        "description": "Arquivo dedicado com personalidade, regras de comportamento e knowledge base completo sobre o desenvolvedor."
+      }
     ]
   },
   "apiRoute": {
@@ -102,12 +156,30 @@
     "title": "Frontend — O widget",
     "description": "Componente React com estado local, streaming e UI responsiva.",
     "features": [
-      { "title": "FAB flutuante", "description": "Botão fixo no canto inferior com animação de open/close e opacity no mobile." },
-      { "title": "Streaming token a token", "description": "Usa fetch + ReadableStream para mostrar a resposta sendo digitada em tempo real." },
-      { "title": "Fullscreen no mobile", "description": "Em telas < 420px, o chat ocupa a tela toda com botão de fechar dedicado." },
-      { "title": "Sugestões iniciais", "description": "Chips clicáveis que preenchem o input, guiando o usuário na primeira interação." },
-      { "title": "Timestamps", "description": "Cada mensagem mostra o horário, como em apps de chat reais." },
-      { "title": "Limite de mensagens", "description": "Controle no frontend para evitar uso excessivo da API por sessão." }
+      {
+        "title": "FAB flutuante",
+        "description": "Botão fixo no canto inferior com animação de open/close e opacity no mobile."
+      },
+      {
+        "title": "Streaming token a token",
+        "description": "Usa fetch + ReadableStream para mostrar a resposta sendo digitada em tempo real."
+      },
+      {
+        "title": "Fullscreen no mobile",
+        "description": "Em telas < 420px, o chat ocupa a tela toda com botão de fechar dedicado."
+      },
+      {
+        "title": "Sugestões iniciais",
+        "description": "Chips clicáveis que preenchem o input, guiando o usuário na primeira interação."
+      },
+      {
+        "title": "Timestamps",
+        "description": "Cada mensagem mostra o horário, como em apps de chat reais."
+      },
+      {
+        "title": "Limite de mensagens",
+        "description": "Controle no frontend para evitar uso excessivo da API por sessão."
+      }
     ]
   },
   "checklist": {
@@ -129,8 +201,8 @@
     ]
   },
   "cta": {
-    "title": "Quer testar ao vivo?",
-    "description": "Clique no ícone de chat no canto inferior direito e converse com o assistente IA deste portfolio.",
+    "title": "Teste ao vivo",
+    "description": "O chat fica no canto inferior direito da tela. Pergunte sobre o site, os projetos ou a minha experiência.",
     "button": "Abrir documentação OpenAI",
     "buttonLink": "https://platform.openai.com/docs/guides/text-generation"
   }

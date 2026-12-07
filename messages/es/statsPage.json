@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Métricas de la Plataforma — Stats en Vivo",
-    "description": "Datos reales de la plataforma: vistas de página, visitantes únicos, páginas más visitadas, búsquedas populares y reacciones — todo en vivo via Redis."
+    "title": "Métricas del sitio en vivo",
+    "description": "Page views, visitantes únicos, páginas más vistas, búsquedas y reacciones del sitio, en vivo desde Redis."
   },
   "hero": {
     "badge": "Stats en vivo",

@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Acessibilidade | Dev Showcase",
-    "description": "Práticas de acessibilidade implementadas no Dev Showcase — skip links, ARIA, navegação por teclado, contraste e mais."
+    "description": "Como este site trata acessibilidade: skip links, ARIA, navegação por teclado e contraste."
   },
   "hero": {
     "badge": "Acessibilidade",
-    "title": "Acessível para todos",
-    "description": "Acessibilidade não é feature opcional — é fundamento. Conheça todas as práticas implementadas no Dev Showcase.",
+    "title": "Acessibilidade no projeto",
+    "description": "Tudo o que o Dev Showcase faz para funcionar com teclado, leitor de tela e baixa visão.",
     "cta": "Ver recursos"
   },
   "sectionNav": {

@@ -2,7 +2,7 @@
   "hero": {
     "badge": "Interaktives Tool",
     "title": "Regex Playground",
-    "subtitle": "// testen, lernen und reguläre Ausdrücke beherrschen",
+    "subtitle": "// reguläre Ausdrücke testen und verstehen",
     "description": "Interaktiver Regex-Editor mit Echtzeit-Hervorhebung, Bibliothek fertiger Patterns und komplettem Cheat Sheet. Alles im Browser, keine Abhängigkeiten."
   },
   "sectionNav": {
@@ -115,61 +115,61 @@
       "basics": {
         "title": "Grundlagen",
         "items": [
-          {"token": ".", "description": "Beliebiges Zeichen (außer \\n)"},
-          {"token": "\\d", "description": "Ziffer (0-9)"},
-          {"token": "\\D", "description": "Nicht-Ziffer"},
-          {"token": "\\w", "description": "Alphanumerisch (a-z, 0-9, _)"},
-          {"token": "\\W", "description": "Nicht-alphanumerisch"},
-          {"token": "\\s", "description": "Leerzeichen"},
-          {"token": "\\S", "description": "Nicht-Leerzeichen"}
+          { "token": ".", "description": "Beliebiges Zeichen (außer \\n)" },
+          { "token": "\\d", "description": "Ziffer (0-9)" },
+          { "token": "\\D", "description": "Nicht-Ziffer" },
+          { "token": "\\w", "description": "Alphanumerisch (a-z, 0-9, _)" },
+          { "token": "\\W", "description": "Nicht-alphanumerisch" },
+          { "token": "\\s", "description": "Leerzeichen" },
+          { "token": "\\S", "description": "Nicht-Leerzeichen" }
         ]
       },
       "quantifiers": {
         "title": "Quantifikatoren",
         "items": [
-          {"token": "*", "description": "0 oder mehr"},
-          {"token": "+", "description": "1 oder mehr"},
-          {"token": "?", "description": "0 oder 1 (optional)"},
-          {"token": "{n}", "description": "Genau n mal"},
-          {"token": "{n,}", "description": "n oder mehr mal"},
-          {"token": "{n,m}", "description": "Zwischen n und m mal"}
+          { "token": "*", "description": "0 oder mehr" },
+          { "token": "+", "description": "1 oder mehr" },
+          { "token": "?", "description": "0 oder 1 (optional)" },
+          { "token": "{n}", "description": "Genau n mal" },
+          { "token": "{n,}", "description": "n oder mehr mal" },
+          { "token": "{n,m}", "description": "Zwischen n und m mal" }
         ]
       },
       "anchors": {
         "title": "Anker",
         "items": [
-          {"token": "^", "description": "Anfang der Zeichenkette/Zeile"},
-          {"token": "$", "description": "Ende der Zeichenkette/Zeile"},
-          {"token": "\\b", "description": "Wortgrenze (word boundary)"},
-          {"token": "\\B", "description": "Nicht-Wortgrenze"}
+          { "token": "^", "description": "Anfang der Zeichenkette/Zeile" },
+          { "token": "$", "description": "Ende der Zeichenkette/Zeile" },
+          { "token": "\\b", "description": "Wortgrenze (word boundary)" },
+          { "token": "\\B", "description": "Nicht-Wortgrenze" }
         ]
       },
       "groups": {
         "title": "Gruppen & Alternation",
         "items": [
-          {"token": "(abc)", "description": "Einfangende Gruppe"},
-          {"token": "(?:abc)", "description": "Nicht-einfangende Gruppe"},
-          {"token": "(?<name>abc)", "description": "Benannte Gruppe"},
-          {"token": "a|b", "description": "Alternation (a oder b)"},
-          {"token": "\\1", "description": "Referenz auf Gruppe 1"}
+          { "token": "(abc)", "description": "Einfangende Gruppe" },
+          { "token": "(?:abc)", "description": "Nicht-einfangende Gruppe" },
+          { "token": "(?<name>abc)", "description": "Benannte Gruppe" },
+          { "token": "a|b", "description": "Alternation (a oder b)" },
+          { "token": "\\1", "description": "Referenz auf Gruppe 1" }
         ]
       },
       "lookaround": {
         "title": "Lookahead & Lookbehind",
         "items": [
-          {"token": "(?=abc)", "description": "Positiver Lookahead"},
-          {"token": "(?!abc)", "description": "Negativer Lookahead"},
-          {"token": "(?<=abc)", "description": "Positiver Lookbehind"},
-          {"token": "(?<!abc)", "description": "Negativer Lookbehind"}
+          { "token": "(?=abc)", "description": "Positiver Lookahead" },
+          { "token": "(?!abc)", "description": "Negativer Lookahead" },
+          { "token": "(?<=abc)", "description": "Positiver Lookbehind" },
+          { "token": "(?<!abc)", "description": "Negativer Lookbehind" }
         ]
       },
       "classes": {
         "title": "Zeichenklassen",
         "items": [
-          {"token": "[abc]", "description": "a, b oder c"},
-          {"token": "[^abc]", "description": "Alles außer a, b oder c"},
-          {"token": "[a-z]", "description": "Bereich von a bis z"},
-          {"token": "[0-9]", "description": "Bereich von 0 bis 9"}
+          { "token": "[abc]", "description": "a, b oder c" },
+          { "token": "[^abc]", "description": "Alles außer a, b oder c" },
+          { "token": "[a-z]", "description": "Bereich von a bis z" },
+          { "token": "[0-9]", "description": "Bereich von 0 bis 9" }
         ]
       }
     }

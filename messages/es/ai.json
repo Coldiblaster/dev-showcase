@@ -1,23 +1,23 @@
 {
   "title": "IA en el desarrollo",
   "subtitle": "Cómo utilizo la IA en mi día a día",
-  "description": "La IA dejó de ser una moda y se convirtió en una herramienta esencial en mi flujo de trabajo. La uso a diario para acelerar el desarrollo, escribir mejor código y resolver problemas complejos más rápidamente.",
+  "description": "Uso IA todos los días, como herramienta y no como piloto automático. Acelera lo repetitivo y me ayuda a revisar; las decisiones siguen siendo mías.",
   "features": [
     {
       "title": "v0 por Vercel",
-      "description": "Genero componentes React/Next.js completos con indicaciones descriptivas. Ahorro horas de trabajo repetitivo y me centro en la lógica del negocio en lugar de escribir HTML/CSS desde cero."
+      "description": "Lo uso para sacar la primera versión de un componente. Ahorra el boilerplate de HTML y CSS y deja más tiempo para la lógica de negocio."
     },
     {
       "title": "GitHub Copiloto",
-      "description": "Autocompletado inteligente que escribe funciones completas, pruebas y documentación. Aprende mis patrones y sugiere soluciones que siguen las convenciones del proyecto."
+      "description": "Autocompletado que ya conoce las convenciones del proyecto. Muy bueno para tests, tipos y código repetitivo; desconfío cuando sugiere lógica que no pedí."
     },
     {
       "title": "Vercel AI SDK",
-      "description": "Integro chatbots, streaming de respuestas y generación de texto en aplicaciones Next.js. Lo utilizo en funciones como traducción automática, sugerencias de contenido y asistentes contextuales."
+      "description": "Integro chat con streaming y generación de texto en apps Next.js, para cosas como traducción, sugerencias de contenido y asistentes con contexto."
     },
     {
       "title": "Ingeniería rápida",
-      "description": "Sé estructurar prompts eficientes: contexto claro, ejemplos, restricciones y formato de salida. Esto garantiza respuestas consistentes y reduce las iteraciones."
+      "description": "Un buen prompt es una especificación bien escrita: contexto, ejemplo, restricciones y formato de salida. Menos idas y vueltas, respuestas más predecibles."
     }
   ],
   "tryChat": "Probar el Chatbot",

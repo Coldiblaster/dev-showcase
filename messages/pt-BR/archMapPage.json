@@ -3,7 +3,7 @@
     "badge": "Arquitetura de Software",
     "title": "Arquitetura Interativa",
     "subtitle": "// system design ao vivo",
-    "description": "Explore a arquitetura de projetos reais de forma visual e interativa. Clique nos nodes para entender como cada peça se conecta e as decisões técnicas por trás de cada camada."
+    "description": "Arquiteturas de projetos reais em um diagrama interativo. Clique em cada nó para ver como as peças se conectam e por que cada camada foi escolhida."
   },
   "ui": {
     "groups": {

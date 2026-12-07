@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Barrierefreiheit in der Praxis — ARIA, Fokus & Semantik",
+    "title": "Barrierefreiheit in der Praxis: ARIA, Fokus und Semantik",
     "description": "Praktischer a11y-Leitfaden mit echten Codebeispielen: ARIA-Rollen und -Labels, Focus Trap, Skip Links, semantisches HTML, WCAG-Kontrast und interaktive Checkliste."
   },
   "hero": {
     "badge": "Barrierefreiheit",
     "title": "Barrierefreiheit in der Praxis",
     "subtitle": "WCAG 2.1 AA in der realen Welt",
-    "description": "Praktischer Leitfaden mit echten Codebeispielen aus diesem Projekt: ARIA, Fokus, HTML-Semantik, Kontrast und eine Checkliste für jeden PR.",
+    "description": "Beispiele aus dem Code dieser Website: ARIA, Fokus, semantisches HTML, Kontrast und eine Checkliste für jeden PR.",
     "warning": "Dieser Leitfaden konzentriert sich auf Best Practices der Entwicklung. Für professionelles Accessibility-Auditing wenden Sie sich an einen zertifizierten WCAG-Spezialisten."
   },
   "sectionNav": {
@@ -203,8 +203,8 @@
     ]
   },
   "cta": {
-    "title": "Barrierefreiheit ist für alle",
-    "description": "1 von 6 Menschen weltweit hat eine Behinderung. Barrierefreier Code ist nicht optional — es ist berufliche Verantwortung.",
+    "title": "Barrierefreiheit ist eine Anforderung",
+    "description": "1 von 6 Menschen weltweit lebt mit einer Behinderung. Wenn die Oberfläche für sie nicht funktioniert, ist sie nicht fertig.",
     "button": "Mehr Leitfäden",
     "github": "Auf GitHub ansehen"
   }

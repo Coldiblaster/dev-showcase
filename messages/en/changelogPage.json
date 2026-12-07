@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Changelog — What's New",
-    "description": "Follow the project's evolution: new guides, implementations, tools and technical improvements added each version."
+    "title": "Changelog: what changed in the project",
+    "description": "Every version of the project: new guides, implementations, tools and technical improvements."
   },
   "hero": {
     "badge": "Changelog",
-    "title": "What's New",
-    "description": "Follow the project's evolution. Each version brings new guides, implementations, tools and technical improvements.",
+    "title": "What's new",
+    "description": "The project's history, version by version: guides, implementations, tools and technical improvements.",
     "latestBadge": "Latest",
     "statCurrentVersion": "current version",
     "statVersions": "versions",

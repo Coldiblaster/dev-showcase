@@ -3,7 +3,7 @@
     "badge": "Guide",
     "title": "Developer Resources",
     "subtitle": "Hooks, utilities, and patterns you'll actually use.",
-    "description": "Production-ready copy-paste snippets and real code refactorings. No basic tutorials — just practical code that solves everyday problems."
+    "description": "Production-ready snippets and refactors of real code, without the basic tutorials."
   },
   "levelSelector": {
     "title": "What's your dev level?",
@@ -83,7 +83,7 @@
   },
   "cta": {
     "title": "Enjoyed the content?",
-    "description": "Check out my projects and see these patterns applied in real code.",
+    "description": "You can see these patterns applied to real code in my projects.",
     "github": "View on GitHub",
     "projects": "Back to Tips"
   }

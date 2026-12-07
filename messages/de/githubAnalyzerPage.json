@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "GitHub Profile Analyzer — KI-gestützte Profilanalyse",
-    "description": "Gib einen GitHub-Benutzernamen ein und erhalte eine detaillierte Analyse: dominante Sprachen, Projekttypen, Commit-Muster und KI-generierte Zusammenfassung."
+    "title": "GitHub Profile Analyzer: Profilanalyse mit KI",
+    "description": "Geben Sie einen GitHub-Benutzernamen ein und sehen Sie Hauptsprachen, Projekttypen, Commit-Muster und eine KI-Zusammenfassung."
   },
   "hero": {
     "badge": "KI-Tool",
     "title": "GitHub Profile Analyzer",
     "subtitle": "KI-generierte Profilanalyse",
-    "description": "Gib einen GitHub-Benutzernamen ein und erhalte eine Analyse der dominanten Sprachen, hervorgehobenen Projekte, Aktivitätsmuster und Verbesserungsvorschläge.",
+    "description": "Geben Sie einen GitHub-Benutzernamen ein, um Hauptsprachen, hervorgehobene Projekte, Aktivitätsmuster und Verbesserungsvorschläge für das Profil zu sehen.",
     "warning": "Limit von 3 Analysen pro Minute und IP. Es werden nur öffentliche GitHub-Daten verwendet."
   },
   "form": {

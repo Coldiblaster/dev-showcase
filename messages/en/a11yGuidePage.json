@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Accessibility in Practice — ARIA, Focus & Semantics",
+    "title": "Accessibility in practice: ARIA, focus and semantics",
     "description": "Practical a11y guide with real code examples: ARIA roles and labels, focus trap, skip links, semantic HTML, WCAG contrast and an interactive checklist."
   },
   "hero": {
     "badge": "Accessibility",
     "title": "Accessibility in Practice",
     "subtitle": "WCAG 2.1 AA in the real world",
-    "description": "Practical guide with real code examples taken from this project: ARIA, focus, HTML semantics, contrast and a checklist for every PR.",
+    "description": "Examples taken from this site's code: ARIA, focus, semantic HTML, contrast and a checklist to run on every PR.",
     "warning": "This guide focuses on development best practices. For professional accessibility auditing, consult a certified WCAG specialist."
   },
   "sectionNav": {
@@ -194,8 +194,8 @@
     ]
   },
   "cta": {
-    "title": "Accessibility is for Everyone",
-    "description": "1 in 6 people in the world has some form of disability. Accessible code is not optional — it's professional responsibility.",
+    "title": "Accessibility is a requirement",
+    "description": "1 in 6 people worldwide has a disability. If the interface doesn't work for them, it isn't done.",
     "button": "See more guides",
     "github": "View on GitHub"
   }

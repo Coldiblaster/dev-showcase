@@ -1,23 +1,23 @@
 {
   "title": "IA no Desenvolvimento",
   "subtitle": "Como uso IA no dia a dia",
-  "description": "IA deixou de ser hype e virou ferramenta essencial no meu workflow. Uso diariamente pra acelerar desenvolvimento, escrever código melhor e resolver problemas complexos mais rápido.",
+  "description": "Uso IA todo dia, mas como ferramenta, não como piloto automático. Ela acelera o que é repetitivo e me ajuda a revisar; a decisão continua sendo minha.",
   "features": [
     {
       "title": "v0 by Vercel",
-      "description": "Gero componentes React/Next.js completos com prompts descritivos. Economizo horas de boilerplate e foco em lógica de negócio em vez de escrever HTML/CSS do zero."
+      "description": "Uso para tirar do papel a primeira versão de um componente. Economiza o boilerplate de HTML e CSS e sobra tempo para a regra de negócio."
     },
     {
       "title": "GitHub Copilot",
-      "description": "Autocomplete inteligente que escreve funções inteiras, testes e documentação. Aprende meus padrões e sugere soluções que seguem as convenções do projeto."
+      "description": "Autocomplete que já conhece as convenções do projeto. Ótimo para testes, tipos e código repetitivo; desconfio quando ele sugere lógica que eu não pedi."
     },
     {
       "title": "Vercel AI SDK",
-      "description": "Integro chatbots, streaming de respostas e geração de texto em apps Next.js. Uso em features como tradução automática, sugestões de conteúdo e assistentes contextuais."
+      "description": "Integro chat com streaming e geração de texto em apps Next.js, para coisas como tradução, sugestão de conteúdo e assistentes com contexto."
     },
     {
       "title": "Prompt Engineering",
-      "description": "Sei estruturar prompts eficientes: contexto claro, exemplos, restrições e formato de saída. Isso garante respostas consistentes e reduz iterações."
+      "description": "Prompt bom é especificação bem escrita: contexto, exemplo, restrição e formato de saída. Menos idas e vindas, resposta mais previsível."
     }
   ],
   "tryChat": "Testar o Chatbot",

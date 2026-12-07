@@ -3,7 +3,7 @@
     "badge": "SEO & Performance",
     "title": "SEO Showcase",
     "subtitle": "Meta tags, Open Graph, JSON-LD, Sitemap e mais",
-    "description": "Veja como este portfolio foi otimizado para mecanismos de busca usando as melhores práticas de SEO — com exemplos para Next.js e React puro (Vite). Cada técnica está rodando em produção.",
+    "description": "O SEO deste site peça por peça, com exemplos em Next.js e em React puro (Vite). Tudo o que aparece aqui está em produção.",
     "ctaInspect": "Inspecionar ao vivo",
     "ctaDocs": "Docs do Next.js"
   },
@@ -198,7 +198,7 @@
     "monitorTip": "Dica: use Vercel Speed Insights ou Google PageSpeed Insights para monitorar em produção."
   },
   "cta": {
-    "title": "Quer aplicar no seu projeto?",
+    "title": "Para usar no seu projeto",
     "description": "Todo o código de SEO deste portfolio é open source. Clone, adapte e use.",
     "github": "Ver no GitHub",
     "back": "Voltar às Implementações"

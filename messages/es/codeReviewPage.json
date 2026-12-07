@@ -2,8 +2,8 @@
   "hero": {
     "badge": "AI Code Review",
     "title": "Code Reviewer con IA",
-    "subtitle": "Pega tu código y recibe un análisis profesional en segundos",
-    "description": "Powered by GPT-4o Mini — análisis de bugs, rendimiento, seguridad y buenas prácticas con sugerencias de mejora."
+    "subtitle": "Pega un fragmento de código y recibe la revisión en segundos",
+    "description": "Funciona con GPT-4o mini y señala bugs, problemas de performance y de seguridad, con sugerencias de corrección. Úsalo como segunda opinión, no como aprobación."
   },
   "editor": {
     "placeholder": "// Pega tu código aquí...\n// Soporta cualquier lenguaje\n\nfunction example() {\n  return 'Hello World';\n}",
@@ -37,10 +37,35 @@
   "how": {
     "title": "Cómo Funciona",
     "steps": [
-      { "title": "Pega el Código", "description": "Pega cualquier fragmento de código en el editor" },
-      { "title": "IA Analiza", "description": "GPT-4o Mini analiza bugs, rendimiento, seguridad y estilo" },
-      { "title": "Recibe Feedback", "description": "Ve score, problemas encontrados y sugerencias de mejora" }
+      {
+        "title": "Pega el Código",
+        "description": "Pega cualquier fragmento de código en el editor"
+      },
+      {
+        "title": "IA Analiza",
+        "description": "GPT-4o Mini analiza bugs, rendimiento, seguridad y estilo"
+      },
+      {
+        "title": "Recibe Feedback",
+        "description": "Ve score, problemas encontrados y sugerencias de mejora"
+      }
     ]
   },
-  "languages": ["TypeScript", "JavaScript", "Python", "Java", "Go", "Rust", "C++", "CSS", "HTML", "SQL", "Shell", "Ruby", "PHP", "Swift", "Kotlin"]
+  "languages": [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Java",
+    "Go",
+    "Rust",
+    "C++",
+    "CSS",
+    "HTML",
+    "SQL",
+    "Shell",
+    "Ruby",
+    "PHP",
+    "Swift",
+    "Kotlin"
+  ]
 }

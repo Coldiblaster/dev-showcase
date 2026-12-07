@@ -25,7 +25,7 @@
   ],
   "meta": {
     "title": "404 – Seite nicht gefunden",
-    "description": "Die gesuchte Seite existiert nicht oder wurde entfernt. Entdecken Sie das Portfolio, die Implementierungen und die verfügbaren Anleitungen.",
-    "ogDescription": "Hoppla! Diese Route hat einen Git-Checkout in eine andere Dimension durchgeführt. Kehren Sie zum Portfolio zurück und erkunden Sie den Inhalt."
+    "description": "Die gesuchte Seite existiert nicht oder wurde entfernt. Auf der Startseite finden Sie Portfolio, Implementierungen und Anleitungen.",
+    "ogDescription": "Diese Route hat einen git checkout in eine andere Dimension gemacht. Gehen Sie zurück zur Startseite und suchen Sie von dort."
   }
 }

@@ -3,8 +3,8 @@
     "badge": "Guía práctica",
     "title": "Tailwind CSS + shadcn/ui",
     "subtitle": "Configuración, componentes y buenas prácticas en proyectos Next.js / React",
-    "description": "Una guía directa y concisa sobre cómo configurar y utilizar Tailwind CSS con shadcn/ui en mis proyectos. Sin rodeos, solo lo que realmente funciona en el día a día.",
-    "warning": "Aviso: Este contenido refleja cómo utilizo estas herramientas en mi día a día y puede estar desactualizado en relación con las versiones más recientes. Consulte siempre la documentación oficial para obtener información actualizada."
+    "description": "Cómo configuro y uso Tailwind CSS con shadcn/ui en mis proyectos, sin rodeos.",
+    "warning": "Es cómo uso estas herramientas hoy y puede quedar desactualizado con versiones nuevas. Ante la duda, manda la documentación oficial."
   },
   "resources": {
     "title": "Enlaces útiles",

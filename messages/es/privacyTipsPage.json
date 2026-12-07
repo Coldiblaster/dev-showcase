@@ -1,9 +1,9 @@
 {
   "hero": {
     "badge": "Privacidad y cookies",
-    "title": "Privacidad y cookies — Guía para desarrolladores",
+    "title": "Privacidad y cookies para devs",
     "subtitle": "Consentimiento tipo GDPR, banner y política de privacidad",
-    "description": "Guía práctica para implementar privacidad y cookies correctamente: consentimiento antes de analíticas, banner accesible, política clara y respeto por la elección del usuario. Este sitio aplica estas prácticas; aquí verás qué considerar para tu proyecto.",
+    "description": "Cómo tratar bien la privacidad y las cookies: consentimiento antes del analytics, banner accesible, política clara y LGPD/GDPR. Este sitio sigue lo que describe la guía.",
     "warning": "Esta guía no es asesoramiento legal. Para cumplimiento legal completo, consulta a un abogado o DPO en tu jurisdicción."
   },
   "sectionNav": {
@@ -114,7 +114,7 @@
   },
   "cta": {
     "title": "Próximos pasos",
-    "description": "Revisa tu proyecto con la lista de verificación anterior y asegura una política de privacidad clara. Para ver la implementación en acción, usa el banner y la página de privacidad de este sitio como referencia.",
+    "description": "Pasa el checklist de arriba por tu proyecto. Para ver la implementación funcionando, usa el banner y la página de privacidad de este sitio.",
     "button": "Volver a consejos",
     "privacyLink": "Ver política de privacidad"
   }

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "PR Description Generator — Professionelle PRs mit KI erstellen",
-    "description": "Erstelle klare, standardisierte Pull-Request-Beschreibungen mit KI. Gib Typ, Kontext und geänderte Dateien an — KI erstellt das komplette Template."
+    "title": "PR Description Generator: PR-Beschreibungen mit KI",
+    "description": "Klare, einheitliche Pull-Request-Beschreibungen: Sie geben Typ, Kontext und geänderte Dateien an, die KI schreibt den Text."
   },
   "hero": {
     "badge": "KI-Tool",
     "title": "PR Description Generator",
-    "subtitle": "Professionelle Templates von KI generiert",
-    "description": "Fülle den PR-Kontext aus und erhalte in Sekunden eine professionelle, standardisierte Beschreibung. PR-Typen, Zusammenfassung, Änderungen, Tests und Breaking-Change-Hinweise.",
+    "subtitle": "PR-Beschreibung aus dem Kontext",
+    "description": "Geben Sie den Kontext des PR ein und erhalten Sie eine einheitliche Beschreibung mit Zusammenfassung, Änderungen, Tests und Breaking Changes.",
     "warning": "Limit von 5 Generierungen pro Minute und IP. Überprüfe das Ergebnis immer vor der Veröffentlichung."
   },
   "form": {

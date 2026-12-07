@@ -2,8 +2,8 @@
   "hero": {
     "badge": "AI Chatbot",
     "title": "KI-Chatbot mit OpenAI",
-    "subtitle": "Intelligenter Assistent mit Echtzeit-Streaming",
-    "description": "Wie man einen Chatbot mit Persönlichkeit erstellt – mit der OpenAI API, Antwort-Streaming und Next.js App Router. Vom Start bis zum Deploy."
+    "subtitle": "Streaming, System Prompt und Next.js App Router",
+    "description": "So wurde der Chatbot dieser Website gebaut: OpenAI-API, gestreamte Antworten und ein System Prompt mit Persönlichkeit. Von null bis zum Deploy."
   },
   "overview": {
     "title": "Was wurde gebaut",
@@ -237,8 +237,8 @@
     ]
   },
   "cta": {
-    "title": "Live ausprobieren?",
-    "description": "Klicke auf das Chat-Icon in der unteren rechten Ecke und unterhalte dich mit dem KI-Assistenten dieses Portfolios.",
+    "title": "Live ausprobieren",
+    "description": "Der Chat befindet sich unten rechts auf dem Bildschirm. Fragen Sie nach der Website, den Projekten oder meiner Erfahrung.",
     "button": "OpenAI-Dokumentation öffnen",
     "buttonLink": "https://platform.openai.com/docs/guides/text-generation"
   }

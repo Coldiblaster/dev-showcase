@@ -3,7 +3,7 @@
     "badge": "Praktischer Leitfaden",
     "title": "Next.js App-Router",
     "subtitle": "// Rotas, Serverkomponenten und Datenabruf",
-    "description": "Der App Router ist gekommen, um zu bleiben: Ordner werden zu Routen, gemeinsame Layouts, automatisches Laden und Fehlerbehandlung. Dieser Leitfaden deckt Grundlagen bis Best Practices ab — ob Sie neu im App Router sind oder als erfahrener Entwickler Architekturentscheidungen festigen. Beispiele zum Kopieren und Einfügen.",
+    "description": "Ordner werden zu Routen, Layouts werden geteilt, Loading- und Error-Zustände gibt es geschenkt. Die Anleitung reicht von den Grundlagen bis zu Architekturentscheidungen, mit Beispielen zum Kopieren.",
     "ctaDocs": "Next.js-Dokumentation"
   },
   "sectionNav": {

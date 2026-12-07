@@ -1,11 +1,11 @@
 {
-  "greeting": "✨ Plot twist: este não é só mais um portfolio genérico",
+  "greeting": "Portfólio e laboratório, com o código aberto",
   "name": "Vinicius Bastazin",
   "role": "Desenvolvedor Frontend Sênior | React, Next.js, TypeScript, React Native, IA aplicada",
   "description": {
-    "intro": "Sim, tem meus mais de 9 anos de carreira — boa parte deles construindo produtos com React e Next.js.",
-    "value": "Mas também tem implementações reais, código que você pode usar e dicas que vão te poupar horas de 'por que isso não funciona?!'.",
-    "mission": "Porque compartilhar conhecimento é mais legal que guardar segredo."
+    "intro": "São mais de 9 anos de carreira, a maior parte construindo produto com React e Next.js.",
+    "value": "Além do currículo, aqui tem implementações que rodam em produção, código que você pode copiar e os guias que eu queria ter lido antes.",
+    "mission": "Tudo aberto no GitHub."
   },
   "cta": "Explorar Implementações",
   "secondary": "Vamos Conversar",
@@ -17,8 +17,8 @@
   "emailLabel": "Email",
   "stats": {
     "impact": "9+ anos de experiência",
-    "implementations": "Projetos reais, não tutoriais",
-    "opensource": "De dev para devs",
+    "implementations": "Projetos em produção",
+    "opensource": "Código aberto",
     "visitors": "{count} visitantes",
     "pageViews": "{count} visualizações"
   },

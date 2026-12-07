@@ -6,7 +6,7 @@
   "hero": {
     "badge": "Architecture",
     "title": "How the project is organized",
-    "description": "Learn about the folder structure, adopted patterns and technical decisions that guide Dev Showcase development.",
+    "description": "Folder structure, conventions and the technical decisions behind Dev Showcase.",
     "cta": "Explore structure"
   },
   "sectionNav": {

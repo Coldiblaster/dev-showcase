@@ -3,7 +3,7 @@
     "badge": "Guía Práctica",
     "title": "React Design Patterns",
     "subtitle": "// arquitectura, composición y buenas prácticas",
-    "description": "Patrones arquitectónicos de React usados en proyectos profesionales: Compound Components, Custom Hooks, Render Props, HOCs y más — con ejemplos prácticos."
+    "description": "Los patterns de React que aparecen en código de producción: Compound Components, Custom Hooks, Render Props, HOCs y otros, con ejemplos."
   },
   "sectionNav": {
     "composition": "Composición",
@@ -20,19 +20,31 @@
         "name": "Compound Components",
         "description": "Componentes que trabajan juntos compartiendo estado implícito vía Context. Permite API declarativa y flexible.",
         "code": "// API declarativa y limpia\n<Select>\n  <Select.Trigger>Elige una opción</Select.Trigger>\n  <Select.Content>\n    <Select.Item value=\"react\">React</Select.Item>\n    <Select.Item value=\"vue\">Vue</Select.Item>\n    <Select.Item value=\"angular\">Angular</Select.Item>\n  </Select.Content>\n</Select>\n\n// Implementación con Context\nconst SelectContext = createContext<SelectState | null>(null);\n\nfunction Select({ children }: { children: ReactNode }) {\n  const [value, setValue] = useState('');\n  return (\n    <SelectContext.Provider value={{ value, setValue }}>\n      {children}\n    </SelectContext.Provider>\n  );\n}\n\nSelect.Trigger = function Trigger({ children }) { /* ... */ };\nSelect.Content = function Content({ children }) { /* ... */ };\nSelect.Item = function Item({ value, children }) { /* ... */ };",
-        "useCases": ["Selects, Tabs, Accordions", "Menús y Dropdowns", "Form Fields compuestos"]
+        "useCases": [
+          "Selects, Tabs, Accordions",
+          "Menús y Dropdowns",
+          "Form Fields compuestos"
+        ]
       },
       {
         "name": "Render Props",
         "description": "Pasa una función como prop (o children) que recibe datos y retorna JSX. Útil para inyectar lógica sin imponer UI.",
         "code": "// El componente proporciona datos, el consumidor decide la UI\nfunction MouseTracker({ children }: {\n  children: (pos: { x: number; y: number }) => ReactNode\n}) {\n  const [pos, setPos] = useState({ x: 0, y: 0 });\n\n  useEffect(() => {\n    const handler = (e: MouseEvent) =>\n      setPos({ x: e.clientX, y: e.clientY });\n    window.addEventListener('mousemove', handler);\n    return () => window.removeEventListener('mousemove', handler);\n  }, []);\n\n  return <>{children(pos)}</>;\n}\n\n// Uso\n<MouseTracker>\n  {({ x, y }) => (\n    <div>Mouse: {x}, {y}</div>\n  )}\n</MouseTracker>",
-        "useCases": ["Inyección de datos sin imponer layout", "Componentes headless", "Librerías de formularios"]
+        "useCases": [
+          "Inyección de datos sin imponer layout",
+          "Componentes headless",
+          "Librerías de formularios"
+        ]
       },
       {
         "name": "Container / Presentational",
         "description": "Separa lógica (Container) de presentación (Presentational). El Container obtiene datos y gestiona estado, el Presentational solo renderiza.",
         "code": "// Container — lógica y datos\nfunction UserListContainer() {\n  const { data, isLoading } = useQuery({\n    queryKey: ['users'],\n    queryFn: fetchUsers\n  });\n\n  if (isLoading) return <Skeleton />;\n  return <UserList users={data ?? []} />;\n}\n\n// Presentational — solo UI, sin lógica\nfunction UserList({ users }: { users: User[] }) {\n  return (\n    <ul>\n      {users.map(user => (\n        <li key={user.id}>{user.name}</li>\n      ))}\n    </ul>\n  );\n}",
-        "useCases": ["Separación de responsabilidades", "Componentes testeables", "Reutilización de la capa visual"]
+        "useCases": [
+          "Separación de responsabilidades",
+          "Componentes testeables",
+          "Reutilización de la capa visual"
+        ]
       }
     ],
     "useCasesLabel": "Cuándo usar",
@@ -113,8 +125,8 @@
     "codeLabel": "React"
   },
   "cta": {
-    "title": "¿Listo para React avanzado?",
-    "description": "Explora más guías y herramientas prácticas para devs.",
+    "title": "Más guías",
+    "description": "Hay más guías y herramientas en la sección Consejos.",
     "button": "Volver a Consejos"
   }
 }

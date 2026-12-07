@@ -3,9 +3,9 @@
   "hero": {
     "badge": "Guia Prático",
     "title": "IA no Desenvolvimento",
-    "subtitle": "Como usar inteligência artificial de forma inteligente",
-    "description": "Ferramentas, prompts e boas práticas para devs que querem ser mais produtivos com IA -- sem perder a essência de saber programar.",
-    "warning": "Importante: IA é uma ferramenta poderosa, mas o dev deve sempre focar em aprender e resolver problemas por conta própria antes de usar IA. Não dependa exclusivamente dela."
+    "subtitle": "Onde a IA ajuda e onde atrapalha",
+    "description": "Como eu uso IA no dia a dia: ferramentas, prompts que funcionam e onde ela mais atrapalha do que ajuda.",
+    "warning": "IA acelera quem já sabe o que está fazendo. Se você ainda está aprendendo, resolva sozinho primeiro e use a IA para revisar, não para pensar por você."
   },
   "v0": {
     "title": "v0 by Vercel",
@@ -264,7 +264,7 @@
   },
   "cta": {
     "title": "Quer trocar uma ideia?",
-    "description": "Se você curtiu essas dicas, vamos conversar sobre como aplicar IA no seu fluxo de desenvolvimento.",
+    "description": "Se quiser conversar sobre IA no seu fluxo de trabalho, me chama.",
     "button": "Voltar às Dicas"
   },
   "sectionNav": {
